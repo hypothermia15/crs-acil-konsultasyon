@@ -86,12 +86,12 @@
       modul: 'intihar-guvenlik',
       soru: '16 yaşında ergen, 2 hafta önce yarım kalan (aborted) ası girişimi öyküsü ve bu akşam "evde yalnız kaldığımda kalan ilaçları içeceğim" düşüncesiyle başvuruyor. Evde çoklu kronik hastalık ilaçları var ve ebeveyn gözetimi güvensiz. Hangi karar en doğrudur?',
       secenekler: [
-        'Yalnızca yazılı güvenlik planı verip ertesi hafta polikliniğe çağırmak',
         'Acil serviste 1:1 güvenli gözlem altında tutmak, tıbbi/toksikolojik güvenliği sağlamak ve yataklı ÇRS koruması için değerlendirmek',
+        'Yalnızca yazılı güvenlik planı verip ertesi hafta polikliniğe çağırmak',
         'Düşük doz benzodiazepin reçete edip eve göndermek',
         'Sayısal bir ölçekten kesme puanı altında kalırsa taburcu etmek',
       ],
-      dogru: 1,
+      dogru: 0,
       aciklama: 'Yakın dönem durdurulan/vazgeçilen girişim + özgül yöntem/plan + güvenli bakımveren ve araç kısıtlama eksikliği, sayısal ölçek puanından bağımsız olarak 1:1 güvenli gözlem ve yataklı koruma kırmızı bayrağıdır.',
       doi: '10.1176/appi.ajp.2011.10111704',
     },
@@ -101,11 +101,11 @@
       soru: 'Stanley–Brown Güvenlik Planı Müdahalesinin (SPI) acil serviste ölümcül araç kısıtlaması danışmanlığı ve taburculuk sonrası erken temasla birlikte uygulanmasına ilişkin JAMA Psychiatry çalışmasının temel bulgusu nedir?',
       secenekler: [
         'Yalnızca yataklı servis hastalarında etkili olup acil serviste fark yaratmamıştır',
-        'Olağan bakıma kıyasla intihar davranışını yaklaşık yarıya indirmiş ve ayaktan tedaviye katılımı iki kattan fazla artırmıştır',
         'İmzalı "intihar etmeme sözleşmesi" ile aynı klinik mekanizmaya sahiptir',
+        'Olağan bakıma kıyasla intihar davranışını yaklaşık yarıya indirmiş ve ayaktan tedaviye katılımı iki kattan fazla artırmıştır',
         'Ailenin sürece katılması etkinliği azaltmaktadır',
       ],
-      dogru: 1,
+      dogru: 2,
       aciklama: 'Stanley ve ark. (2018) acil serviste SPI + izlem telefonunun intihar davranışını anlamlı azalttığını ve tedaviye bağlanmayı iki kat artırdığını göstermiştir; "intihar etmeme sözleşmesi" ise kanıtsızdır ve güvenlik planının yerini tutmaz.',
       doi: '10.1001/jamapsychiatry.2018.1776',
     },
@@ -115,11 +115,11 @@
       soru: '9 yaşında, sözel iletişimi sınırlı otizm spektrum bozukluğu (OSB) tanılı çocuk (32 kg) son 6 saattir başını vurma ve ajitasyonla acile getiriliyor. İlk adım olarak hangisi önceliklidir?',
       secenekler: [
         'Hemen İM lorazepam uygulamak',
-        'Duyusal yükü azaltıp (sessiz/loş ortam, bakımveren desteği) diş apsesi, otit, konstipasyon, üriner retansiyon, kırık veya kornea abrazyonu gibi gizli ağrı/tıbbi nedenleri dışlamak',
         'Yüksek doz İM haloperidol + difenhidramin kombine etmek',
         'Fiziksel tespit uygulayıp sakinleşmesini beklemek',
+        'Duyusal yükü azaltıp (sessiz/loş ortam, bakımveren desteği) diş apsesi, otit, konstipasyon, üriner retansiyon, kırık veya kornea abrazyonu gibi gizli ağrı/tıbbi nedenleri dışlamak',
       ],
-      dogru: 1,
+      dogru: 3,
       aciklama: 'Konuşamayan OSB/ZY çocukta akut ajitasyonun en sık gözden kaçan nedeni ifade edilemeyen somatik ağrıdır (konstipasyon, diş ağrısı, otit, glob vezikale). Benzodiazepinler paradoksal disinhibisyon yapabilir.',
       doi: '10.1542/peds.2015-2851L',
     },
@@ -128,12 +128,12 @@
       modul: 'akut-ajitasyon',
       soru: 'Akut manik/psikotik ajitasyonla başvuran 16 yaşında ergene acil serviste İM olanzapin uygulanıyor. 20 dakika sonra ajitasyonu sürdüğü için nöbetçi hekim İM lorazepam eklemeyi düşünüyor. Project BETA kılavuzuna göre en doğru uyarı hangisidir?',
       secenekler: [
-        'Her iki ajan sinerjik olduğu için aynı enjektörde uygulanabilir',
         'Parenteral olanzapin ile parenteral benzodiazepin eşzamanlı veya 1–2 saat içinde kesinlikle kombine edilmez; ağır kardiyorespiratuvar depresyon ve hipotansiyon riski taşır',
+        'Her iki ajan sinerjik olduğu için aynı enjektörde uygulanabilir',
         'Yalnızca 12 yaş altında sakıncalıdır, ergende güvenlidir',
         'Yan etkiyi önlemek için İV biperiden eklenmelidir',
       ],
-      dogru: 1,
+      dogru: 0,
       aciklama: 'Parenteral olanzapin ile parenteral benzodiazepinlerin yakın zamanlı birlikte uygulanması bradikardi, hipotansiyon ve ölümcül solunum depresyonu riski nedeniyle kontrendikedir.',
       doi: '10.5811/westjem.2019.1.41344',
     },
@@ -143,11 +143,11 @@
       soru: 'Pediatri yoğun bakımdan servise yeni çıkan 11 yaşında çocukta (52 kg) akşam saatlerinde kötüleşen dikkat dağınıklığı, görsel varsanılar, dalgalı bilinç ve ajitasyon gelişiyor (CAPD pozitif deliryum). Hangi farmakolojik yaklaşımdan özellikle kaçınılmalıdır?',
       secenekler: [
         'Altta yatan enfeksiyon, hipoksi, elektrolit ve iyatrojenik ilaç yükünü gözden geçirmek',
-        'Sedasyon amacıyla difenhidramin/hidroksizin (antikolinerjik) veya rutin benzodiazepin başlamak',
         'Gece-gündüz döngüsü, gözlük/işitme desteği ve aile varlığıyla çevresel oryantasyon sağlamak',
+        'Sedasyon amacıyla difenhidramin/hidroksizin (antikolinerjik) veya rutin benzodiazepin başlamak',
         'Ağır fiziksel tehlike varsa QTc kontrolüyle düşük doz risperidon/haloperidol düşünmek',
       ],
-      dogru: 1,
+      dogru: 2,
       aciklama: 'Pediatrik deliryumda antikolinerjikler (difenhidramin, hidroksizin, biperiden) ve sedatif yoksunluğu dışındaki benzodiazepinler deliryumu belirgin biçimde ağırlaştırır.',
       doi: '10.1097/CCM.0b013e3182a66b76',
     },
@@ -171,11 +171,11 @@
       soru: 'Sertralin doz artışından bir gün sonra yüksek doz dekstrometorfan içeren soğuk algınlığı şurubu içen 15 yaşında ergende ajitasyon, 38.6 °C ateş, terleme, alt ekstremitede belirgin hiperrefleksi ve ayak bileğinde indüklenebilir klonus saptanıyor. Hunter karar kurallarına göre tanı ve NMS’den en ayırt edici bulgu nedir?',
       secenekler: [
         'Nöroleptik Malign Sendrom — hızlı başlangıç ve klonus',
-        'Serotonin Sendromu — serotonerjik ajan varlığında nöromüsküler hiperaktivite (klonus + hiperrefleksi) ve <24 saatte hızlı başlangıç',
         'Antikolinerjik Toksidrom — yoğun terleme ve hiperrefleksi',
         'Malign Hipertermi — uçucu anestezik maruziyeti olmadan gelişmesi',
+        'Serotonin Sendromu — serotonerjik ajan varlığında nöromüsküler hiperaktivite (klonus + hiperrefleksi) ve <24 saatte hızlı başlangıç',
       ],
-      dogru: 1,
+      dogru: 3,
       aciklama: 'Hunter ölçütlerinde serotonerjik ajan varlığında spontan klonus veya indüklenebilir/oküler klonus + ajitasyon/diyaforez/hipertoni/ateş serotonin toksisitesini yüksek duyarlılıkla tanımlar; NMS ise bradikinezi, kurşun boru rijiditesi ve günler süren başlangıçla seyreder.',
       doi: '10.1093/qjmed/hcg109',
     },
@@ -184,12 +184,12 @@
       modul: 'katatoni-toksidrom',
       soru: 'Öncesinde sağlıklı 13 yaşında kız hastada 10 gün içinde gelişen akut davranış değişikliği, uykusuzluk, katatonik mutizm, orofasiyal diskineziler, kısa fokal nöbet ve otonomik dalgalanma mevcut. Çocuk nörolojisi ile birlikte öncelikle hangi tablo dışlanmalıdır?',
       secenekler: [
-        'Basit konversiyon bozukluğu',
         'Anti-NMDAR reseptör otoimmün ensefaliti',
+        'Basit konversiyon bozukluğu',
         'Tipik dikkat eksikliği hiperaktivite bozukluğu alevlenmesi',
         'Yalnızca mevsimsel duygudurum bozukluğu',
       ],
-      dogru: 1,
+      dogru: 0,
       aciklama: 'Graus ve ark. (2016) ölçütlerine göre subakut psikiyatrik/katatonik belirtilere eşlik eden konuşma bozukluğu, diskinezi/hareket bozukluğu, nöbet veya otonomik instabilite pediatrik anti-NMDAR ensefaliti için birincil kırmızı bayraktır.',
       doi: '10.1016/S1474-4422(15)00401-9',
     },
@@ -199,11 +199,11 @@
       soru: '4 ayda 14 kg kaybeden 15 yaşında anoreksiya nervoza tanılı ergenin pediatri acil muayenesinde gündüz istirahat nabzı 44/dk, kan basıncı 84/48 mmHg, vücut sıcaklığı 35.3 °C ve ayağa kalkınca nabız artışı +28/dk ölçülüyor. AAP (2021) ve SAHM (2022) kılavuzlarına göre karar ne olmalıdır?',
       secenekler: [
         'Laboratuvar sonuçları normalse poliklinik diyet listesiyle eve göndermek',
-        'Bradikardi (<50/dk), hipotansiyon (<90/45 mmHg), hipotermi (<35.6 °C) ve ortostatik instabilite (>20/dk) nedeniyle acil pediatri servisi tıbbi yatışı ve kardiyak monitörizasyon önermek',
         'Kardiyak yükü artırmak için yoğun aerobik egzersiz önermek',
+        'Bradikardi (<50/dk), hipotansiyon (<90/45 mmHg), hipotermi (<35.6 °C) ve ortostatik instabilite (>20/dk) nedeniyle acil pediatri servisi tıbbi yatışı ve kardiyak monitörizasyon önermek',
         'Yalnızca fluoksetin başlayıp 1 ay sonra görmek',
       ],
-      dogru: 1,
+      dogru: 2,
       aciklama: 'Gündüz KH <50/dk, hipotermi <35.6 °C, hipotansiyon ve ortostatik nabız artışı >20/dk, tek bir tanesi bile pediatrik tıbbi stabilizasyon yatışı gerektiren fizyolojik dekompansasyon bulgularıdır.',
       doi: '10.1542/peds.2020-040279',
     },
@@ -227,11 +227,11 @@
       soru: 'Son 8 gündür neredeyse hiç katı gıda almayan (%mBMI %64) 14 yaşında ergende yeniden beslenme (refeeding) sendromunun en erken ve karakteristik biyokimyasal göstergesi ile beslenme öncesi zorunlu vitamin desteği hangisidir?',
       secenekler: [
         'Hipernatremi — C vitamini',
-        'Hipofosfatemi (eşlik edebilen hipokalemi ve hipomagnezemiyle birlikte) — beslenme öncesi tiamin (B1 vitamini) desteği',
         'Hiperkalsemi — D vitamini bolus dozu',
         'Polisitemi — folik asit',
+        'Hipofosfatemi (eşlik edebilen hipokalemi ve hipomagnezemiyle birlikte) — beslenme öncesi tiamin (B1 vitamini) desteği',
       ],
-      dogru: 1,
+      dogru: 3,
       aciklama: 'ASPEN konsensüsüne göre karbonhidrat yüküyle tetiklenen insülin salınımı hücre içine fosfor, potasyum ve magnezyum çekerek ağır hipofosfatemiye (kardiyak/solunumsal yetmezlik) ve tiamin eksikliğinde Wernicke ensefalopatisine yol açar.',
       doi: '10.1002/ncp.10474',
     },
@@ -331,8 +331,10 @@
       if (Array.isArray(plan.tetiklenenKirmiziBayraklar) && plan.tetiklenenKirmiziBayraklar.length > 0) {
         satirlar.push('Saptanan Kırmızı Bayraklar: ' + plan.tetiklenenKirmiziBayraklar.join('; ') + '.');
       }
-    } else {
+    } else if (plan.duzey === 'yakin-ayaktan-guvenlik-plani') {
       satirlar.push('Klinik Triyaj Çerçevesi: Akut yatış kırmızı bayrağı saptanmadı; güvenilir bakımveren gözetimi altında Stanley–Brown Kişisel Güvenlik Planı ve 24–72 saat içinde yakın ÇRS kontrolü planlandı.');
+    } else {
+      satirlar.push('Klinik Triyaj Çerçevesi: ASQ / C-SSRS kırmızı bayrak taraması henüz işaretlenmedi — klinik yatış ve güvenli gözlem değerlendirmesini ayrıca belirtiniz.');
     }
 
     satirlar.push('');
@@ -346,7 +348,7 @@
     const seciliAraclar = Array.isArray(plan.aracKisitlama) ? plan.aracKisitlama : [];
     const aracMetni = seciliAraclar.length
       ? seciliAraclar.map(k => ARAC_KISITLAMA_ETIKET[k] || k).join(' ')
-      : 'Bakımverene evdeki tüm ilaçların kilitlenmesi, kesici/toksik araçların ve varsa ateşli silahın uzaklaştırılması danışmanlığı verildi.';
+      : 'Bakımverenle ev içi ölümcül araç kısıtlaması (ilaçların kilitlenmesi, kesici/toksik araçların ve varsa ateşli silahın uzaklaştırılması) görüşülecek / teyit edilecek.';
     satirlar.push('6. Ev İçi Ölümcül Araç Kısıtlaması: ' + aracMetni);
     satirlar.push('');
     satirlar.push('Not: Bu metin hasta kimlik verisi içermez; klinik karar destek özeti olup hekim değerlendirmesiyle birlikte dosyaya işlenir.');
@@ -364,9 +366,21 @@
   }
 
   function hesaplaAjitasyonDoz(girdi = {}) {
+    const GECERLI_ETIYOLOJILER = ['osb', 'psikoz', 'deliryum', 'anksiyete'];
     const yas = parseKlinikSayi(girdi.yas);
     const kilo = parseKlinikSayi(girdi.kilo);
-    const etiyoloji = girdi.etiyoloji || 'osb';
+    const etiyoloji = girdi.etiyoloji === undefined ? 'osb' : girdi.etiyoloji;
+
+    if (!GECERLI_ETIYOLOJILER.includes(etiyoloji)) {
+      return {
+        gecerli: false,
+        hata: 'Geçersiz ajitasyon etiyolojisi seçildi (yalnızca osb, psikoz, deliryum, anksiyete desteklenir).',
+        farmakoterapiUygun: false,
+        genelUyarilar: [],
+        oneriler: [],
+        konsultasyonNotu: '',
+      };
+    }
 
     if (yas === null || kilo === null) {
       return {
@@ -603,12 +617,26 @@
       },
     ].sort((a, b) => b.eslesen - a.eslesen);
 
-    const not = [
+    const enYuksekPuan = skorlar[0].eslesen;
+    const eslesenUstTablolar = enYuksekPuan > 0 ? skorlar.filter((s) => s.eslesen === enYuksekPuan) : [];
+    const notSatirlari = [
       'PEDİATRİK KATATONİ & TOKSİDROM AYIRICI DEĞERLENDİRME NOTU',
-      `- Bush–Francis (BFCRS) Tarama Bulgusu: ${bfcrsSayisi}/14 madde (${katatoniSuphesi ? 'Katatoni şüphesi POZİTİF — antipsikotiklerden kaçınılması ve lorazepam challenge önerilir' : 'Eşik altı (<2 madde)'}).`,
+      `- Bush–Francis (BFCRS) Tarama Bulgusu: ${bfcrsSayisi}/14 madde (${katatoniSuphesi ? 'Katatoni şüphesi POZİTİF — antipsikotiklerden kaçınılması ve Lorazepam 1–2 mg yanıt testi [0–15–30–60. dk] önerilir' : 'Eşik altı (<2 madde)'}).`,
       `- Hunter Serotonin Toksisitesi Karar Kuralı: ${hunterOlasi ? 'POZİTİF (Serotonin sendromu ile uyumlu nöromüsküler bulgu kümesi)' : 'Karşılanmadı'}.`,
-      `- Öncelikli Ayırıcı Sıralama: ${skorlar[0].tablo} — ${skorlar[0].kritikNot}`,
-    ].join('\n');
+    ];
+    if (eslesenUstTablolar.length > 0) {
+      eslesenUstTablolar.forEach((s) => {
+        notSatirlari.push(`- Öncelikli Ayırıcı Sıralama: ${s.tablo} — ${s.kritikNot}`);
+      });
+    } else {
+      notSatirlari.push('- Toksidrom / Otonomik Ayırıcı Bulgular: Özgül toksidrom belirtisi işaretlenmedi.');
+      if (katatoniSuphesi) {
+        notSatirlari.push(
+          '- Birincil Katatoni Yaklaşımı: Tüm D2 antagonistlerinden (antipsikotiklerden) kaçının; CK, demir, elektrolit ve organik/anti-NMDAR taraması ile Lorazepam 1–2 mg yanıt testi planlayın.'
+        );
+      }
+    }
+    const not = notSatirlari.join('\n');
 
     return {
       bfcrsSayisi,
@@ -630,23 +658,66 @@
     return Math.round((tablo[alt] + (tablo[ust] - tablo[alt]) * oran) * 100) / 100;
   }
 
+  function bosGirdiMi(raw) {
+    return raw === null || raw === undefined || String(raw).trim() === '';
+  }
+
   function hesaplaYemeTriyaj(girdi = {}) {
     const referans = girdi.referans === 'cdc2000' ? 'cdc2000' : 'neyzi2015';
     const referansEtiket = referans === 'cdc2000' ? 'CDC 2000 (ABD 50. Persentil)' : 'Neyzi ve ark. 2015 (Türk Çocukları 50. Persentil)';
 
-    const yas = parseKlinikSayi(girdi.yas);
-    const boyCm = parseKlinikSayi(girdi.boyCm);
-    const kiloKg = parseKlinikSayi(girdi.kiloKg);
-    const dogrudanMBmi = parseKlinikSayi(girdi.dogrudanMBmi);
+    const hatalar = [];
+    function sayiOkuVeDogrula(anahtar, etiket, alt, ust) {
+      const ham = girdi[anahtar];
+      if (bosGirdiMi(ham)) return null;
+      const n = parseKlinikSayi(ham);
+      if (n === null || n < alt || n > ust) {
+        hatalar.push(`${etiket} alanı ${alt}–${ust} aralığında geçerli bir sayı olmalıdır.`);
+        return null;
+      }
+      return n;
+    }
+
+    const yas = sayiOkuVeDogrula('yas', 'Yaş', 8, 18);
+    const boyCm = sayiOkuVeDogrula('boyCm', 'Boy (cm)', 100, 210);
+    const kiloKg = sayiOkuVeDogrula('kiloKg', 'Ağırlık (kg)', 15, 120);
+    const dogrudanMBmi = sayiOkuVeDogrula('dogrudanMBmi', 'Doğrudan %mBMI', 40, 130);
+    const kalpHizi = sayiOkuVeDogrula('kalpHizi', 'Gündüz kalp hızı', 20, 220);
+    const geceNabiz = sayiOkuVeDogrula('geceNabiz', 'Gece kalp hızı', 20, 220);
+    const sistolikKb = sayiOkuVeDogrula('sistolikKb', 'Sistolik KB', 40, 220);
+    const diyastolikKb = sayiOkuVeDogrula('diyastolikKb', 'Diyastolik KB', 20, 140);
+    const ortostatikNabiz = sayiOkuVeDogrula('ortostatikNabiz', 'Ortostatik nabız artışı', 0, 120);
+    const ortostatikSistolik = sayiOkuVeDogrula('ortostatikSistolik', 'Ortostatik sistolik KB değişimi', -100, 100);
+    const sicaklik = sayiOkuVeDogrula('sicaklik', 'Vücut sıcaklığı', 25, 43);
+    const qtc = sayiOkuVeDogrula('qtc', 'EKG QTc', 250, 750);
+    const akutAclikGun = sayiOkuVeDogrula('akutAclikGun', 'Akut açlık süresi', 0, 90);
+    const hizliKayipYuzde = sayiOkuVeDogrula('hizliKayipYuzde', 'Kilo kaybı yüzdesi', 0, 70);
+
+    if (hatalar.length > 0) {
+      return {
+        gecerli: false,
+        veriBekleniyor: false,
+        hatalar,
+        referans,
+        bki: null,
+        medyanBki: null,
+        mBmiYuzde: null,
+        yatisGerekli: false,
+        kirmiziBayraklar: [],
+        refeedingRiski: 'dusuk-belirsiz',
+        izlemProtokolu: [],
+        konsultasyonNotu: 'LÜTFEN GİRDİ ARALIKLARINI KONTROL EDİN: ' + hatalar.join(' '),
+      };
+    }
 
     let bki = null;
     let medyanBki = null;
     let mBmiYuzde = null;
 
-    if (boyCm !== null && kiloKg !== null && boyCm >= 100 && boyCm <= 210 && kiloKg >= 15 && kiloKg <= 120) {
+    if (boyCm !== null && kiloKg !== null) {
       const boyM = boyCm / 100;
       bki = Math.round((kiloKg / (boyM * boyM)) * 100) / 100;
-      if (yas !== null && yas >= 8 && yas <= 18) {
+      if (yas !== null) {
         medyanBki = medyanBkiBul(referans, girdi.cinsiyet || 'kiz', yas);
         if (medyanBki) {
           mBmiYuzde = Math.round(((bki / medyanBki) * 100) * 10) / 10;
@@ -654,45 +725,40 @@
       }
     }
 
-    if (mBmiYuzde === null && dogrudanMBmi !== null && dogrudanMBmi >= 40 && dogrudanMBmi <= 130) {
+    // Açıkça girilen doğrudan %mBMI değeri her zaman öncelik alır
+    if (dogrudanMBmi !== null) {
       mBmiYuzde = Math.round(dogrudanMBmi * 10) / 10;
     }
 
-    const kalpHizi = parseKlinikSayi(girdi.kalpHizi);
-    const geceNabiz = parseKlinikSayi(girdi.geceNabiz);
-    const sistolikKb = parseKlinikSayi(girdi.sistolikKb);
-    const diyastolikKb = parseKlinikSayi(girdi.diyastolikKb);
-    const ortostatikNabiz = parseKlinikSayi(girdi.ortostatikNabiz);
-    const ortostatikSistolik = parseKlinikSayi(girdi.ortostatikSistolik);
-    const sicaklik = parseKlinikSayi(girdi.sicaklik);
-    const qtc = parseKlinikSayi(girdi.qtc);
-    const akutAclikGun = parseKlinikSayi(girdi.akutAclikGun);
-    const hizliKayipYuzde = parseKlinikSayi(girdi.hizliKayipYuzde);
+    const ortSistolikMutlak = ortostatikSistolik !== null ? Math.abs(ortostatikSistolik) : null;
 
     const kirmiziBayraklar = [];
-    if (kalpHizi !== null && kalpHizi > 0 && kalpHizi < 50) {
+    if (kalpHizi !== null && kalpHizi < 50) {
       kirmiziBayraklar.push(`Gündüz bradikardi (KH: ${bicimMg(kalpHizi)}/dk < 50/dk)`);
     }
-    if (geceNabiz !== null && geceNabiz > 0 && geceNabiz < 45) {
+    if (geceNabiz !== null && geceNabiz < 45) {
       kirmiziBayraklar.push(`Uykuda ağır bradikardi (${bicimMg(geceNabiz)}/dk < 45/dk)`);
     }
-    if (sistolikKb !== null && sistolikKb > 0 && sistolikKb < 90) {
+    if (sistolikKb !== null && sistolikKb < 90) {
       kirmiziBayraklar.push(`Hipotansiyon (Sistolik KB: ${bicimMg(sistolikKb)} mmHg < 90 mmHg)`);
     }
-    if (diyastolikKb !== null && diyastolikKb > 0 && diyastolikKb < 45) {
+    if (diyastolikKb !== null && diyastolikKb < 45) {
       kirmiziBayraklar.push(`Diyastolik hipotansiyon (${bicimMg(diyastolikKb)} mmHg < 45 mmHg)`);
     }
     if (ortostatikNabiz !== null && ortostatikNabiz > 20) {
       kirmiziBayraklar.push(`Ortostatik taşikardi (Δ nabız: +${bicimMg(ortostatikNabiz)}/dk > 20/dk)`);
     }
-    if (ortostatikSistolik !== null && ortostatikSistolik > 20) {
-      kirmiziBayraklar.push(`Ortostatik sistolik KB düşüşü (Δ KB: -${bicimMg(ortostatikSistolik)} mmHg > 20 mmHg)`);
+    if (ortSistolikMutlak !== null && ortSistolikMutlak > 20) {
+      kirmiziBayraklar.push(`Ortostatik sistolik KB düşüşü (Δ KB: -${bicimMg(ortSistolikMutlak)} mmHg > 20 mmHg)`);
     }
-    if (sicaklik !== null && sicaklik > 25 && sicaklik < 35.6) {
+    if (sicaklik !== null && sicaklik < 35.6) {
       kirmiziBayraklar.push(`Hipotermi (Vücut sıcaklığı: ${bicimMg(sicaklik)} °C < 35,6 °C)`);
     }
     if (mBmiYuzde !== null && mBmiYuzde <= 75) {
       kirmiziBayraklar.push(`Ağır malnütrisyon (%mBMI: %${bicimMg(mBmiYuzde)} ≤ %75 [${referansEtiket}])`);
+    }
+    if (hizliKayipYuzde !== null && hizliKayipYuzde >= 15) {
+      kirmiziBayraklar.push(`Hızlı ve belirgin ağırlık kaybı (%${bicimMg(hizliKayipYuzde)} ≥ %15 — atipik anoreksiya / akut dekompansasyon riski)`);
     }
     if (qtc !== null && qtc > 450) {
       kirmiziBayraklar.push(`Uzamış QTc (${bicimMg(qtc)} ms > 450 ms)`);
@@ -706,6 +772,20 @@
     if (girdi.akutBeslenmeReddi || (akutAclikGun !== null && akutAclikGun >= 3)) {
       kirmiziBayraklar.push('Akut oral beslenme / sıvı reddi veya dehidratasyon');
     }
+
+    const klinikVeriGirildi =
+      mBmiYuzde !== null ||
+      kirmiziBayraklar.length > 0 ||
+      kalpHizi !== null ||
+      geceNabiz !== null ||
+      sistolikKb !== null ||
+      diyastolikKb !== null ||
+      ortostatikNabiz !== null ||
+      ortSistolikMutlak !== null ||
+      sicaklik !== null ||
+      qtc !== null ||
+      akutAclikGun !== null ||
+      hizliKayipYuzde !== null;
 
     const yuksekRefeeding =
       (mBmiYuzde !== null && mBmiYuzde < 70) ||
@@ -722,9 +802,12 @@
     }
 
     const yatisGerekli = kirmiziBayraklar.length > 0;
+    const veriBekleniyor = !klinikVeriGirildi;
     const izlemProtokolu = [];
 
-    if (refeedingRiski === 'yuksek') {
+    if (veriBekleniyor) {
+      izlemProtokolu.push('Boy ve ağırlık (veya doğrudan %mBMI) ile vital bulguları girerek AAP 2021 / SAHM 2022 tıbbi yatış ve ASPEN refeeding risk kademesini hesaplayın.');
+    } else if (refeedingRiski === 'yuksek') {
       izlemProtokolu.push('ASPEN Yüksek Refeeding Riski: İlk karbonhidrat/kalori yüklemesinden ÖNCE tiamin (B1 vitamini) desteği başlayın ve bazal P, K, Mg eksikliğini düzeltin.');
       izlemProtokolu.push('İlk 72 saat–7 gün boyunca günde 1–2 kez serum fosfor, potasyum, magnezyum, glukoz, sıvı dengesi (ödem/kalp yetmezliği) ve sürekli kardiyak monitörizasyon izleyin.');
       izlemProtokolu.push('Çok düşük %mBMI (<%70) veya bazal hipofosfatemide dikkatli kademeli kalori artışı ve proaktif fosfat replasmanı uygulayın.');
@@ -738,20 +821,29 @@
     const olcumOzet = [
       bki !== null ? `BKİ: ${bicimMg(bki)} kg/m²` : null,
       medyanBki !== null ? `50p Medyan BKİ: ${bicimMg(medyanBki)} kg/m² (${referansEtiket})` : `Referans: ${referansEtiket}`,
-      mBmiYuzde !== null ? `%mBMI: %${bicimMg(mBmiYuzde)}` : null,
+      mBmiYuzde !== null ? `%mBMI: %${bicimMg(mBmiYuzde)}` : 'Antropometri henüz girilmedi',
     ].filter(Boolean).join(' · ');
 
     const not = [
       'PEDİATRİ SERVİSİ YEME BOZUKLUĞU & REFEEDING KONSÜLTASYON NOTU',
       `- Antropometrik Özet: ${olcumOzet}`,
-      `- Tıbbi Yatış Değerlendirmesi (AAP 2021 / SAHM 2022): ${yatisGerekli ? 'PEDİATRİ SERVİSİ TIBBİ STABİLİZASYON YATIŞI ÖNERİLİR.' : 'Akut fizyolojik yatış kırmızı bayrağı saptanmadı.'}`,
+      `- Tıbbi Yatış Değerlendirmesi (AAP 2021 / SAHM 2022): ${
+        veriBekleniyor
+          ? 'Klinik ölçüm ve vital bulgu girişi bekleniyor.'
+          : yatisGerekli
+            ? 'PEDİATRİ SERVİSİ TIBBİ STABİLİZASYON YATIŞI ÖNERİLİR.'
+            : 'Girilen parametrelerde akut fizyolojik yatış kırmızı bayrağı saptanmadı.'
+      }`,
       ...(kirmiziBayraklar.length ? ['- Tetiklenen Kırmızı Bayraklar: ' + kirmiziBayraklar.join('; ') + '.'] : []),
-      `- Refeeding Sendromu Risk Kademesi: ${refeedingRiski === 'yuksek' ? 'YÜKSEK RİSK' : refeedingRiski === 'orta-standart' ? 'ORTA / STANDART YATIŞ RİSKİ' : 'DÜŞÜK / AYAKTAN İZLEM'}.`,
+      `- Refeeding Sendromu Risk Kademesi: ${refeedingRiski === 'yuksek' ? 'YÜKSEK RİSK' : refeedingRiski === 'orta-standart' ? 'ORTA / STANDART YATIŞ RİSKİ' : 'DÜŞÜK / DEĞERLENDİRME BEKLENİYOR'}.`,
       ...izlemProtokolu.map(p => `- İzlem Önerisi: ${p}`),
       '- Psikiyatrik Ortak Bakım: Yatak istirahati (bradikardi/ortostatik düzelene dek), öğün sırası ve öğün sonrası 30–60 dk yapılandırılmış gözlem/banyo-tuvalet denetimi ve aile destekli beslenme iş birliği önerilir.',
     ].join('\n');
 
     return {
+      gecerli: true,
+      veriBekleniyor,
+      hatalar: [],
       referans,
       bki,
       medyanBki,
@@ -1052,8 +1144,8 @@
       if (adim4El) adim4El.textContent = eriskin ? `Belirlenen erişkin rolleri: ${eriskin}` : 'Güvenilir aile üyesi / okul danışmanı:';
       if (adim6El) {
         adim6El.textContent = aracKisitlama.length
-          ? aracKisitlama.map((k) => '• ' + (ARAC_KISITLAMA_ETIKET[k] || k)).join('\n')
-          : '• Evdeki tüm ilaçlar kilit altına alındı.  • Kesici/toksik araçlar ve varsa ateşli silah uzaklaştırıldı.';
+          ? aracKisitlama.map((k) => '☑ ' + (ARAC_KISITLAMA_ETIKET[k] || k)).join('\n')
+          : '☐ Evdeki tüm ilaçların kilit altına alınması   ☐ Kesici/toksik araçların ve varsa ateşli silahın uzaklaştırılması   ☐ Pencere/oda güvenliği';
       }
 
       const notPre = document.getElementById('ig-konsultasyon-notu');
@@ -1311,40 +1403,56 @@
       const kutu = document.getElementById('yb-triyaj-sonuc');
       if (kutu) {
         temizleEleman(kutu);
-        kutu.className =
-          'sonuc-kutu ' +
-          (sonuc.yatisGerekli || sonuc.refeedingRiski === 'yuksek' ? 'seviye-kirmizi' : 'seviye-yesil');
+        if (!sonuc.gecerli) {
+          kutu.className = 'sonuc-kutu seviye-sari';
+          kutu.appendChild(elOlustur('h4', '', 'Geçerli Klinik Ölçüm Aralığı Girin'));
+          const ulHata = elOlustur('ul', 'madde-liste ust-bosluk');
+          sonuc.hatalar.forEach((h) => ulHata.appendChild(elOlustur('li', '', h)));
+          kutu.appendChild(ulHata);
+        } else if (sonuc.veriBekleniyor) {
+          kutu.className = 'sonuc-kutu seviye-sari';
+          kutu.appendChild(
+            elOlustur('h4', '', 'Ölçüm Bekleniyor — Boy/Ağırlık, %mBMI veya Vital Bulguları Girin')
+          );
+          const ulProt = elOlustur('ul', 'madde-liste ust-bosluk');
+          sonuc.izlemProtokolu.forEach((p) => ulProt.appendChild(elOlustur('li', '', p)));
+          kutu.appendChild(ulProt);
+        } else {
+          kutu.className =
+            'sonuc-kutu ' +
+            (sonuc.yatisGerekli || sonuc.refeedingRiski === 'yuksek' ? 'seviye-kirmizi' : 'seviye-yesil');
 
-        const baslik = sonuc.yatisGerekli
-          ? 'PEDİATRİ SERVİSİ TIBBİ STABİLİZASYON YATIŞI ÖNERİLİR (AAP 2021 / SAHM 2022)'
-          : 'Akut Tıbbi Yatış Kırmızı Bayrağı Saptanmadı — Yakın Ortak Ayaktan İzlem';
-        kutu.appendChild(elOlustur('h4', '', baslik));
+          const baslik = sonuc.yatisGerekli
+            ? 'PEDİATRİ SERVİSİ TIBBİ STABİLİZASYON YATIŞI ÖNERİLİR (AAP 2021 / SAHM 2022)'
+            : 'Akut Tıbbi Yatış Kırmızı Bayrağı Saptanmadı — Yakın Ortak Ayaktan İzlem';
+          kutu.appendChild(elOlustur('h4', '', baslik));
 
-        const metrikSatir = [
-          sonuc.bki !== null ? `Hesaplanan BKİ: ${bicimMg(sonuc.bki)} kg/m²` : null,
-          sonuc.medyanBki !== null ? `50p Medyan BKİ: ${bicimMg(sonuc.medyanBki)} kg/m²` : null,
-          sonuc.mBmiYuzde !== null ? `%mBMI: %${bicimMg(sonuc.mBmiYuzde)}` : '%mBMI hesaplamak için boy/ağırlık veya doğrudan %mBMI girin',
-          `Refeeding Riski: ${
-            sonuc.refeedingRiski === 'yuksek'
-              ? 'YÜKSEK RİSK'
-              : sonuc.refeedingRiski === 'orta-standart'
-                ? 'ORTA / STANDART YATIŞ RİSKİ'
-                : 'DÜŞÜK / BELİRSİZ'
-          }`,
-        ]
-          .filter(Boolean)
-          .join(' · ');
-        kutu.appendChild(elOlustur('p', 'ust-bosluk', metrikSatir));
+          const metrikSatir = [
+            sonuc.bki !== null ? `Hesaplanan BKİ: ${bicimMg(sonuc.bki)} kg/m²` : null,
+            sonuc.medyanBki !== null ? `50p Medyan BKİ: ${bicimMg(sonuc.medyanBki)} kg/m²` : null,
+            sonuc.mBmiYuzde !== null ? `%mBMI: %${bicimMg(sonuc.mBmiYuzde)}` : '%mBMI hesaplamak için boy/ağırlık veya doğrudan %mBMI girin',
+            `Refeeding Riski: ${
+              sonuc.refeedingRiski === 'yuksek'
+                ? 'YÜKSEK RİSK'
+                : sonuc.refeedingRiski === 'orta-standart'
+                  ? 'ORTA / STANDART YATIŞ RİSKİ'
+                  : 'DÜŞÜK / BELİRSİZ'
+            }`,
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          kutu.appendChild(elOlustur('p', 'ust-bosluk', metrikSatir));
 
-        if (sonuc.kirmiziBayraklar.length > 0) {
-          const ulKb = elOlustur('ul', 'madde-liste ust-bosluk');
-          sonuc.kirmiziBayraklar.forEach((b) => ulKb.appendChild(elOlustur('li', '', b)));
-          kutu.appendChild(ulKb);
+          if (sonuc.kirmiziBayraklar.length > 0) {
+            const ulKb = elOlustur('ul', 'madde-liste ust-bosluk');
+            sonuc.kirmiziBayraklar.forEach((b) => ulKb.appendChild(elOlustur('li', '', b)));
+            kutu.appendChild(ulKb);
+          }
+
+          const ulProt = elOlustur('ul', 'madde-liste ust-bosluk');
+          sonuc.izlemProtokolu.forEach((p) => ulProt.appendChild(elOlustur('li', '', p)));
+          kutu.appendChild(ulProt);
         }
-
-        const ulProt = elOlustur('ul', 'madde-liste ust-bosluk');
-        sonuc.izlemProtokolu.forEach((p) => ulProt.appendChild(elOlustur('li', '', p)));
-        kutu.appendChild(ulProt);
       }
 
       const pre = document.getElementById('yb-konsultasyon-notu');
@@ -1380,6 +1488,8 @@
     );
     document.getElementById('yb-temizle')?.addEventListener('click', () => {
       [
+        'yb-boy',
+        'yb-kilo',
         'yb-dogrudan-mbmi',
         'yb-kh',
         'yb-gece-nabiz',

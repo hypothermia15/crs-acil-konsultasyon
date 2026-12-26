@@ -183,8 +183,19 @@ assert.equal(document.documentElement.dataset.fontSize, 'md');
 // 3. KVKK sıfır kalıcılık testi + 4 modül etkileşim ve konsültasyon notları
 const uiKayitSayisiOnce = storageKayitlari.length;
 
+// Finding #2: Türkçe virgüllü ondalıkların ("35,4") tarayıcı tarafından silinmemesi için type="number" kullanılmamalı
+assert.equal(
+  all('input[type="number"]').length,
+  0,
+  'Klinik sayısal alanlar tarayıcı yerel ayar bağımsızlığı için type="text" + inputmode kullanmalı'
+);
+
 // Modül 1: İntihar & Stanley-Brown Güvenlik Planı
 go('#/intihar-guvenlik');
+// Finding #5: Tarama öncesi sahte negatif onay ve geçmiş zamanlı araç kısıtlama metni olmamalı
+assert.doesNotMatch(text('#ig-konsultasyon-notu'), /kırmızı bayrağı saptanmadı/i);
+assert.match(text('#yazdir-adim-6'), /☐/);
+
 check('#ig-nssi', true);
 assert.match(text('#ig-triyaj-sonuc'), /Yakın Ayaktan|Güvenlik Planı/i);
 check('#ig-aktif-plan', true);
@@ -222,14 +233,32 @@ check('[data-bfcrs="mutizm"]', true);
 check('[data-bfcrs="stupor"]', true);
 check('[data-bfcrs="postur-alma"]', true);
 assert.match(text('#kt-lorazepam-kutu'), /antipsikotikleri/i);
+assert.doesNotMatch(text('#kt-konsultasyon-notu'), /Serotonin Sendromu/i);
 check('#kt-serotonerjik', true);
 check('[data-toksidrom-belirti="induklenebilir-klonus"]', true);
 check('[data-toksidrom-belirti="diyaforez"]', true);
 assert.match(text('#kt-ayirici-sonuc'), /Serotonin Sendromu/);
 assert.match(text('#kt-konsultasyon-notu'), /3\/14/);
 
-// Modül 4: Yeme Bozukluğu & Refeeding
+// Modül 4: Yeme Bozukluğu & Refeeding (Finding #1 & #3)
 go('#/yeme-refeeding');
+assert.equal($('#yb-boy').value, '', 'Boy alanı ön-dolgulu sahte değer içermemeli');
+assert.equal($('#yb-kilo').value, '', 'Ağırlık alanı ön-dolgulu sahte değer içermemeli');
+assert.doesNotMatch(text('#yb-konsultasyon-notu'), /79,9/);
+
+input('#yb-dogrudan-mbmi', '66');
+assert.match(text('#yb-triyaj-sonuc'), /YATIŞ/i);
+assert.match(text('#yb-triyaj-sonuc'), /YÜKSEK RİSK/i);
+
+input('#yb-sicaklik', '354');
+assert.ok($('#yb-triyaj-sonuc').classList.contains('seviye-sari'), 'Aralık dışı sıcaklık sarı uyarı vermeli');
+assert.doesNotMatch(text('#yb-triyaj-sonuc'), /Kırmızı Bayrağı Saptanmadı/i);
+
+$('#yb-temizle').click();
+assert.equal($('#yb-boy').value, '');
+assert.equal($('#yb-kilo').value, '');
+assert.equal($('#yb-dogrudan-mbmi').value, '');
+
 input('#yb-yas', '15');
 input('#yb-boy', '160');
 input('#yb-kilo', '36');
@@ -252,17 +281,24 @@ for (const kayit of storageKayitlari) {
   assert.ok(!/Odaya kapanma|55|35,2|mutizm/i.test(kayit.v));
 }
 
-// 4. @media print A4 Güvenlik Planı baskı kuralları ve el yazısı imza satırları
+// 4. @media print A4 Güvenlik Planı, prefers-reduced-motion ve koyu tema .cip:hover kontrastı (Finding #7)
 assert.match(cssText, /@media\s+print/);
 assert.match(cssText, /\.ust[\s\S]*display:\s*none\s*!important/);
 assert.match(cssText, /#ffffff/i);
 assert.match(cssText, /#000000/i);
+assert.match(cssText, /prefers-reduced-motion:\s*reduce/);
+assert.match(cssText, /data-theme="dark"\][\s\S]*\.cip:hover/);
 const yazdirMetin = text('#yazdir-guvenlik-plani');
 for (const zorunluImza of ['Tarih', 'Genç', 'Bakımveren', 'Hekim']) {
   assert.ok(yazdirMetin.includes(zorunluImza), `Baskı sayfasında el yazısı satırı eksik: ${zorunluImza}`);
 }
 
-// 5. Triyaj Pusulası (6 senaryo), 12 Nöbet Vakası (12/12, sıfır localStorage) ve 25 DOI Kaynakça
+// 5. Triyaj Pusulası (6 senaryo), 12 Nöbet Vakası (12/12, sıfır localStorage), 25 DOI ve README English Summary (Finding #8)
+const readmeText = read('README.md');
+assert.match(readmeText, /## English Summary/);
+assert.match(readmeText, /actions\/workflows\/dogrulama\.yml\/badge\.svg/);
+assert.match(readmeText, /actions\/workflows\/doi-kontrol\.yml\/badge\.svg/);
+
 go('#/pusula');
 const pusulaDugmeleri = all('[data-pusula-hedef]');
 assert.equal(pusulaDugmeleri.length, 6, 'Triyaj pusulasında 6 acil başvuru senaryosu olmalı');

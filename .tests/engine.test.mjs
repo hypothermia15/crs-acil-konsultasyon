@@ -208,4 +208,69 @@ test('Kaynakca (25 benzersiz DOI) ve 12 Nobet Vakasi sema butunlugu', () => {
     assert.ok(v.dogru >= 0 && v.dogru <= 3);
     assert.ok(dois.has(v.doi), `Vaka ${v.id} kaynakcada kayitli bir DOI gostermeli: ${v.doi}`);
   }
+  const benzersizDogruIndeksler = new Set(E.VAKA_SORULARI_12.map(v => v.dogru));
+  assert.ok(benzersizDogruIndeksler.size >= 3, '12 vakanin tamami ayni sik (dogru: 1) olmamali');
+});
+
+test('Modul 1, 2, 3, 4 sinir durumlari: veri-bekleniyor notu, bilinmeyen etiyoloji kilidi, saf katatoni notu ve yeme aralik dogrulamasi', () => {
+  // Finding #5: veri-bekleniyor durumunda yanlis-negatif "kirmizi bayragi saptanmadi" yazilmamali
+  const bekleyenNot = E.uretGuvenlikPlaniNotu({ duzey: 'veri-bekleniyor' });
+  assert.doesNotMatch(bekleyenNot, /kırmızı bayrağı saptanmadı/i);
+  assert.match(bekleyenNot, /henüz işaretlenmedi/i);
+
+  // Finding #6: tanimsiz etiyoloji kapali hata vermeli (Lorazepam'a dusmemeli)
+  const bilinmeyenEtiyoloji = E.hesaplaAjitasyonDoz({ yas: 14, kilo: 52, etiyoloji: 'delirium' });
+  assert.equal(bilinmeyenEtiyoloji.gecerli, false);
+  assert.equal(bilinmeyenEtiyoloji.oneriler.length, 0);
+
+  // Finding #4: saf katatonide (0 toksidrom belirtisi) Serotonin Sendromu / siproheptadin onerilmemeli
+  const safKatatoni = E.degerlendirKatatoniVeToksidrom({
+    bfcrsSecili: ['mutizm', 'stupor', 'postur-alma'],
+    belirtiler: [],
+    serotonerjikAjan: false,
+    dopaminAntagonisti: false,
+  });
+  assert.doesNotMatch(safKatatoni.konsultasyonNotu, /Serotonin Sendromu/i);
+  assert.doesNotMatch(safKatatoni.konsultasyonNotu, /siproheptadin/i);
+  assert.match(safKatatoni.konsultasyonNotu, /Lorazepam/i);
+
+  // Finding #1: dogrudanMBmi boy/kilo dolu olsa bile acikca girildiginde oncelik almali
+  const dogrudanOncelik = E.hesaplaYemeTriyaj({
+    referans: 'neyzi2015',
+    cinsiyet: 'kiz',
+    yas: '15',
+    boyCm: '162',
+    kiloKg: '44',
+    dogrudanMBmi: '66',
+  });
+  assert.equal(dogrudanOncelik.mBmiYuzde, 66);
+  assert.equal(dogrudanOncelik.yatisGerekli, true);
+  assert.equal(dogrudanOncelik.refeedingRiski, 'yuksek');
+
+  // Finding #3a & #3b: hizli kilo kaybi (>=15%) ve negatif isaretli ortostatik KB (-24) yatis tetiklemeli
+  const atipikAn = E.hesaplaYemeTriyaj({
+    dogrudanMBmi: '92',
+    hizliKayipYuzde: '20',
+  });
+  assert.equal(atipikAn.yatisGerekli, true);
+  assert.equal(atipikAn.refeedingRiski, 'yuksek');
+
+  const isaretliOrt = E.hesaplaYemeTriyaj({
+    dogrudanMBmi: '88',
+    ortostatikSistolik: '-24',
+  });
+  assert.equal(isaretliOrt.yatisGerekli, true);
+
+  // Finding #3c: aralik disi veya sayisal olmayan girdiler yesil onay yerine gecerli: false dondurmeli
+  for (const bozuk of [
+    { yas: '7', boyCm: '130', kiloKg: '25' },
+    { yas: '14', boyCm: '160', kiloKg: '14' },
+    { dogrudanMBmi: '36' },
+    { dogrudanMBmi: '85', sicaklik: '354' },
+    { dogrudanMBmi: '85', kalpHizi: 'abc' },
+  ]) {
+    const r = E.hesaplaYemeTriyaj(bozuk);
+    assert.equal(r.gecerli, false, `Bozuk girdi gecerli:false olmali: ${JSON.stringify(bozuk)}`);
+    assert.ok(Array.isArray(r.hatalar) && r.hatalar.length >= 1);
+  }
 });

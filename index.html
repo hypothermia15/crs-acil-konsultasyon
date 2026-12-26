@@ -362,11 +362,11 @@
       <div class="form-izgara">
         <div class="alan-grup">
           <label for="aj-yas"><strong>Yaş (yıl, 4–18)</strong></label>
-          <input type="number" id="aj-yas" min="4" max="18" step="1" value="13" inputmode="numeric">
+          <input type="text" id="aj-yas" value="13" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="aj-kilo"><strong>Vücut Ağırlığı (kg, 10–120)</strong></label>
-          <input type="number" id="aj-kilo" min="10" max="120" step="0.5" value="48" inputmode="decimal">
+          <input type="text" id="aj-kilo" value="48" inputmode="decimal" autocomplete="off">
         </div>
       </div>
       <div class="alan-grup ust-bosluk">
@@ -565,19 +565,19 @@
         </div>
         <div class="alan-grup">
           <label for="yb-yas"><strong>Yaş (8–18 yıl)</strong></label>
-          <input type="number" id="yb-yas" min="8" max="18" step="0.5" value="15" inputmode="decimal">
+          <input type="text" id="yb-yas" value="15" inputmode="decimal" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-boy"><strong>Boy (cm, 100–210)</strong></label>
-          <input type="number" id="yb-boy" min="100" max="210" step="0.5" value="162" inputmode="decimal">
+          <input type="text" id="yb-boy" placeholder="Örn. 162" inputmode="decimal" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-kilo"><strong>Ağırlık (kg, 15–120)</strong></label>
-          <input type="number" id="yb-kilo" min="15" max="120" step="0.1" value="44" inputmode="decimal">
+          <input type="text" id="yb-kilo" placeholder="Örn. 44" inputmode="decimal" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-dogrudan-mbmi"><strong>Doğrudan %mBMI (opsiyonel, 40–130)</strong></label>
-          <input type="number" id="yb-dogrudan-mbmi" min="40" max="130" step="0.5" placeholder="Boy/kilo yoksa girin" inputmode="decimal">
+          <input type="text" id="yb-dogrudan-mbmi" placeholder="Boy/kilo yoksa veya doğrudan girin" inputmode="decimal" autocomplete="off">
         </div>
       </div>
     </div>
@@ -587,43 +587,43 @@
       <div class="form-izgara uc-kolon">
         <div class="alan-grup">
           <label for="yb-kh"><strong>Gündüz KH (/dk)</strong></label>
-          <input type="number" id="yb-kh" min="20" max="200" step="1" placeholder="Eşik &lt; 50" inputmode="numeric">
+          <input type="text" id="yb-kh" placeholder="Eşik &lt; 50" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-gece-nabiz"><strong>Gece KH (/dk)</strong></label>
-          <input type="number" id="yb-gece-nabiz" min="20" max="200" step="1" placeholder="Eşik &lt; 45" inputmode="numeric">
+          <input type="text" id="yb-gece-nabiz" placeholder="Eşik &lt; 45" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-sicaklik"><strong>Sıcaklık (°C)</strong></label>
-          <input type="number" id="yb-sicaklik" min="30" max="42" step="0.1" placeholder="Eşik &lt; 35,6" inputmode="decimal">
+          <input type="text" id="yb-sicaklik" placeholder="Eşik &lt; 35,6" inputmode="decimal" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-sistolik"><strong>Sistolik KB (mmHg)</strong></label>
-          <input type="number" id="yb-sistolik" min="50" max="180" step="1" placeholder="Eşik &lt; 90" inputmode="numeric">
+          <input type="text" id="yb-sistolik" placeholder="Eşik &lt; 90" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-diyastolik"><strong>Diyastolik KB (mmHg)</strong></label>
-          <input type="number" id="yb-diyastolik" min="25" max="120" step="1" placeholder="Eşik &lt; 45" inputmode="numeric">
+          <input type="text" id="yb-diyastolik" placeholder="Eşik &lt; 45" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-qtc"><strong>EKG QTc (ms)</strong></label>
-          <input type="number" id="yb-qtc" min="300" max="700" step="1" placeholder="Eşik &gt; 450" inputmode="numeric">
+          <input type="text" id="yb-qtc" placeholder="Eşik &gt; 450" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-ort-nabiz"><strong>Ortostatik &Delta;KH (+/dk)</strong></label>
-          <input type="number" id="yb-ort-nabiz" min="0" max="100" step="1" placeholder="Eşik &gt; 20" inputmode="numeric">
+          <input type="text" id="yb-ort-nabiz" placeholder="Eşik &gt; 20" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
-          <label for="yb-ort-sistolik"><strong>Ortostatik &Delta;KB (-mmHg)</strong></label>
-          <input type="number" id="yb-ort-sistolik" min="0" max="80" step="1" placeholder="Eşik &gt; 20" inputmode="numeric">
+          <label for="yb-ort-sistolik"><strong>Ortostatik &Delta;KB (mmHg düşüş)</strong></label>
+          <input type="text" id="yb-ort-sistolik" placeholder="Eşik &gt; 20" inputmode="decimal" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-aclik-gun"><strong>Akut Açlık Süresi (gün)</strong></label>
-          <input type="number" id="yb-aclik-gun" min="0" max="60" step="1" placeholder="&ge; 5 yüksek risk" inputmode="numeric">
+          <input type="text" id="yb-aclik-gun" placeholder="&ge; 5 yüksek risk" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="yb-kayip-yuzde"><strong>Son 1–3 Ay Kilo Kaybı (%)</strong></label>
-          <input type="number" id="yb-kayip-yuzde" min="0" max="60" step="1" placeholder="&ge; %15 yüksek risk" inputmode="numeric">
+          <input type="text" id="yb-kayip-yuzde" placeholder="&ge; %15 yüksek risk" inputmode="decimal" autocomplete="off">
         </div>
       </div>
 

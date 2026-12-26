@@ -1,7 +1,8 @@
 # ÇRS Acil & Pediatri Konsültasyon Cep Atlası
 
-[![Canlı Rehber](https://img.shields.io/badge/Canl%C4%B1_Atlas-hypothermia15.github.io-273ba8?style=flat-square)](https://hypothermia15.github.io/crs-acil-konsultasyon/)
-[![Çevrimdışı PWA](https://img.shields.io/badge/%C3%87evrimd%C4%B1%C5%9F%C4%B1_Destek-PWA_Haz%C4%B1r-0f6b63?style=flat-square)](https://hypothermia15.github.io/crs-acil-konsultasyon/)
+[![Regresyon ve Klinik Motor Doğrulaması](https://github.com/hypothermia15/crs-acil-konsultasyon/actions/workflows/dogrulama.yml/badge.svg)](https://github.com/hypothermia15/crs-acil-konsultasyon/actions/workflows/dogrulama.yml)
+[![Haftalık DOI Doğrulaması](https://github.com/hypothermia15/crs-acil-konsultasyon/actions/workflows/doi-kontrol.yml/badge.svg)](https://github.com/hypothermia15/crs-acil-konsultasyon/actions/workflows/doi-kontrol.yml)
+[![Canlı Atlas](https://img.shields.io/badge/Canl%C4%B1_Atlas-hypothermia15.github.io-273ba8?style=flat-square)](https://hypothermia15.github.io/crs-acil-konsultasyon/)
 [![KVKK](https://img.shields.io/badge/Hasta_Verisi_Kayd%C4%B1-%250_S%C4%B1f%C4%B1r_Kal%C4%B1c%C4%B1l%C4%B1k-1f6b3e?style=flat-square)](#kvkk-ve-veri-mahremiyeti)
 [![Lisans: CC BY-NC-SA 4.0](https://img.shields.io/badge/Lisans-CC_BY--NC--SA_4.0-7d5609?style=flat-square)](./LICENSE)
 
@@ -44,6 +45,15 @@
 ## Klinik Sorumluluk Sınırı
 
 Bu yazılım yalnızca tıp hekimleri ve tıp eğitimi alan sağlık profesyonelleri için kanıta dayalı eğitim ve karar destek aracı olarak hazırlanmıştır. Tanı, yatış, taburculuk ve ilaç/doz kararları hastayı muayene eden hekimin klinik değerlendirmesine, güncel Kısa Ürün Bilgisi (KÜB) kontrollerine ve kurum içi uzman konsültasyonuna dayanır.
+
+---
+
+## English Summary
+
+**CAP Emergency & Pediatric Consultation Pocket Atlas (`crs-acil-konsultasyon`)** is an open-source, zero-data, offline-capable clinical decision-support and resident training atlas authored by **Assoc. Prof. Miraç Barış Usta, MD** (Ondokuz Mayıs University Faculty of Medicine, Department of Child and Adolescent Psychiatry, Samsun, Türkiye).
+
+- **Clinical Coverage:** (1) ASQ / C-SSRS suicide-risk red-flag triage with a single-page monochrome A4 printable **Stanley–Brown 6-Step Personal Safety Plan** (`@media print`); (2) **Project BETA** pediatric acute agitation management with age-stratified single-dose ceilings (`4–5 y` non-pharmacological lock, `6–11 y` child ceilings, `12–18 y` adolescent ceilings) and contraindication guards; (3) **Bush–Francis (BFCRS)** 14-item catatonia screening, Lorazepam challenge protocol, and 4-way differential comparator (**Hunter** Serotonin Toxicity, **Gurrera** NMS, Anticholinergic Toxidrome, and **CAPD / Graus 2016 Anti-NMDAR encephalitis**); and (4) Restrictive eating-disorder medical hospitalization & refeeding syndrome triage supporting both **Neyzi et al. 2015 (Turkish reference)** and **CDC 2000** median BMI percentiles alongside **AAP 2021 / SAHM 2022 / ASPEN 2020 / StRONG RCT** protocols, plus 12 night-shift case simulations and **25 Crossref-verified DOIs**.
+- **Privacy by Design (KVKK / GDPR):** Zero backend, zero cookies, strict CSP (`connect-src 'none'`), zero patient-identifying fields, and zero clinical persistence in `localStorage`.
 
 ## Atıf ve Lisans
 

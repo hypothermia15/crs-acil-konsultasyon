@@ -522,12 +522,25 @@ main#icerik {
   font-weight: 600;
   cursor: pointer;
 }
-.cip:hover, .cip.aktif {
+.cip:hover, .cip:focus-visible, .cip.aktif {
   background: var(--vurgu);
   border-color: var(--vurgu);
   color: #ffffff;
 }
-:root[data-theme="dark"] .cip.aktif { color: #0f1218; }
+:root[data-theme="dark"] .cip:hover,
+:root[data-theme="dark"] .cip:focus-visible,
+:root[data-theme="dark"] .cip.aktif {
+  color: #0f1218;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) .cip:hover,
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) .cip:focus-visible,
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) .cip.aktif,
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) .dugme-vurgu,
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) .tema-grup button[aria-pressed="true"] {
+    color: #0f1218;
+  }
+}
 
 .dugme {
   display: inline-flex;
@@ -802,6 +815,16 @@ main#icerik {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   main#icerik { padding: 18px 16px 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .kart:hover { transform: none; }
 }
 
 /* Tek sayfa A4 Stanley–Brown Kişisel Güvenlik Planı Baskı Stili */

@@ -235,10 +235,27 @@ check('[data-bfcrs="postur-alma"]', true);
 assert.match(text('#kt-lorazepam-kutu'), /antipsikotikleri/i);
 assert.doesNotMatch(text('#kt-konsultasyon-notu'), /Serotonin Sendromu/i);
 check('#kt-serotonerjik', true);
+for (const alan of ['#kt-konsultasyon-notu', '#kt-ayirici-sonuc']) {
+  assert.doesNotMatch(text(alan), /derhal kesin|siproheptadin/i, `Yalnızca ilaç maruziyeti tedavi önermemeli: ${alan}`);
+  assert.match(text(alan), /Serotonerjik ilaç maruziyeti var/);
+}
+assert.match(text('#kt-konsultasyon-notu'), /Birincil Katatoni Yaklaşımı/);
 check('[data-toksidrom-belirti="induklenebilir-klonus"]', true);
 check('[data-toksidrom-belirti="diyaforez"]', true);
 assert.match(text('#kt-ayirici-sonuc'), /Serotonin Sendromu/);
+assert.match(text('#kt-konsultasyon-notu'), /Öncelikli Ayırıcı Sıralama: Serotonin Sendromu.*siproheptadin/);
 assert.match(text('#kt-konsultasyon-notu'), /3\/14/);
+check('#kt-serotonerjik', false);
+check('[data-toksidrom-belirti="induklenebilir-klonus"]', false);
+check('[data-toksidrom-belirti="diyaforez"]', false);
+check('#kt-dopamin', true);
+check('[data-toksidrom-belirti="ates-38"]', true);
+for (const alan of ['#kt-konsultasyon-notu', '#kt-ayirici-sonuc']) {
+  assert.match(text(alan), /Tek NMS bulgusu işaretlendi/);
+  assert.doesNotMatch(text(alan), /derhal kesin|dantrolen/i, `Tek NMS bulgusu tedavi önermemeli: ${alan}`);
+}
+check('[data-toksidrom-belirti="kursun-boru-rijidite"]', true);
+assert.match(text('#kt-konsultasyon-notu'), /Öncelikli Ayırıcı Sıralama: Nöroleptik Malign Sendrom.*derhal kesin.*dantrolen/);
 
 // Modül 4: Yeme Bozukluğu & Refeeding (Finding #1 & #3)
 go('#/yeme-refeeding');

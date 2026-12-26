@@ -1,0 +1,211 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../rehber.js';
+
+const E = globalThis.CRSAcil;
+
+test('parseKlinikSayi: bos alanlari asla 0 yapmaz ve Turkce virgulu ondalik sayiya cevirir', () => {
+  assert.ok(E, 'globalThis.CRSAcil tanimli olmali');
+  assert.equal(E.parseKlinikSayi(''), null);
+  assert.equal(E.parseKlinikSayi('   '), null);
+  assert.equal(E.parseKlinikSayi(null), null);
+  assert.equal(E.parseKlinikSayi(undefined), null);
+  assert.equal(E.parseKlinikSayi('abc'), null);
+  assert.equal(E.parseKlinikSayi('35,4'), 35.4);
+  assert.equal(E.parseKlinikSayi(' 42.5 '), 42.5);
+  assert.equal(E.parseKlinikSayi(0), 0);
+});
+
+test('Modul 1 (Intihar Triyaj): NSSI ile intihar girisimini ve kisitlanabilir arac erisimini ayirir', () => {
+  const bos = E.degerlendirIntiharTriyaj({});
+  assert.equal(bos.duzey, 'veri-bekleniyor');
+
+  const yalnizNssi = E.degerlendirIntiharTriyaj({
+    pasifOlumDusuncesi: true,
+    nssiOykusu: true,
+    aktifPlanNiyet: false,
+    son3AyGirisim: false,
+    psikozKomutVarsanisi: false,
+    agirAjitasyonMadde: false,
+    guvenilirBakimverenYok: false,
+    aracKisitlanamiyor: false,
+  });
+  assert.equal(yalnizNssi.duzey, 'yakin-ayaktan-guvenlik-plani');
+  assert.equal(yalnizNssi.tetiklenenKirmiziBayraklar.length, 0);
+
+  for (const bayrak of ['aktifPlanNiyet', 'son3AyGirisim', 'psikozKomutVarsanisi', 'agirAjitasyonMadde', 'guvenilirBakimverenYok', 'aracKisitlanamiyor']) {
+    const r = E.degerlendirIntiharTriyaj({ [bayrak]: true });
+    assert.equal(r.duzey, 'acil-yatakli-gozlem', `${bayrak} acil yatakli gozlem tetiklemeli`);
+    assert.ok(r.tetiklenenKirmiziBayraklar.length >= 1);
+  }
+
+  const not = E.uretGuvenlikPlaniNotu({
+    duzey: 'yakin-ayaktan-guvenlik-plani',
+    uyariIsaretleri: 'Yalniz kalma, uykusuzluk',
+    icselBasEtme: 'Nefes egzersizi, muzik dinleme',
+    sosyalDestek: 'Abla ile salonda oturma',
+    guvenilirEriskinler: 'Anne, Okul Psikolojik Danismani',
+    aracKisitlama: ['ilac-kilitli', 'kesici-kaldirildi'],
+  });
+  assert.match(not, /112/);
+  assert.match(not, /Stanley/i);
+  assert.match(not, /ilaç/i);
+});
+
+test('Modul 2 (Akut Ajitasyon): yas kademeli (4-5, 6-11, 12-18) tek doz tavanlarini ve kontrendikasyonlari uygular', () => {
+  assert.equal(E.hesaplaAjitasyonDoz({ yas: 3, kilo: 15, etiyoloji: 'osb' }).gecerli, false);
+  assert.equal(E.hesaplaAjitasyonDoz({ yas: 12, kilo: 130, etiyoloji: 'psikoz' }).gecerli, false);
+  assert.equal(E.hesaplaAjitasyonDoz({ yas: '', kilo: 40, etiyoloji: 'osb' }).gecerli, false);
+
+  const kucuk = E.hesaplaAjitasyonDoz({ yas: 5, kilo: 20, etiyoloji: 'osb' });
+  assert.equal(kucuk.gecerli, true);
+  assert.equal(kucuk.farmakoterapiUygun, false);
+  assert.equal(kucuk.yasGrubu, '4-5');
+  assert.equal(kucuk.oneriler.length, 0);
+
+  // 10 yas, 55 kg cocuk: lorazepam 0.05*55=2.75 mg -> cocuk tavani 1 mg olmali (2 mg degil!)
+  const cocukAnk = E.hesaplaAjitasyonDoz({ yas: 10, kilo: 55, etiyoloji: 'anksiyete' });
+  assert.equal(cocukAnk.gecerli, true);
+  assert.equal(cocukAnk.yasGrubu, '6-11');
+  const lor = cocukAnk.oneriler.find(x => /lorazepam/i.test(x.ajan));
+  assert.ok(lor);
+  assert.equal(lor.tavanMg, 1);
+  assert.equal(lor.tavanUygulandi, true);
+
+  // 10 yas, 60 kg psikoz: haloperidol cocuk tavani 2.5 mg, olanzapin cocuk tavani 5 mg + parenteral BZD kontrendikasyonu
+  const cocukPsikoz = E.hesaplaAjitasyonDoz({ yas: 10, kilo: 60, etiyoloji: 'psikoz' });
+  const halCocuk = cocukPsikoz.oneriler.find(x => /haloperidol/i.test(x.ajan));
+  const olaCocuk = cocukPsikoz.oneriler.find(x => /olanzapin/i.test(x.ajan));
+  assert.equal(halCocuk.tavanMg, 2.5);
+  assert.equal(halCocuk.tavanUygulandi, true);
+  assert.equal(olaCocuk.tavanMg, 5);
+  assert.match(olaCocuk.uyari, /benzodiazepin/i);
+  assert.match(cocukPsikoz.konsultasyonNotu, /benzodiazepin/i);
+
+  // 16 yas, 110 kg ergen psikoz: haloperidol ergen tavani 5 mg, olanzapin ergen tavani 10 mg
+  const ergenPsikoz = E.hesaplaAjitasyonDoz({ yas: 16, kilo: 110, etiyoloji: 'psikoz' });
+  assert.equal(ergenPsikoz.yasGrubu, '12-18');
+  assert.equal(ergenPsikoz.oneriler.find(x => /haloperidol/i.test(x.ajan)).tavanMg, 5);
+  assert.equal(ergenPsikoz.oneriler.find(x => /olanzapin/i.test(x.ajan)).tavanMg, 10);
+
+  // Deliryum dali: benzodiazepin ve antikolinerjik kacinma uyarisi zorunlu
+  const del = E.hesaplaAjitasyonDoz({ yas: 15, kilo: 70, etiyoloji: 'deliryum' });
+  assert.ok(del.genelUyarilar.some(u => /antikolinerjik/i.test(u) && /benzodiazepin/i.test(u)));
+  assert.match(del.konsultasyonNotu, /antikolinerjik/i);
+});
+
+test('Modul 3 (Katatoni & Toksidrom): Bush-Francis >=2 esigi ve Hunter Serotonin karar kurallarini dogrular', () => {
+  const tek = E.degerlendirKatatoniVeToksidrom({
+    bfcrsSecili: ['mutizm'],
+    belirtiler: [],
+    serotonerjikAjan: false,
+    dopaminAntagonisti: false,
+  });
+  assert.equal(tek.katatoniSuphesi, false);
+
+  const kat = E.degerlendirKatatoniVeToksidrom({
+    bfcrsSecili: ['mutizm', 'stupor', 'postur-alma'],
+    belirtiler: [],
+    serotonerjikAjan: false,
+    dopaminAntagonisti: false,
+  });
+  assert.equal(kat.bfcrsSayisi, 3);
+  assert.equal(kat.katatoniSuphesi, true);
+  assert.ok(kat.lorazepamProtokolu.some(s => /antipsikotik/i.test(s)));
+
+  const hunter1 = E.degerlendirKatatoniVeToksidrom({
+    bfcrsSecili: [],
+    belirtiler: ['spontan-klonus'],
+    serotonerjikAjan: true,
+    dopaminAntagonisti: false,
+  });
+  assert.equal(hunter1.hunterOlasi, true);
+
+  const hunterNoAgent = E.degerlendirKatatoniVeToksidrom({
+    bfcrsSecili: [],
+    belirtiler: ['spontan-klonus'],
+    serotonerjikAjan: false,
+    dopaminAntagonisti: false,
+  });
+  assert.equal(hunterNoAgent.hunterOlasi, false);
+
+  const hunter2 = E.degerlendirKatatoniVeToksidrom({
+    bfcrsSecili: [],
+    belirtiler: ['induklenebilir-klonus', 'diyaforez'],
+    serotonerjikAjan: true,
+    dopaminAntagonisti: false,
+  });
+  assert.equal(hunter2.hunterOlasi, true);
+});
+
+test('Modul 4 (Yeme & Refeeding): bos vitallerde sahte bradikardi uretmez, Neyzi 2015 vs CDC 2000 %mBMI farkini hesaplar', () => {
+  const temiz = E.hesaplaYemeTriyaj({
+    referans: 'neyzi2015',
+    dogrudanMBmi: '88',
+    kalpHizi: '',
+    sistolikKb: '',
+    ortostatikNabiz: '',
+    ortostatikSistolik: '',
+    sicaklik: '',
+    qtc: '',
+  });
+  assert.equal(temiz.yatisGerekli, false);
+  assert.equal(temiz.kirmiziBayraklar.length, 0);
+
+  // 13 yas erkek, 158 cm, 35 kg -> BKI = 14.02
+  // Neyzi 2015 medyan = 19.9 -> %mBMI = 70.5% (<=75% yatis kirmizi bayragi!)
+  const neyzi = E.hesaplaYemeTriyaj({
+    referans: 'neyzi2015',
+    cinsiyet: 'erkek',
+    yas: '13',
+    boyCm: '158',
+    kiloKg: '35',
+  });
+  assert.equal(neyzi.medyanBki, 19.9);
+  assert.ok(Math.abs(neyzi.mBmiYuzde - 70.5) < 0.2);
+  assert.equal(neyzi.yatisGerekli, true);
+  assert.equal(neyzi.refeedingRiski, 'orta-standart');
+  assert.match(neyzi.konsultasyonNotu, /Neyzi/i);
+
+  // Ayni olguda CDC 2000 medyan = 18.44 -> %mBMI = 76.0% (>75%, tek basina yatis tetiklemez)
+  const cdc = E.hesaplaYemeTriyaj({
+    referans: 'cdc2000',
+    cinsiyet: 'erkek',
+    yas: '13',
+    boyCm: '158',
+    kiloKg: '35',
+  });
+  assert.equal(cdc.medyanBki, 18.44);
+  assert.ok(cdc.mBmiYuzde > 75.5);
+  assert.equal(cdc.yatisGerekli, false);
+
+  // Agir refeeding riski (%mBMI < 70 veya bazal hipofosfatemi)
+  const agir = E.hesaplaYemeTriyaj({
+    referans: 'neyzi2015',
+    dogrudanMBmi: '66,5',
+    kalpHizi: '46',
+    sicaklik: '35,4',
+    hipofosfatemi: true,
+  });
+  assert.equal(agir.yatisGerekli, true);
+  assert.equal(agir.refeedingRiski, 'yuksek');
+  assert.ok(agir.kirmiziBayraklar.length >= 3);
+  assert.match(agir.konsultasyonNotu, /tiamin/i);
+});
+
+test('Kaynakca (25 benzersiz DOI) ve 12 Nobet Vakasi sema butunlugu', () => {
+  assert.equal(E.KAYNAKCA_25.length, 25);
+  const dois = new Set(E.KAYNAKCA_25.map(k => k.doi));
+  assert.equal(dois.size, 25);
+  for (const d of dois) {
+    assert.match(d, /^10\.\d{4,9}\/\S+$/);
+  }
+  assert.ok(dois.has('10.4274/jcrpe.2183'), 'Neyzi 2015 DOI bulunmali');
+
+  assert.equal(E.VAKA_SORULARI_12.length, 12);
+  for (const v of E.VAKA_SORULARI_12) {
+    assert.equal(v.secenekler.length, 4);
+    assert.ok(v.dogru >= 0 && v.dogru <= 3);
+    assert.ok(dois.has(v.doi), `Vaka ${v.id} kaynakcada kayitli bir DOI gostermeli: ${v.doi}`);
+  }
+});

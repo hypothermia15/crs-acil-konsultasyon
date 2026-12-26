@@ -397,3 +397,29 @@ test('Toksidrom: ozgul bulgu varken siralama ve tedavi cumlesi korunur, tedavi c
   assert.match(antikolinerjik.konsultasyonNotu, /Öncelikli Ayırıcı Sıralama: Antikolinerjik Toksidrom/);
   assert.match(antikolinerjik.konsultasyonNotu, /İlaç Maruziyeti: Serotonerjik ilaç maruziyeti var/);
 });
+
+test('Toksidrom: NMS tedavi cumlesi maruziyetle birlikte dort bulgudan en az ikisini ister', () => {
+  const bulgular = ['ates-38', 'kursun-boru-rijidite', 'yuksek-ck', 'otonomik-instabilite'];
+  const tedavi = /Antipsikotiği derhal kesin|bromokriptin|dantrolen/;
+  const nms = (r) => r.ayiriciSirali.find((s) => s.tablo.startsWith('Nöroleptik'));
+  // Dort bulgunun butun alt kumeleri, maruziyet var/yok, katatoni taramasi pozitif/negatif
+  for (let maske = 0; maske < 16; maske += 1) {
+    const belirtiler = bulgular.filter((_, i) => maske & (1 << i));
+    for (const dopaminAntagonisti of [true, false]) {
+      for (const bfcrsSecili of [[], ['mutizm', 'stupor']]) {
+        for (const ek of [[], ['yavas-baslangic', 'diyaforez', 'ajitasyon']]) {
+          const r = E.degerlendirKatatoniVeToksidrom({ bfcrsSecili, dopaminAntagonisti, belirtiler: [...belirtiler, ...ek] });
+          const ad = JSON.stringify({ dopaminAntagonisti, belirtiler, bfcrs: bfcrsSecili.length, ek: ek.length });
+          const beklenen = dopaminAntagonisti && belirtiler.length >= 2;
+          assert.equal(tedavi.test(nms(r).kritikNot), beklenen, `ekran: ${ad}`);
+          assert.equal(tedavi.test(r.konsultasyonNotu), beklenen, `not: ${ad}`);
+          assert.equal(
+            /Tek NMS bulgusu işaretlendi.*ne dışlar.*Sonraki antipsikotik dozundan önce/.test(r.konsultasyonNotu),
+            dopaminAntagonisti && belirtiler.length === 1,
+            `tek bulgu: ${ad}`
+          );
+        }
+      }
+    }
+  }
+});

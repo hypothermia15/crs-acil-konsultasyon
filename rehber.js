@@ -578,6 +578,12 @@
     const topla = (kalemler) => kalemler.reduce((toplam, [isaretli, puan]) => toplam + (isaretli ? puan : 0), 0);
     const puanla = (ozgul, destekleyici) => (topla(ozgul) > 0 ? topla(ozgul) + topla(destekleyici) : 0);
 
+    // NMS tedavi cümlesi için dopamin antagonisti maruziyetine ek olarak bu dört bulgudan en az ikisi aranır.
+    // Bulgular Gurrera 2011 uzlaşısındandır; iki bulgu eşiği atlasın gösterim kuralıdır, doğrulanmış bir kesme noktası değildir.
+    const nmsBulguSayisi = ['ates-38', 'kursun-boru-rijidite', 'yuksek-ck', 'otonomik-instabilite'].filter((b) =>
+      belirtiler.has(b)
+    ).length;
+
     const skorlar = [
       {
         tablo: 'Serotonin Sendromu (Hunter Ölçütleri)',
@@ -619,9 +625,11 @@
         maruziyetNotu: dopaminAntagonisti
           ? 'Dopamin antagonisti maruziyeti (veya dopaminerjik ilacın kesilmesi) var; NMS’ye özgü bulgu işaretlenmedi. Rijidite, ateş, otonomik bulgular ve CK’yi izleyin.'
           : '',
-        kritikNot: dopaminAntagonisti
-          ? 'Antipsikotiği derhal kesin, agresif İV hidrasyon, CK/böbrek fonksiyonu/miyoglobinüri takibi, benzodiazepin ve yoğun bakım (bromokriptin/dantrolen/EKT) planlayın.'
-          : 'Dopamin antagonisti maruziyeti (veya dopaminerjik ilacın kesilmesi) işaretlenmedi; NMS bu öykü olmadan desteklenmez. İlaç öyküsünü netleştirin; malign katatoni, serotonin sendromu, enfeksiyon/ensefalit ve metabolik nedenleri değerlendirin, vital bulguları ve CK’yi izleyin.',
+        kritikNot: !dopaminAntagonisti
+          ? 'Dopamin antagonisti maruziyeti (veya dopaminerjik ilacın kesilmesi) işaretlenmedi; NMS bu öykü olmadan desteklenmez. İlaç öyküsünü netleştirin; malign katatoni, serotonin sendromu, enfeksiyon/ensefalit ve metabolik nedenleri değerlendirin, vital bulguları ve CK’yi izleyin.'
+          : nmsBulguSayisi >= 2
+            ? 'Antipsikotiği derhal kesin, agresif İV hidrasyon, CK/böbrek fonksiyonu/miyoglobinüri takibi, benzodiazepin ve yoğun bakım (bromokriptin/dantrolen/EKT) planlayın.'
+            : 'Tek NMS bulgusu işaretlendi; bu sonuç NMS’yi ne doğrular ne dışlar. Ateş, rijidite, bilinç durumu ve otonomik bulguları yeniden muayene edin, CK isteyin; enfeksiyon/ensefalit, malign katatoni, serotonin sendromu ve metabolik nedenleri değerlendirin. Sonraki antipsikotik dozundan önce hastayı yeniden değerlendirin.',
       },
       {
         tablo: 'Antikolinerjik Toksidrom',

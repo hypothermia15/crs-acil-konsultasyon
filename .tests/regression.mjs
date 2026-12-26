@@ -196,9 +196,9 @@ go('#/intihar-guvenlik');
 assert.doesNotMatch(text('#ig-konsultasyon-notu'), /kırmızı bayrağı saptanmadı/i);
 assert.match(text('#yazdir-adim-6'), /☐/);
 
-check('#ig-nssi', true);
-assert.match(text('#ig-triyaj-sonuc'), /Yakın Ayaktan|Güvenlik Planı/i);
-check('#ig-aktif-plan', true);
+input('#ig-nssi', 'evet', 'change');
+assert.match(text('#ig-triyaj-sonuc'), /TARAMA EKSİK/);
+input('#ig-aktif-plan', 'evet', 'change');
 assert.match(text('#ig-triyaj-sonuc'), /1:1|Yataklı/i);
 
 input('#sp-uyari', 'Odaya kapanma ve uyku bozukluğu');
@@ -264,7 +264,7 @@ assert.match(text('#yb-triyaj-sonuc'), /Tıbbi Risk Uyarısı/i);
 assert.match(text('#yb-triyaj-sonuc'), /YÜKSEK RİSK/i);
 
 input('#yb-sicaklik', '354');
-assert.ok($('#yb-triyaj-sonuc').classList.contains('seviye-sari'), 'Aralık dışı sıcaklık sarı uyarı vermeli');
+assert.ok($('#yb-triyaj-sonuc').classList.contains('seviye-kirmizi'), 'Hatalı sıcaklık %mBMI uyarısını gizlememeli');
 assert.doesNotMatch(text('#yb-triyaj-sonuc'), /Kırmızı Bayrağı Saptanmadı/i);
 
 $('#yb-temizle').click();
@@ -338,5 +338,63 @@ go('#/kaynakca');
 const doiLinkleri = all('#v-kaynakca a[href^="https://doi.org/10."]');
 const benzersizDoiler = new Set(doiLinkleri.map((a) => a.getAttribute('href')));
 assert.equal(benzersizDoiler.size, 25, 'Kaynakça görünümünde 25 benzersiz https://doi.org/10... bağlantısı olmalı');
+
+// Kontrol listesindeki bilinmeyenler, uyarı önceliği ve sıfırlama
+$('#ig-temizle').click();
+assert.equal(all('[data-intihar-bayrak]').length, 10);
+for (const el of all('[data-intihar-bayrak]')) {
+  assert.equal(el.value, '');
+  input(el, 'hayir', 'change');
+}
+assert.match(text('#ig-triyaj-sonuc'), /KLİNİK DEĞERLENDİRME/);
+input('#ig-simdi', '', 'change');
+assert.match(text('#ig-triyaj-sonuc'), /TARAMA EKSİK/);
+input('#ig-simdi', 'evet', 'change');
+assert.match(text('#ig-konsultasyon-notu'), /Yalnız bırakmayın/);
+
+$('#aj-temizle').click();
+input('#aj-yas', '16');
+input('#aj-kilo', '50');
+assert.match(text('#aj-doz-sonuc'), /etiyolojisini seçin/);
+input('#aj-etiyoloji', 'psikoz', 'change');
+assert.match(text('#aj-doz-sonuc'), /GÜVENLİK KİLİDİ/);
+input('#aj-gecmis', 'yok', 'change');
+assert.match(text('#aj-konsultasyon-notu'), /Olanzapin \(PO \/ ODT \/ İM/);
+input('#aj-gecmis', 'bzd', 'change');
+assert.doesNotMatch(text('#aj-konsultasyon-notu'), /Olanzapin \(PO \/ ODT \/ İM/);
+$('#aj-temizle').click();
+assert.equal($('#aj-gecmis').value, '');
+assert.doesNotMatch(text('#aj-konsultasyon-notu'), /Olanzapin/);
+
+$('#yb-temizle').click();
+input('#yb-boy', '1,6');
+input('#yb-kh', '38');
+for (const id of ['#yb-triyaj-sonuc', '#yb-konsultasyon-notu']) {
+  assert.match(text(id), /bradikardi/);
+  assert.match(text(id), /Boy/);
+}
+assert.ok($('#yb-triyaj-sonuc').classList.contains('seviye-kirmizi'));
+
+// Aynı kökendeki başka uygulamaların önbellekleri korunur.
+const handlers = {};
+const silinenler = [];
+let aktif;
+const self = {
+  addEventListener: (ad, fn) => { handlers[ad] = fn; },
+  clients: { claim() {} }, skipWaiting() {},
+  registration: { scope: 'https://example.org/crs-acil-konsultasyon/' },
+};
+const caches = {
+  open: async key => { aktif = key; return { addAll: async () => {} }; },
+  keys: async () => [aktif, 'diger-proje-v1', 'crs-acil-konsultasyon-eski'],
+  delete: async key => silinenler.push(key),
+};
+runInNewContext(read('sw.js'), { self, caches, URL });
+for (const ad of ['install', 'activate']) {
+  await new Promise((resolve) => handlers[ad]({ waitUntil: resolve }));
+}
+assert.deepEqual(silinenler, ['crs-acil-konsultasyon-eski']);
+handlers.fetch({ request: { method: 'GET', url: 'https://example.org/baska/rehber.js' },
+  respondWith() { assert.fail('Kapsam dışı istek'); } });
 
 console.log('REGRESSION_OK: 8 rota, KVKK sifir-kalicilik, @media print A4, 6 pusula, 12/12 vaka, 25/25 DOI');

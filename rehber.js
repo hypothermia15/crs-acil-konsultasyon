@@ -257,6 +257,9 @@
 
   function degerlendirIntiharTriyaj(girdi = {}) {
     const kirmizi = [];
+    if (girdi.guncelDusunce) {
+      kirmizi.push('Şu anda öz kıyım düşüncesi var. Yalnız bırakmayın ve acil ruh sağlığı değerlendirmesi sağlayın.');
+    }
     if (girdi.aktifPlanNiyet) {
       kirmizi.push('Aktif öz kıyım niyeti, özgül yöntem/zaman planı veya hazırlık davranışı');
     }
@@ -276,22 +279,6 @@
       kirmizi.push('Ev içi ölümcül araçların (ateşli silah, yüksek riskli ilaç/toksin) güvenli biçimde kısıtlanamaması');
     }
 
-    const herhangiVeri =
-      kirmizi.length > 0 ||
-      Boolean(girdi.pasifOlumDusuncesi) ||
-      Boolean(girdi.niyetsizGeciciDusunce) ||
-      Boolean(girdi.nssiOykusu);
-
-    if (!herhangiVeri) {
-      return {
-        duzey: 'veri-bekleniyor',
-        tetiklenenKirmiziBayraklar: [],
-        onerilenAdimlar: [
-          'ASQ / C-SSRS tarama alanlarını işaretleyerek klinik risk çerçevesini görüntüleyin.',
-        ],
-      };
-    }
-
     if (kirmizi.length > 0) {
       return {
         duzey: 'acil-yatakli-gozlem',
@@ -305,19 +292,23 @@
       };
     }
 
-    const notlar = [
-      'Stanley–Brown 6 adımlı Kişisel Güvenlik Planını gençle birlikte somut ifadelerle doldurun ve A4 kopyasını aileye teslim edin.',
-      'Bakımverenle ev içi ölümcül araç kısıtlamasını (tüm ilaçların kilitlenmesi, kesici/toksik maddelerin ve varsa ateşli silahın uzaklaştırılması) teyit edin.',
-      '24–72 saat içinde erken ÇRS poliklinik kontrol randevusunu ve kötüleşme halinde 112 / Çocuk Acil başvuru eşiğini yazılı olarak netleştirin.',
+    const alanlar = [
+      'guncelDusunce', 'aktifPlanNiyet', 'son3AyGirisim', 'psikozKomutVarsanisi',
+      'agirAjitasyonMadde', 'guvenilirBakimverenYok', 'aracKisitlanamiyor',
+      'pasifOlumDusuncesi', 'niyetsizGeciciDusunce', 'nssiOykusu',
     ];
-    if (girdi.nssiOykusu) {
-      notlar.push('Öz kıyım niyetsiz kendine zarar verme (NSSI) işlevini (duygu regülasyonu / gerginlik azaltma) ve yakın dönem niyet kaymasını her vizitte yeniden sorgulayın.');
-    }
-
+    const eksik = alanlar.filter(k => typeof girdi[k] !== 'boolean').length;
+    const onerilenAdimlar = [];
+    if (eksik) onerilenAdimlar.push('Değerlendirilmeyen alan sayısı: ' + eksik + '. Önce güncel öz kıyım düşüncesini sorgulayın.');
+    if (girdi.nssiOykusu) onerilenAdimlar.push('Kendine zarar verme davranışının işlevini ve niyet değişimini değerlendirin.');
+    onerilenAdimlar.push(
+      'Pozitif taramada kısa öz kıyım güvenlik değerlendirmesi (BSSA) yapın. Bu listeyle taburculuk kararı verilemez.',
+      'Güvenlik planını, bakımveren gözetimini, ölümcül araçlara erişimi ve izlem gereksinimini değerlendirin.'
+    );
     return {
-      duzey: 'yakin-ayaktan-guvenlik-plani',
+      duzey: eksik ? 'veri-bekleniyor' : 'klinik-degerlendirme',
       tetiklenenKirmiziBayraklar: [],
-      onerilenAdimlar: notlar,
+      onerilenAdimlar,
     };
   }
 
@@ -331,18 +322,18 @@
       if (Array.isArray(plan.tetiklenenKirmiziBayraklar) && plan.tetiklenenKirmiziBayraklar.length > 0) {
         satirlar.push('Saptanan Kırmızı Bayraklar: ' + plan.tetiklenenKirmiziBayraklar.join('; ') + '.');
       }
-    } else if (plan.duzey === 'yakin-ayaktan-guvenlik-plani') {
-      satirlar.push('Klinik Triyaj Çerçevesi: Akut yatış kırmızı bayrağı saptanmadı; güvenilir bakımveren gözetimi altında Stanley–Brown Kişisel Güvenlik Planı ve 24–72 saat içinde yakın ÇRS kontrolü planlandı.');
+    } else if (plan.duzey === 'klinik-degerlendirme') {
+      satirlar.push('Kontrol listesi tamamlandı. Pozitif taramada BSSA gerekir. Taburculuk kararı verilmedi.');
     } else {
-      satirlar.push('Klinik Triyaj Çerçevesi: ASQ / C-SSRS kırmızı bayrak taraması henüz işaretlenmedi — klinik yatış ve güvenli gözlem değerlendirmesini ayrıca belirtiniz.');
+      satirlar.push('Tarama eksik. Tüm alanlar henüz işaretlenmedi. İzlem kararı verilemez.');
     }
 
     satirlar.push('');
     satirlar.push('Stanley–Brown 6 Adımlı Güvenlik Planı Özeti:');
-    satirlar.push('1. Uyarı İşaretleri: ' + (plan.uyariIsaretleri || 'Görüşmede ele alındı.'));
-    satirlar.push('2. İçsel Baş Etme Adımları: ' + (plan.icselBasEtme || 'Görüşmede ele alındı.'));
-    satirlar.push('3. Güvenli Sosyal Ortamlar / Kişiler: ' + (plan.sosyalDestek || 'Görüşmede ele alındı.'));
-    satirlar.push('4. Yardım İstenecek Güvenilir Erişkin Rolleri: ' + (plan.guvenilirEriskinler || 'Aile / bakımveren.'));
+    satirlar.push('1. Uyarı İşaretleri: ' + (plan.uyariIsaretleri || 'Belirtilmedi.'));
+    satirlar.push('2. İçsel Baş Etme Adımları: ' + (plan.icselBasEtme || 'Belirtilmedi.'));
+    satirlar.push('3. Güvenli Sosyal Ortamlar / Kişiler: ' + (plan.sosyalDestek || 'Belirtilmedi.'));
+    satirlar.push('4. Yardım İstenecek Güvenilir Erişkin Rolleri: ' + (plan.guvenilirEriskinler || 'Belirtilmedi.'));
     satirlar.push('5. Acil Başvuru Hatları: 112 Acil Çağrı Merkezi, en yakın Çocuk Acil / Psikiyatri Acil Servisi ve takip eden ÇRS Polikliniği.');
 
     const seciliAraclar = Array.isArray(plan.aracKisitlama) ? plan.aracKisitlama : [];
@@ -369,12 +360,12 @@
     const GECERLI_ETIYOLOJILER = ['osb', 'psikoz', 'deliryum', 'anksiyete'];
     const yas = parseKlinikSayi(girdi.yas);
     const kilo = parseKlinikSayi(girdi.kilo);
-    const etiyoloji = girdi.etiyoloji === undefined ? 'osb' : girdi.etiyoloji;
+    const etiyoloji = girdi.etiyoloji;
 
     if (!GECERLI_ETIYOLOJILER.includes(etiyoloji)) {
       return {
         gecerli: false,
-        hata: 'Geçersiz ajitasyon etiyolojisi seçildi (yalnızca osb, psikoz, deliryum, anksiyete desteklenir).',
+        hata: 'Lütfen ajitasyon etiyolojisini seçin.',
         farmakoterapiUygun: false,
         genelUyarilar: [],
         oneriler: [],
@@ -422,6 +413,10 @@
       };
     }
 
+    const parenteralKilit = girdi.parenteralGecmis !== 'yok';
+    if (parenteralKilit && ['anksiyete', 'psikoz'].includes(etiyoloji)) {
+      genelUyarilar.push('GÜVENLİK KİLİDİ: Son 2 saatte parenteral olanzapin veya benzodiazepin kullanımı var ya da dışlanamadı. Her iki ilacın parenteral seçenekleri gizlendi. Önceki dozları ve etkileşimleri hekim değerlendirmelidir.');
+    }
     const cocukMu = yas < 12;
     const yasGrubu = cocukMu ? '6-11' : '12-18';
     const oneriler = [];
@@ -429,15 +424,22 @@
     if (etiyoloji === 'osb') {
       genelUyarilar.push('OSB / Zihinsel Yetersizlikte benzodiazepinler ve difenhidramin sık paradoksal disinhibisyon/ajitasyon artışı yapar; kaçının.');
       const rispTavan = cocukMu ? (kilo < 40 ? 0.5 : 1) : 1;
-      const risp = hesaplaMgKgAralik(kilo, 0.01, 0.02, rispTavan, 0.25);
-      oneriler.push({
-        ajan: 'Risperidon',
-        yol: 'PO (tablet / oral solüsyon)',
-        dozMetni: `${risp.aralik} tek doz (0,01–0,02 mg/kg; tek doz tavanı: ${bicimMg(rispTavan)} mg)`,
-        tavanMg: rispTavan,
-        tavanUygulandi: risp.tavanUygulandi,
-        uyari: 'Somatik ağrı/konstipasyon dışlandıktan sonra oral ilk seçenek; sedasyon ve EPS açısından izleyin.',
-      });
+      // Gerson 2019, Tablo 2. İki aralığın kesişimini 0,01 mg hassasiyetle içe yuvarla.
+      const alt = Math.max(0.25, Math.ceil(kilo / 2) / 100);
+      const ust = Math.min(rispTavan, Math.floor(kilo) / 100);
+      if (alt > ust) {
+        genelUyarilar.push('Risperidon için Project BETA (Gerson 2019, Tablo 2) alt sınırı 0,25 mg, ağırlığa göre üst sınırı aşıyor. Otomatik doz gösterilmedi. Uzman değerlendirmesi gerekir.');
+      } else {
+        const aralik = alt === ust ? bicimMg(alt) : bicimMg(alt) + '–' + bicimMg(ust);
+        oneriler.push({
+          ajan: 'Risperidon',
+          yol: 'PO (tablet / oral solüsyon)',
+          dozMetni: `${aralik} mg tek doz (Gerson 2019, Tablo 2: 0,005–0,01 mg/kg ve 0,25–1 mg; tek doz tavanı: ${bicimMg(rispTavan)} mg)`,
+          tavanMg: rispTavan,
+          tavanUygulandi: kilo * 0.01 > rispTavan,
+          uyari: 'Somatik ağrı/konstipasyon dışlandıktan sonra oral ilk seçenek; sedasyon ve EPS açısından izleyin.',
+        });
+      }
       const ariTavan = cocukMu ? 2.5 : 5;
       const ariMetin = cocukMu ? '1–2 mg' : '2–5 mg';
       oneriler.push({
@@ -461,10 +463,10 @@
         uyari: 'Oral kabul eden hastada birinci basamak; öncesinde katatoni bulgularını dışlayın.',
       });
       const olaTavan = cocukMu ? 5 : 10;
-      const olaAralik = cocukMu ? '1,25–2,5 mg (PO/ODT)' : '2,5–5 mg (PO/ODT veya oral alamayanda İM)';
+      const olaAralik = cocukMu ? '1,25–2,5 mg' : '2,5–5 mg';
       oneriler.push({
         ajan: 'Olanzapin',
-        yol: cocukMu ? 'PO / ODT (<12 yaş sınırlı veri)' : 'PO / ODT / İM',
+        yol: cocukMu ? 'PO / ODT (<12 yaş sınırlı veri)' : parenteralKilit ? 'PO / ODT' : 'PO / ODT / İM (oral alamıyorsa)',
         dozMetni: `${olaAralik} (tek doz tavanı: ${bicimMg(olaTavan)} mg)`,
         tavanMg: olaTavan,
         tavanUygulandi: false,
@@ -508,7 +510,7 @@
       const lor = hesaplaMgKgAralik(kilo, 0.025, 0.05, lorTavan, 0.25);
       oneriler.push({
         ajan: 'Lorazepam',
-        yol: 'PO / İM / İV',
+        yol: parenteralKilit ? 'PO' : 'PO / İM / İV',
         dozMetni: `${lor.aralik} tek doz (0,025–0,05 mg/kg; tek doz tavanı: ${bicimMg(lorTavan)} mg)`,
         tavanMg: lorTavan,
         tavanUygulandi: lor.tavanUygulandi,
@@ -694,23 +696,6 @@
     const akutAclikGun = sayiOkuVeDogrula('akutAclikGun', 'Akut açlık süresi', 0, 90);
     const hizliKayipYuzde = sayiOkuVeDogrula('hizliKayipYuzde', 'Kilo kaybı yüzdesi', 0, 70);
 
-    if (hatalar.length > 0) {
-      return {
-        gecerli: false,
-        veriBekleniyor: false,
-        hatalar,
-        referans,
-        bki: null,
-        medyanBki: null,
-        mBmiYuzde: null,
-        yatisGerekli: false,
-        kirmiziBayraklar: [],
-        refeedingRiski: 'dusuk-belirsiz',
-        izlemProtokolu: [],
-        konsultasyonNotu: 'LÜTFEN GİRDİ ARALIKLARINI KONTROL EDİN: ' + hatalar.join(' '),
-      };
-    }
-
     let bki = null;
     let medyanBki = null;
     let mBmiYuzde = null;
@@ -846,9 +831,9 @@
     ].join('\n');
 
     return {
-      gecerli: true,
+      gecerli: !hatalar.length,
       veriBekleniyor,
-      hatalar: [],
+      hatalar,
       referans,
       bki,
       medyanBki,
@@ -857,7 +842,9 @@
       kirmiziBayraklar,
       refeedingRiski,
       izlemProtokolu,
-      konsultasyonNotu: not,
+      konsultasyonNotu: hatalar.length
+        ? ['Ölçüm hatası. Değerlendirme eksik.', ...hatalar, ...kirmiziBayraklar].join('\n')
+        : not,
     };
   }
 
@@ -1093,7 +1080,7 @@
     function guncelleIntiharModulu() {
       const girdi = {};
       document.querySelectorAll('[data-intihar-bayrak]').forEach((cb) => {
-        girdi[cb.getAttribute('data-intihar-bayrak')] = cb.checked;
+        girdi[cb.getAttribute('data-intihar-bayrak')] = cb.value === 'evet' ? true : cb.value === 'hayir' ? false : null;
       });
       const sonuc = degerlendirIntiharTriyaj(girdi);
       const kutu = document.getElementById('ig-triyaj-sonuc');
@@ -1103,16 +1090,14 @@
           'sonuc-kutu ' +
           (sonuc.duzey === 'acil-yatakli-gozlem'
             ? 'seviye-kirmizi'
-            : sonuc.duzey === 'yakin-ayaktan-guvenlik-plani'
-              ? 'seviye-yesil'
-              : 'seviye-sari');
+            : 'seviye-sari');
 
         const baslikMetin =
           sonuc.duzey === 'acil-yatakli-gozlem'
             ? 'ACİL 1:1 GÜVENLİ GÖZLEM & YATAKLI ÇRS KORUMA DEĞERLENDİRMESİ'
-            : sonuc.duzey === 'yakin-ayaktan-guvenlik-plani'
-              ? 'YAKIN AYAKTAN İZLEM (24–72 SAAT) & STANLEY–BROWN GÜVENLİK PLANI ÇERÇEVESİ'
-              : 'TARAMA BEKLENİYOR — ASQ / C-SSRS Alanlarını İşaretleyin';
+            : sonuc.duzey === 'klinik-degerlendirme'
+              ? 'KLİNİK DEĞERLENDİRME GEREKİR'
+              : 'TARAMA EKSİK — İZLEM KARARI VERİLEMEZ';
 
         kutu.appendChild(elOlustur('h4', '', baslikMetin));
 
@@ -1190,7 +1175,8 @@
       panoyaKopyala('ig-konsultasyon-notu', 'ig-kopya-durum')
     );
     document.getElementById('ig-temizle')?.addEventListener('click', () => {
-      document.querySelectorAll('[data-intihar-bayrak], [data-arac-kisitlama]').forEach((cb) => {
+      document.querySelectorAll('[data-intihar-bayrak]').forEach(el => { el.value = ''; });
+      document.querySelectorAll('[data-arac-kisitlama]').forEach((cb) => {
         cb.checked = false;
       });
       ['sp-uyari', 'sp-icsel', 'sp-sosyal', 'sp-eriskin'].forEach((id) => {
@@ -1204,15 +1190,16 @@
     function guncelleAjitasyonModulu() {
       const yas = document.getElementById('aj-yas')?.value;
       const kilo = document.getElementById('aj-kilo')?.value;
-      const etiyoloji = document.getElementById('aj-etiyoloji')?.value || 'osb';
-      const sonuc = hesaplaAjitasyonDoz({ yas, kilo, etiyoloji });
+      const etiyoloji = document.getElementById('aj-etiyoloji')?.value;
+      const parenteralGecmis = document.getElementById('aj-gecmis')?.value;
+      const sonuc = hesaplaAjitasyonDoz({ yas, kilo, etiyoloji, parenteralGecmis });
 
       const kutu = document.getElementById('aj-doz-sonuc');
       if (kutu) {
         temizleEleman(kutu);
         if (!sonuc.gecerli) {
           kutu.className = 'sonuc-kutu seviye-sari';
-          kutu.appendChild(elOlustur('h4', '', 'Geçerli Pediatrik Aralık Girin'));
+          kutu.appendChild(elOlustur('h4', '', 'Doz hesaplanmadı'));
           kutu.appendChild(elOlustur('p', '', sonuc.hata));
         } else if (!sonuc.farmakoterapiUygun) {
           kutu.className = 'sonuc-kutu seviye-kirmizi';
@@ -1221,7 +1208,7 @@
           sonuc.genelUyarilar.forEach((u) => ul.appendChild(elOlustur('li', '', u)));
           kutu.appendChild(ul);
         } else {
-          kutu.className = 'sonuc-kutu seviye-yesil';
+          kutu.className = 'sonuc-kutu seviye-sari';
           kutu.appendChild(
             elOlustur(
               'h4',
@@ -1256,7 +1243,15 @@
     ['aj-yas', 'aj-kilo'].forEach((id) => {
       document.getElementById(id)?.addEventListener('input', guncelleAjitasyonModulu);
     });
-    document.getElementById('aj-etiyoloji')?.addEventListener('change', guncelleAjitasyonModulu);
+    for (const id of ['aj-etiyoloji', 'aj-gecmis']) {
+      document.getElementById(id)?.addEventListener('change', guncelleAjitasyonModulu);
+    }
+    document.getElementById('aj-temizle')?.addEventListener('click', () => {
+      for (const id of ['aj-yas', 'aj-kilo', 'aj-etiyoloji', 'aj-gecmis']) {
+        document.getElementById(id).value = '';
+      }
+      guncelleAjitasyonModulu();
+    });
     document.querySelectorAll('[data-aj-ornek]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const [y, k, e] = (btn.getAttribute('data-aj-ornek') || '').split(',');
@@ -1266,6 +1261,7 @@
         if (yasEl) yasEl.value = y;
         if (kiloEl) kiloEl.value = k;
         if (etEl) etEl.value = e;
+        document.getElementById('aj-gecmis').value = '';
         guncelleAjitasyonModulu();
       });
     });
@@ -1410,10 +1406,12 @@
       if (kutu) {
         temizleEleman(kutu);
         if (!sonuc.gecerli) {
-          kutu.className = 'sonuc-kutu seviye-sari';
-          kutu.appendChild(elOlustur('h4', '', 'Geçerli Klinik Ölçüm Aralığı Girin'));
+          kutu.className = sonuc.yatisGerekli ? 'sonuc-kutu seviye-kirmizi' : 'sonuc-kutu seviye-sari';
+          kutu.appendChild(elOlustur('h4', '', sonuc.yatisGerekli
+            ? 'Tıbbi Risk Uyarısı — Hatalı ölçümleri de düzeltin'
+            : 'Geçerli Klinik Ölçüm Aralığı Girin'));
           const ulHata = elOlustur('ul', 'madde-liste ust-bosluk');
-          sonuc.hatalar.forEach((h) => ulHata.appendChild(elOlustur('li', '', h)));
+          [...sonuc.kirmiziBayraklar, ...sonuc.hatalar].forEach((h) => ulHata.appendChild(elOlustur('li', '', h)));
           kutu.appendChild(ulHata);
         } else if (sonuc.veriBekleniyor) {
           kutu.className = 'sonuc-kutu seviye-sari';

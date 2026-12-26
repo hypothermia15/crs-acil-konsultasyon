@@ -34,6 +34,13 @@
 
 ---
 
+## Klinik güvenlik kontrolleri
+
+- Öz kıyım kontrol listesinde yanıtsız alanlar negatif sayılmaz. Güncel düşünce acil uyarı üretir. Liste otomatik taburculuk veya ayaktan izlem önermez. [NIMH acil servis değerlendirme rehberi](https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials/youth-ed/youth-emergency-department-brief-suicide-safety-assessment-guide)
+- Etiyoloji seçilmeden doz gösterilmez. OSB dalında risperidon için [Gerson ve ark., 2019, Tablo 2](https://doi.org/10.5811/westjem.2019.1.41344) aralıklarının kesişimi kullanılır. Kesişim yoksa hesaplama durur. Bu kesişim ve içe yuvarlama atlasın ihtiyati uygulama tercihleridir.
+- Son iki saatte parenteral olanzapin veya benzodiazepin uygulaması dışlanamıyorsa her iki ilacın parenteral seçenekleri gizlenir. Bu süre atlasın gösterim kuralıdır. Süre dolması ya da oral seçeneğin görünmesi güvenlik onayı sağlamaz. Her yeni olguda formu sıfırlayın.
+- Hatalı ölçümler diğer geçerli verilerle saptanan tıbbi uyarıları gizlemez.
+
 ## KVKK ve Veri Mahremiyeti
 
 - Uygulamada **hasta adı, soyadı, T.C. kimlik numarası, doğum tarihi veya telefon numarası** isteyen hiçbir alan bulunmaz; basılı A4 güvenlik planındaki isim ve imzalar yalnızca kağıt çıktı alındıktan sonra el yazısıyla doldurulur.

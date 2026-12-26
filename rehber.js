@@ -688,6 +688,7 @@
     const diyastolikKb = sayiOkuVeDogrula('diyastolikKb', 'Diyastolik KB', 20, 140);
     const ortostatikNabiz = sayiOkuVeDogrula('ortostatikNabiz', 'Ortostatik nabız artışı', 0, 120);
     const ortostatikSistolik = sayiOkuVeDogrula('ortostatikSistolik', 'Ortostatik sistolik KB değişimi', -100, 100);
+    const ortostatikDiyastolik = sayiOkuVeDogrula('ortostatikDiyastolik', 'Ortostatik diyastolik KB düşüşü', 0, 100);
     const sicaklik = sayiOkuVeDogrula('sicaklik', 'Vücut sıcaklığı', 25, 43);
     const qtc = sayiOkuVeDogrula('qtc', 'EKG QTc', 250, 750);
     const akutAclikGun = sayiOkuVeDogrula('akutAclikGun', 'Akut açlık süresi', 0, 90);
@@ -746,10 +747,13 @@
       kirmiziBayraklar.push(`Diyastolik hipotansiyon (${bicimMg(diyastolikKb)} mmHg < 45 mmHg)`);
     }
     if (ortostatikNabiz !== null && ortostatikNabiz > 20) {
-      kirmiziBayraklar.push(`Ortostatik taşikardi (Δ nabız: +${bicimMg(ortostatikNabiz)}/dk > 20/dk)`);
+      kirmiziBayraklar.push(`Ortostatik nabız artışı (AAP 2021; Δ nabız: +${bicimMg(ortostatikNabiz)}/dk > 20/dk)`);
     }
     if (ortSistolikMutlak !== null && ortSistolikMutlak > 20) {
       kirmiziBayraklar.push(`Ortostatik sistolik KB düşüşü (Δ KB: -${bicimMg(ortSistolikMutlak)} mmHg > 20 mmHg)`);
+    }
+    if (ortostatikDiyastolik !== null && ortostatikDiyastolik > 10) {
+      kirmiziBayraklar.push(`Ortostatik diyastolik KB düşüşü (${bicimMg(ortostatikDiyastolik)} mmHg > 10 mmHg)`);
     }
     if (sicaklik !== null && sicaklik < 35.6) {
       kirmiziBayraklar.push(`Hipotermi (Vücut sıcaklığı: ${bicimMg(sicaklik)} °C < 35,6 °C)`);
@@ -782,6 +786,7 @@
       diyastolikKb !== null ||
       ortostatikNabiz !== null ||
       ortSistolikMutlak !== null ||
+      ortostatikDiyastolik !== null ||
       sicaklik !== null ||
       qtc !== null ||
       akutAclikGun !== null ||
@@ -815,7 +820,7 @@
       izlemProtokolu.push('StRONG RKÇ (Garber 2021) Çerçevesi: Bazal elektrolitleri normal orta-ağır malnütrisyonda (%mBMI %70–75) yakın fosfor/elektrolit izlemi altında aşırı düşük kalorili yavaş besleme ("underfeeding") tuzağından kaçının.');
       izlemProtokolu.push('İlk 72 saat günlük serum fosfor, potasyum, magnezyum, glukoz + sabah yatak içi ortostatik vital ve kardiyak monitörizasyon planlayın.');
     } else {
-      izlemProtokolu.push('Tıbbi yatış kırmızı bayrağı saptanmadı; yakın pediatri + ÇRS + beslenme uzmanı ortak ayaktan takibi, ortostatik vital ve bazal elektrolit/EKG kontrolü sürdürülür.');
+      izlemProtokolu.push('Girilen ölçümlerde taranan kırmızı bayrak saptanmadı. Eksik ölçümler değerlendirilmedi; bu sonuç ayaktan izlem veya taburculuk önerisi değildir.');
     }
 
     const olcumOzet = [
@@ -827,12 +832,12 @@
     const not = [
       'PEDİATRİ SERVİSİ YEME BOZUKLUĞU & REFEEDING KONSÜLTASYON NOTU',
       `- Antropometrik Özet: ${olcumOzet}`,
-      `- Tıbbi Yatış Değerlendirmesi (AAP 2021 / SAHM 2022): ${
+      `- Tıbbi Risk Taraması (kaynaklara göre seçilmiş ölçütler): ${
         veriBekleniyor
           ? 'Klinik ölçüm ve vital bulgu girişi bekleniyor.'
           : yatisGerekli
-            ? 'PEDİATRİ SERVİSİ TIBBİ STABİLİZASYON YATIŞI ÖNERİLİR.'
-            : 'Girilen parametrelerde akut fizyolojik yatış kırmızı bayrağı saptanmadı.'
+            ? 'TIBBİ RİSK UYARISI: Yatış gereksinimini klinik değerlendirmeyle belirleyin.'
+            : 'Girilen ölçümlerde uyarı yok; eksik ölçümler değerlendirilmedi. Yatış veya ayaktan izlem kararı verilemez.'
       }`,
       ...(kirmiziBayraklar.length ? ['- Tetiklenen Kırmızı Bayraklar: ' + kirmiziBayraklar.join('; ') + '.'] : []),
       `- Refeeding Sendromu Risk Kademesi: ${refeedingRiski === 'yuksek' ? 'YÜKSEK RİSK' : refeedingRiski === 'orta-standart' ? 'ORTA / STANDART YATIŞ RİSKİ' : 'DÜŞÜK / DEĞERLENDİRME BEKLENİYOR'}.`,
@@ -1390,6 +1395,7 @@
         diyastolikKb: document.getElementById('yb-diyastolik')?.value,
         ortostatikNabiz: document.getElementById('yb-ort-nabiz')?.value,
         ortostatikSistolik: document.getElementById('yb-ort-sistolik')?.value,
+        ortostatikDiyastolik: document.getElementById('yb-ort-diyastolik')?.value,
         sicaklik: document.getElementById('yb-sicaklik')?.value,
         qtc: document.getElementById('yb-qtc')?.value,
         akutAclikGun: document.getElementById('yb-aclik-gun')?.value,
@@ -1420,11 +1426,11 @@
         } else {
           kutu.className =
             'sonuc-kutu ' +
-            (sonuc.yatisGerekli || sonuc.refeedingRiski === 'yuksek' ? 'seviye-kirmizi' : 'seviye-yesil');
+            (sonuc.yatisGerekli || sonuc.refeedingRiski === 'yuksek' ? 'seviye-kirmizi' : 'seviye-sari');
 
           const baslik = sonuc.yatisGerekli
-            ? 'PEDİATRİ SERVİSİ TIBBİ STABİLİZASYON YATIŞI ÖNERİLİR (AAP 2021 / SAHM 2022)'
-            : 'Akut Tıbbi Yatış Kırmızı Bayrağı Saptanmadı — Yakın Ortak Ayaktan İzlem';
+            ? 'Tıbbi Risk Uyarısı — Yatış Gereksinimini Klinik Olarak Değerlendirin'
+            : 'Girilen Ölçümlerde Uyarı Yok — Eksik Ölçümler Değerlendirilmedi';
           kutu.appendChild(elOlustur('h4', '', baslik));
 
           const metrikSatir = [
@@ -1473,6 +1479,7 @@
       'yb-diyastolik',
       'yb-ort-nabiz',
       'yb-ort-sistolik',
+      'yb-ort-diyastolik',
       'yb-sicaklik',
       'yb-qtc',
       'yb-aclik-gun',
@@ -1497,6 +1504,7 @@
         'yb-diyastolik',
         'yb-ort-nabiz',
         'yb-ort-sistolik',
+        'yb-ort-diyastolik',
         'yb-sicaklik',
         'yb-qtc',
         'yb-aclik-gun',

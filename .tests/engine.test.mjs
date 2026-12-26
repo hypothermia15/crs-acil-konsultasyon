@@ -274,3 +274,22 @@ test('Modul 1, 2, 3, 4 sinir durumlari: veri-bekleniyor notu, bilinmeyen etiyolo
     assert.ok(Array.isArray(r.hatalar) && r.hatalar.length >= 1);
   }
 });
+
+test('Modul 4: ortostatik diyastolik dusus, esik ve eksik olcumler', () => {
+  const dusus = E.hesaplaYemeTriyaj({ ortostatikDiyastolik: '12,5' });
+  assert.equal(dusus.yatisGerekli, true);
+  assert.equal(dusus.veriBekleniyor, false);
+  assert.equal(dusus.kirmiziBayraklar.length, 1);
+  assert.match(dusus.konsultasyonNotu, /Ortostatik diyastolik KB düşüşü/);
+  assert.equal(E.hesaplaYemeTriyaj({ ortostatikDiyastolik: '10' }).yatisGerekli, false);
+  assert.equal(E.hesaplaYemeTriyaj({ ortostatikDiyastolik: '10,1' }).yatisGerekli, true);
+  for (const invalid of ['-12', '101', 'abc']) {
+    assert.equal(E.hesaplaYemeTriyaj({ ortostatikDiyastolik: invalid }).gecerli, false);
+  }
+  assert.equal(E.hesaplaYemeTriyaj({ ortostatikDiyastolik: '' }).veriBekleniyor, true);
+  const normal = E.hesaplaYemeTriyaj({ kalpHizi: '70' });
+  assert.match(normal.konsultasyonNotu, /eksik ölçümler değerlendirilmedi/i);
+  assert.match(normal.konsultasyonNotu, /kararı verilemez/i);
+  const nabiz = E.hesaplaYemeTriyaj({ yas: '15', ortostatikNabiz: '28' });
+  assert.match(nabiz.kirmiziBayraklar[0], /AAP 2021/);
+});

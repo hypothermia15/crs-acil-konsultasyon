@@ -246,8 +246,21 @@ assert.equal($('#yb-boy').value, '', 'Boy alanı ön-dolgulu sahte değer içerm
 assert.equal($('#yb-kilo').value, '', 'Ağırlık alanı ön-dolgulu sahte değer içermemeli');
 assert.doesNotMatch(text('#yb-konsultasyon-notu'), /79,9/);
 
+input('#yb-kh', '70');
+assert.match(text('#yb-triyaj-sonuc'), /Eksik Ölçümler Değerlendirilmedi/i);
+assert.ok($('#yb-triyaj-sonuc').classList.contains('seviye-sari'));
+assert.doesNotMatch(text('#yb-triyaj-sonuc h4'), /Ayaktan İzlem/i);
+$('#yb-temizle').click();
+input('#yb-ort-diyastolik', '12');
+assert.match(text('#yb-triyaj-sonuc'), /Ortostatik diyastolik KB düşüşü/i);
+assert.match(text('#yb-konsultasyon-notu'), /Ortostatik diyastolik KB düşüşü/i);
+assert.ok($('#yb-triyaj-sonuc').classList.contains('seviye-kirmizi'));
+$('#yb-temizle').click();
+assert.equal($('#yb-ort-diyastolik').value, '');
+assert.doesNotMatch(text('#yb-triyaj-sonuc'), /Ortostatik diyastolik KB düşüşü/i);
+
 input('#yb-dogrudan-mbmi', '66');
-assert.match(text('#yb-triyaj-sonuc'), /YATIŞ/i);
+assert.match(text('#yb-triyaj-sonuc'), /Tıbbi Risk Uyarısı/i);
 assert.match(text('#yb-triyaj-sonuc'), /YÜKSEK RİSK/i);
 
 input('#yb-sicaklik', '354');
@@ -264,7 +277,7 @@ input('#yb-boy', '160');
 input('#yb-kilo', '36');
 input('#yb-kh', '44');
 input('#yb-sicaklik', '35,2');
-assert.match(text('#yb-triyaj-sonuc'), /YATIŞ|YÜKSEK/i);
+assert.match(text('#yb-triyaj-sonuc'), /Tıbbi Risk Uyarısı|YÜKSEK/i);
 assert.match(text('#yb-konsultasyon-notu'), /Neyzi ve ark\. 2015/);
 assert.match(text('#yb-konsultasyon-notu'), /tiamin/i);
 

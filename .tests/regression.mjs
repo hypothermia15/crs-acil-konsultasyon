@@ -233,6 +233,11 @@ check('[data-bfcrs="mutizm"]', true);
 check('[data-bfcrs="stupor"]', true);
 check('[data-bfcrs="postur-alma"]', true);
 assert.match(text('#kt-lorazepam-kutu'), /antipsikotikleri/i);
+for (const [yas, kilo, beklenen] of [['', '', /doz hesaplanmadı|yaş ve ağırlığı girin/], ['9', '32', /0,8–1 mg tek doz/], ['16', '64', /1,6–2 mg tek doz/], ['5', '20', /4–5 yaşta otomatik doz gösterilmez/]]) {
+  input('#kt-yas', yas);
+  input('#kt-kilo', kilo);
+  for (const alan of ['#kt-lorazepam-kutu', '#kt-konsultasyon-notu']) assert.match(text(alan), beklenen, `${alan}: ${yas} yaş, ${kilo} kg`);
+}
 assert.doesNotMatch(text('#kt-konsultasyon-notu'), /Serotonin Sendromu/i);
 check('#kt-serotonerjik', true);
 for (const alan of ['#kt-konsultasyon-notu', '#kt-ayirici-sonuc']) {
@@ -323,7 +328,7 @@ for (const zorunluImza of ['Tarih', 'Genç', 'Bakımveren', 'Hekim']) {
   assert.ok(yazdirMetin.includes(zorunluImza), `Baskı sayfasında el yazısı satırı eksik: ${zorunluImza}`);
 }
 
-// 5. Triyaj Pusulası (6 senaryo), 12 Nöbet Vakası (12/12, sıfır localStorage), 25 DOI ve README English Summary (Finding #8)
+// 5. Triyaj Pusulası (6 senaryo), 12 Nöbet Vakası (12/12, sıfır localStorage), 26 DOI ve README English Summary (Finding #8)
 const readmeText = read('README.md');
 assert.match(readmeText, /## English Summary/);
 assert.match(readmeText, /actions\/workflows\/dogrulama\.yml\/badge\.svg/);
@@ -352,9 +357,10 @@ assert.match(text('#test-skor'), /12\s*\/\s*12/);
 assert.equal(storageKayitlari.length, uiKayitSayisiOnce, 'Vaka yanıtları localStorage içine yazılmamalı');
 
 go('#/kaynakca');
-const doiLinkleri = all('#v-kaynakca a[href^="https://doi.org/10."]');
+const doiLinkleri = all('#v-kaynakca a[href^="https://doi.org/10."]:not([data-duzeltme])');
 const benzersizDoiler = new Set(doiLinkleri.map((a) => a.getAttribute('href')));
-assert.equal(benzersizDoiler.size, 25, 'Kaynakça görünümünde 25 benzersiz https://doi.org/10... bağlantısı olmalı');
+assert.equal(benzersizDoiler.size, 26, 'Kaynakça görünümünde 26 benzersiz https://doi.org/10... bağlantısı olmalı');
+assert.equal($('#k-gerson2019 a[data-duzeltme]').getAttribute('href'), 'https://doi.org/10.5811/westjem.2019.4.44160', 'Gerson 2019 dergi düzeltmesi kaynakçada görünmeli');
 
 // Kontrol listesindeki bilinmeyenler, uyarı önceliği ve sıfırlama
 $('#ig-temizle').click();
@@ -377,11 +383,17 @@ input('#aj-etiyoloji', 'psikoz', 'change');
 assert.match(text('#aj-doz-sonuc'), /GÜVENLİK KİLİDİ/);
 input('#aj-gecmis', 'yok', 'change');
 assert.match(text('#aj-konsultasyon-notu'), /Olanzapin \(PO \/ ODT \/ İM/);
+assert.match(text('#aj-doz-sonuc'), /0,55 mg\/kg basım hatasıdır/);
+assert.doesNotMatch(text('#aj-konsultasyon-notu'), /0,55/, 'Kaynak uyarısı hasta notuna geçmemeli');
 input('#aj-gecmis', 'bzd', 'change');
 assert.doesNotMatch(text('#aj-konsultasyon-notu'), /Olanzapin \(PO \/ ODT \/ İM/);
 $('#aj-temizle').click();
 assert.equal($('#aj-gecmis').value, '');
 assert.doesNotMatch(text('#aj-konsultasyon-notu'), /Olanzapin/);
+
+$('#kt-temizle').click();
+assert.equal($('#kt-yas').value + $('#kt-kilo').value, '', 'Sıfırlama yaş ve ağırlığı temizlemeli');
+assert.doesNotMatch(text('#kt-konsultasyon-notu'), /Lorazepam/i);
 
 $('#yb-temizle').click();
 input('#yb-boy', '1,6');
@@ -414,4 +426,4 @@ assert.deepEqual(silinenler, ['crs-acil-konsultasyon-eski']);
 handlers.fetch({ request: { method: 'GET', url: 'https://example.org/baska/rehber.js' },
   respondWith() { assert.fail('Kapsam dışı istek'); } });
 
-console.log('REGRESSION_OK: 8 rota, KVKK sifir-kalicilik, @media print A4, 6 pusula, 12/12 vaka, 25/25 DOI');
+console.log('REGRESSION_OK: 8 rota, KVKK sifir-kalicilik, @media print A4, 6 pusula, 12/12 vaka, 26/26 DOI');

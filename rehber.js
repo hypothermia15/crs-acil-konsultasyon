@@ -38,14 +38,14 @@
     'pencere-balkon': 'Yüksek kat pencere/balkon kilitleri ve yalnız kalmama / oda kapısı güvenliği sağlandı.',
   };
 
-  const KAYNAKCA_25 = [
+  const KAYNAKCA = [
     { id: 'k-stanley2012', doi: '10.1016/j.cbpra.2011.01.001', modul: 'intihar-guvenlik', atif: 'Stanley B, Brown GK (2012). Safety Planning Intervention: A Brief Intervention to Mitigate Suicide Risk. Cognitive and Behavioral Practice, 19(2), 256–264.' },
     { id: 'k-posner2011', doi: '10.1176/appi.ajp.2011.10111704', modul: 'intihar-guvenlik', atif: 'Posner K, Brown GK, Stanley B, et al. (2011). The Columbia–Suicide Severity Rating Scale (C-SSRS): Initial Validity and Internal Consistency Findings. Am J Psychiatry, 168(12), 1266–1277.' },
     { id: 'k-stanley2018', doi: '10.1001/jamapsychiatry.2018.1776', modul: 'intihar-guvenlik', atif: 'Stanley B, Brown GK, Brenner LA, et al. (2018). Comparison of the Safety Planning Intervention With Follow-up vs Usual Care of Suicidal Patients Treated in the Emergency Department. JAMA Psychiatry, 75(9), 894–900.' },
     { id: 'k-horowitz2012', doi: '10.1001/archpediatrics.2012.1276', modul: 'intihar-guvenlik', atif: 'Horowitz LM, Bridge JA, Teach SJ, et al. (2012). Ask Suicide-Screening Questions (ASQ): A Brief Instrument for the Pediatric Emergency Department. Arch Pediatr Adolesc Med, 166(12), 1170–1176.' },
     { id: 'k-nuij2021', doi: '10.1192/bjp.2021.50', modul: 'intihar-guvenlik', atif: 'Nuij C, van Ballegooijen W, De Beurs D, et al. (2021). Safety planning-type interventions for suicide prevention: meta-analysis. Br J Psychiatry, 219(2), 419–426.' },
     { id: 'k-barber2014', doi: '10.1016/j.amepre.2014.05.028', modul: 'intihar-guvenlik', atif: 'Barber CW, Miller MJ (2014). Reducing a Suicidal Person’s Access to Lethal Means of Suicide: A Research Agenda. Am J Prev Med, 47(3 Suppl 2), S264–S272.' },
-    { id: 'k-gerson2019', doi: '10.5811/westjem.2019.1.41344', modul: 'akut-ajitasyon', atif: 'Gerson R, Malas N, Feuer V, Silver GH, Prasad R, Mroczkowski MM (2019). Best Practices for Evaluation and Treatment of Agitated Children and Adolescents (BETA). West J Emerg Med, 20(2), 409–418.' },
+    { id: 'k-gerson2019', doi: '10.5811/westjem.2019.1.41344', modul: 'akut-ajitasyon', atif: 'Gerson R, Malas N, Feuer V, Silver GH, Prasad R, Mroczkowski MM (2019). Best Practices for Evaluation and Treatment of Agitated Children and Adolescents (BETA). West J Emerg Med, 20(2), 409–418. Haloperidol dozu düzeltmesi: 20(4), 688–689.' },
     { id: 'k-chun2016a', doi: '10.1542/peds.2016-1570', modul: 'akut-ajitasyon', atif: 'Chun TH, Mace SE, Katz ER; AAP Committee on Pediatric Emergency Medicine (2016). Evaluation and Management of Children and Adolescents With Acute Mental Health or Behavioral Problems: Part I. Pediatrics, 138(3), e20161570.' },
     { id: 'k-chun2016b', doi: '10.1542/peds.2016-1573', modul: 'akut-ajitasyon', atif: 'Chun TH, Mace SE, Katz ER; AAP Committee on Pediatric Emergency Medicine (2016). Evaluation and Management of Children With Acute Mental Health or Behavioral Problems: Part II. Pediatrics, 138(3), e20161573.' },
     { id: 'k-richmond2012', doi: '10.5811/westjem.2011.9.6864', modul: 'akut-ajitasyon', atif: 'Richmond JS, Berlin JS, Fishkind AB, et al. (2012). Verbal De-escalation of the Agitated Patient: Consensus Statement of Project BETA. West J Emerg Med, 13(1), 17–25.' },
@@ -53,6 +53,7 @@
     { id: 'k-bush1996', doi: '10.1111/j.1600-0447.1996.tb09814.x', modul: 'katatoni-toksidrom', atif: 'Bush G, Fink M, Petrides G, Dowling F, Francis A (1996). Catatonia. I. Rating scale and standardized examination (BFCRS). Acta Psychiatr Scand, 93(2), 129–136.' },
     { id: 'k-sorg2018', doi: '10.1016/j.psym.2018.05.012', modul: 'katatoni-toksidrom', atif: 'Sorg EM, Chaney-Catchpole M, Hazen EP (2018). Pediatric Catatonia: A Case Series-Based Review of Presentation, Evaluation, and Management. Psychosomatics, 59(6), 531–538.' },
     { id: 'k-rogers2023', doi: '10.1177/02698811231158232', modul: 'katatoni-toksidrom', atif: 'Rogers JP, Oldham MA, Fricchione G, et al. (2023). Evidence-based consensus guidelines for the management of catatonia: British Association for Psychopharmacology recommendations. J Psychopharmacol, 37(4), 327–369.' },
+    { id: 'k-luccarelli2024', doi: '10.1016/j.schres.2024.07.004', modul: 'katatoni-toksidrom', atif: 'Luccarelli J, McCoy TH Jr, York T, et al. (2024). The effectiveness of the lorazepam challenge test in pediatric catatonia: A multisite retrospective cohort study. Schizophr Res, 270, 410–415.' },
     { id: 'k-dunkley2003', doi: '10.1093/qjmed/hcg109', modul: 'katatoni-toksidrom', atif: 'Dunkley EJC, Isbister GK, Sibbritt D, Dawson AH, Whyte IM (2003). The Hunter Serotonin Toxicity Criteria: simple and accurate diagnostic decision rules for serotonin toxicity. QJM, 96(9), 635–642.' },
     { id: 'k-boyer2005', doi: '10.1056/NEJMra041867', modul: 'katatoni-toksidrom', atif: 'Boyer EW, Shannon M (2005). The Serotonin Syndrome. N Engl J Med, 352(11), 1112–1120.' },
     { id: 'k-strawn2007', doi: '10.1176/ajp.2007.164.6.870', modul: 'katatoni-toksidrom', atif: 'Strawn JR, Keck PE Jr, Caroff SN (2007). Neuroleptic Malignant Syndrome. Am J Psychiatry, 164(6), 870–876.' },
@@ -157,7 +158,7 @@
       soru: '14 yaşında ergen; 3 gündür konuşmama (mutizm), boşluğa sabit bakma, yeme-içmeyi reddetme ve muayenede kolunun bırakıldığı pozisyonda kalması (katalepsi/postür alma) ile getiriliyor. Bu aşamada en kritik ilaç güvenliği kuralı ve tanısal test hangisidir?',
       secenekler: [
         'Psikoz düşünerek yüksek potensli İM haloperidol başlamak',
-        'Malign katatoni/NMS tetikleme riski nedeniyle antipsikotiklerden kaçınmak/kesmek ve BFCRS puanlayarak 1–2 mg lorazepam yanıt testini (0–15–30–60. dk) uygulamak',
+        'Malign katatoni/NMS tetikleme riski nedeniyle antipsikotiklerden kaçınmak/kesmek ve BFCRS puanlayarak yaşa ve ağırlığa göre dozlanan lorazepam yanıt testini (0–15–30–60. dk) uygulamak',
         'Antikolinerjik toksidrom kabul edip fizostigmin vermek',
         '24 saat hiçbir girişim yapmadan beklemek',
       ],
@@ -346,6 +347,9 @@
     return satirlar.join('\n');
   }
 
+  const HALOPERIDOL_KAYNAK_NOTU =
+    'Kaynak uyarısı: Gerson 2019 Tablo 2’nin ilk baskısındaki 0,55 mg/kg basım hatasıdır. Dergi haloperidol dozunu 0,05–0,1 mg/kg olarak düzeltti (West J Emerg Med 2019;20(4):688–689).';
+
   function hesaplaMgKgAralik(kilo, minMgKg, maxMgKg, tavanMg, altSinirMg = 0) {
     const hamMin = Math.max(altSinirMg, kilo * minMgKg);
     const hamMax = Math.max(altSinirMg, kilo * maxMgKg);
@@ -354,6 +358,50 @@
     const dMax = Math.min(hamMax, tavanMg);
     const aralik = Math.abs(dMax - dMin) < 0.01 ? `${bicimMg(dMax)} mg` : `${bicimMg(dMin)}–${bicimMg(dMax)} mg`;
     return { aralik, tavanUygulandi };
+  }
+
+  // Lorazepam için tek kural: ajitasyon ve katatoni modülleri aynı mg/kg aralığını ve yaş tavanını kullanır.
+  function lorazepamTekDoz(yas, kilo) {
+    const tavanMg = yas < 12 ? 1 : 2;
+    return { ...hesaplaMgKgAralik(kilo, 0.025, 0.05, tavanMg, 0.25), tavanMg };
+  }
+
+  // Katatonide lorazepam yanıt testinin dozu. Yaş ya da ağırlık eksik veya aralık dışıysa ve 4–5 yaşta sayı üretmez.
+  function lorazepamTestDozu(hamYas, hamKilo) {
+    const yas = parseKlinikSayi(hamYas);
+    const kilo = parseKlinikSayi(hamKilo);
+    const kural = '0,025–0,05 mg/kg; tek doz tavanı 6–11 yaşta 1 mg, 12–18 yaşta 2 mg';
+    if (yas === null || kilo === null) {
+      return {
+        durum: 'eksik',
+        protokol: `doz için yaş ve ağırlığı girin (${kural}). PO / İM / yavaş İV uygulanır.`,
+        not: `yaş ve ağırlık girilmedi, doz hesaplanmadı (${kural})`,
+      };
+    }
+    if (yas < 4 || yas > 18 || kilo < 10 || kilo > 120) {
+      return {
+        durum: 'aralik-disi',
+        protokol: 'yaş 4–18, ağırlık 10–120 kg aralığının dışında; doz hesaplanmadı. Dozu uzman hekim belirler.',
+        not: 'yaş ya da ağırlık aralık dışında; doz hesaplanmadı',
+      };
+    }
+    if (yas < 6) {
+      return {
+        durum: 'uzman',
+        protokol: '4–5 yaşta otomatik doz gösterilmez; dozu ÇRS uzmanı çocuk acil veya yoğun bakım ekibiyle yatak başında belirler.',
+        not: '4–5 yaşta otomatik doz gösterilmez; dozu uzman yatak başında belirler',
+      };
+    }
+    const lor = lorazepamTekDoz(yas, kilo);
+    const tavan = `yaş grubu tek doz tavanı ${bicimMg(lor.tavanMg)} mg${lor.tavanUygulandi ? ', tavan uygulandı' : ''}`;
+    const olgu = `${bicimMg(yas)} yaş, ${bicimMg(kilo)} kg`;
+    return {
+      durum: 'hesaplandi',
+      aralik: lor.aralik,
+      tavanMg: lor.tavanMg,
+      protokol: `${lor.aralik} tek doz, PO / İM / yavaş İV (${olgu}; 0,025–0,05 mg/kg; ${tavan}).`,
+      not: `${lor.aralik} tek doz; ${olgu}; ${tavan}`,
+    };
   }
 
   function hesaplaAjitasyonDoz(girdi = {}) {
@@ -481,6 +529,7 @@
         tavanMg: halTavan,
         tavanUygulandi: hal.tavanUygulandi,
         uyari: 'Bazal/izlem EKG (QTc) kontrolü yapın; akut distoni riskine karşı antikolinerjik kurtarma tedavisini yatak başında hazır bulundurun.',
+        kaynakNotu: HALOPERIDOL_KAYNAK_NOTU,
       });
     } else if (etiyoloji === 'deliryum') {
       genelUyarilar.push('Pediatrik deliryumda altta yatan tıbbi nedenin (enfeksiyon, hipoksi, metabolik/iyatrojenik yük) düzeltilmesi esastır; benzodiazepinlerden (sedatif yoksunluğu/katatoni hariç) ve antikolinerjiklerden (difenhidramin, hidroksizin, biperiden) kesinlikle kaçının.');
@@ -503,16 +552,16 @@
         tavanMg: halTavan,
         tavanUygulandi: hal.tavanUygulandi,
         uyari: 'Bazal EKG/QTc ve potasyum/magnezyum kontrolü zorunludur; antikolinerjik eklemeyin.',
+        kaynakNotu: HALOPERIDOL_KAYNAK_NOTU,
       });
     } else {
       genelUyarilar.push('Sempatomimetik intoksikasyonu veya şiddetli akut anksiyete krizinde deliryum, solunum depresyonu ve OSB paradoksal reaksiyon olasılığını dışlayın.');
-      const lorTavan = cocukMu ? 1 : 2;
-      const lor = hesaplaMgKgAralik(kilo, 0.025, 0.05, lorTavan, 0.25);
+      const lor = lorazepamTekDoz(yas, kilo);
       oneriler.push({
         ajan: 'Lorazepam',
         yol: parenteralKilit ? 'PO' : 'PO / İM / İV',
-        dozMetni: `${lor.aralik} tek doz (0,025–0,05 mg/kg; tek doz tavanı: ${bicimMg(lorTavan)} mg)`,
-        tavanMg: lorTavan,
+        dozMetni: `${lor.aralik} tek doz (0,025–0,05 mg/kg; tek doz tavanı: ${bicimMg(lor.tavanMg)} mg)`,
+        tavanMg: lor.tavanMg,
         tavanUygulandi: lor.tavanUygulandi,
         uyari: 'Solunum hızı, oksijen satürasyonu ve paradoksal disinhibisyon açısından yakından izleyin.',
       });
@@ -552,12 +601,15 @@
 
     const bfcrsSayisi = bfcrsSecili.length;
     const katatoniSuphesi = bfcrsSayisi >= 2;
+    const lorazepamTesti = lorazepamTestDozu(girdi.yas, girdi.kilo);
 
     const lorazepamProtokolu = katatoniSuphesi
       ? [
           'KIRMIZI UYARI: Tüm antipsikotikleri (D2 antagonistlerini) durdurun / kaçının; malign katatoni ve NMS tetikleyebilir.',
           'Bazal BFCRS şiddet puanını, vital bulguları (ateş, KB, nabız), CK, demir, tam kan, elektrolit ve pediatrik ensefalit (anti-NMDAR) kırmızı bayraklarını kaydedin.',
-          'Lorazepam Yanıt Testi (Challenge): 1–2 mg lorazepam (PO / İM / yavaş İV) uygulayın; 15., 30. ve 60. dakikalarda BFCRS puanını yeniden değerlendirin (%50 ve üzeri düşüş katatoni tanısını güçlü biçimde destekler).',
+          `Lorazepam Yanıt Testi (Challenge): ${lorazepamTesti.protokol} 15., 30. ve 60. dakikalarda BFCRS puanını yeniden değerlendirin (%50 ve üzeri düşüş katatoni tanısını güçlü biçimde destekler).`,
+          'Test boyunca solunum hızını, oksijen satürasyonunu ve sedasyonu izleyin. Son 2 saatte parenteral olanzapin uygulandıysa ya da dışlanamıyorsa parenteral yolu kullanmayın.',
+          'Tek bir negatif test katatoniyi dışlamaz: 54 çocuk ve ergenlik çok merkezli seride ilk dozdan sonra yalnızca %37’sinde puan yarıdan fazla düştü (Luccarelli 2024). Şüphe sürüyorsa testi uzman görüşüyle yineleyin.',
           'Malign katatoni bulguları (ateş, otonomik fırtına, rijidite, yüksek CK) veya lorazepam yanıtsızlığında acil pediatrik yoğun bakım ve EKT konsültasyonu planlayın.',
         ]
       : [
@@ -670,9 +722,14 @@
     const eslesenUstTablolar = enYuksekPuan > 0 ? skorlar.filter((s) => s.eslesen === enYuksekPuan) : [];
     const notSatirlari = [
       'PEDİATRİK KATATONİ & TOKSİDROM AYIRICI DEĞERLENDİRME NOTU',
-      `- Bush–Francis (BFCRS) Tarama Bulgusu: ${bfcrsSayisi}/14 madde (${katatoniSuphesi ? 'Katatoni şüphesi POZİTİF — antipsikotiklerden kaçınılması ve Lorazepam 1–2 mg yanıt testi [0–15–30–60. dk] önerilir' : 'Eşik altı (<2 madde)'}).`,
+      `- Bush–Francis (BFCRS) Tarama Bulgusu: ${bfcrsSayisi}/14 madde (${katatoniSuphesi ? 'Katatoni şüphesi POZİTİF — antipsikotiklerden kaçınılması ve lorazepam yanıt testi [0–15–30–60. dk] önerilir' : 'Eşik altı (<2 madde)'}).`,
       `- Hunter Serotonin Toksisitesi Karar Kuralı: ${hunterOlasi ? 'POZİTİF (Serotonin sendromu ile uyumlu nöromüsküler bulgu kümesi)' : 'Karşılanmadı'}.`,
     ];
+    if (katatoniSuphesi) {
+      notSatirlari.push(
+        `- Lorazepam Yanıt Testi Dozu: ${lorazepamTesti.not}. Son 2 saatte parenteral olanzapin varsa ya da dışlanamıyorsa parenteral yol kullanılmaz; solunum, satürasyon ve sedasyon izlenir.`
+      );
+    }
     if (eslesenUstTablolar.length > 0) {
       eslesenUstTablolar.forEach((s) => {
         notSatirlari.push(`- Öncelikli Ayırıcı Sıralama: ${s.tablo} — ${s.kritikNot}`);
@@ -685,7 +742,7 @@
       .forEach((s) => notSatirlari.push(`- İlaç Maruziyeti: ${s.maruziyetNotu}`));
     if (eslesenUstTablolar.length === 0 && katatoniSuphesi) {
       notSatirlari.push(
-        '- Birincil Katatoni Yaklaşımı: Tüm D2 antagonistlerinden (antipsikotiklerden) kaçının; CK, demir, elektrolit ve organik/anti-NMDAR taraması ile Lorazepam 1–2 mg yanıt testi planlayın.'
+        '- Birincil Katatoni Yaklaşımı: Tüm D2 antagonistlerinden (antipsikotiklerden) kaçının; CK, demir, elektrolit ve organik/anti-NMDAR taraması ile lorazepam yanıt testi planlayın.'
       );
     }
     const not = notSatirlari.join('\n');
@@ -694,6 +751,7 @@
       bfcrsSayisi,
       katatoniSuphesi,
       lorazepamProtokolu,
+      lorazepamTesti,
       hunterOlasi,
       ayiriciSirali: skorlar,
       konsultasyonNotu: not,
@@ -1068,7 +1126,7 @@
       },
       {
         rota: 'kaynakca',
-        baslik: '25 Hakemli Kaynakça (DOI Doğrulanmış)',
+        baslik: '26 Hakemli Kaynakça (DOI Doğrulanmış)',
         anahtar: 'kaynakça doi literatür makale kılavuz crossref',
       },
     ];
@@ -1280,6 +1338,7 @@
             );
             kart.appendChild(baslik);
             kart.appendChild(elOlustur('p', 'kucuk ust-bosluk', o.uyari));
+            if (o.kaynakNotu) kart.appendChild(elOlustur('p', 'kucuk ust-bosluk', o.kaynakNotu));
             liste.appendChild(kart);
           });
           kutu.appendChild(liste);
@@ -1356,6 +1415,8 @@
         belirtiler,
         serotonerjikAjan,
         dopaminAntagonisti,
+        yas: document.getElementById('kt-yas')?.value,
+        kilo: document.getElementById('kt-kilo')?.value,
       });
 
       const skorRozet = document.getElementById('kt-bfcrs-skor');
@@ -1414,6 +1475,9 @@
     document
       .querySelectorAll('[data-bfcrs], [data-toksidrom-belirti], #kt-serotonerjik, #kt-dopamin')
       .forEach((cb) => cb.addEventListener('change', guncelleKatatoniModulu));
+    ['kt-yas', 'kt-kilo'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', guncelleKatatoniModulu);
+    });
     document.getElementById('kt-not-kopyala')?.addEventListener('click', () =>
       panoyaKopyala('kt-konsultasyon-notu', 'kt-kopya-durum')
     );
@@ -1423,6 +1487,10 @@
         .forEach((cb) => {
           cb.checked = false;
         });
+      ['kt-yas', 'kt-kilo'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
       guncelleKatatoniModulu();
     });
 
@@ -1682,7 +1750,7 @@
     CDC_2000,
     BFCRS_TARAMA_14,
     ARAC_KISITLAMA_ETIKET,
-    KAYNAKCA_25,
+    KAYNAKCA,
     VAKA_SORULARI_12,
     parseKlinikSayi,
     degerlendirIntiharTriyaj,

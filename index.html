@@ -60,7 +60,7 @@
   <ol class="nav-liste">
     <li><a href="#/pusula" data-nav="pusula"><span class="nav-no" aria-hidden="true">◎</span><span>30 Saniyelik Triyaj Pusulası</span></a></li>
     <li><a href="#/test" data-nav="test"><span class="nav-no" aria-hidden="true">✓</span><span>12 Nöbet Vakası Simülasyonu</span></a></li>
-    <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>25 Hakemli Kaynakça (DOI)</span></a></li>
+    <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>26 Hakemli Kaynakça (DOI)</span></a></li>
   </ol>
   <div class="yan-kvkk" role="note">
     <strong>KVKK &amp; Mahremiyet Güvencesi:</strong> Bu atlas %100 tarayıcı belleğinde çalışır; hasta kimlik alanı içermez, hiçbir klinik veriyi kaydetmez ve dış ağa iletmez.
@@ -92,7 +92,7 @@
       <div class="kpi"><span class="kpi-deger">4 protokol</span><span class="kpi-alt">Öz kıyım · Ajitasyon · Katatoni/Toksidrom · Yeme/Refeeding</span></div>
       <div class="kpi"><span class="kpi-deger">A4 baskı</span><span class="kpi-alt">El yazısı imzalı Stanley–Brown kişisel güvenlik planı</span></div>
       <div class="kpi"><span class="kpi-deger">%0 kayıt</span><span class="kpi-alt">Sıfır hasta verisi saklama, sıfır çerez, çevrimdışı PWA</span></div>
-      <div class="kpi"><span class="kpi-deger">25 DOI</span><span class="kpi-alt">Tamamı Crossref doğrulanmış birincil kılavuz ve RKÇ</span></div>
+      <div class="kpi"><span class="kpi-deger">26 DOI</span><span class="kpi-alt">Tamamı Crossref doğrulanmış birincil kılavuz ve RKÇ</span></div>
     </div>
   </div>
 
@@ -163,7 +163,7 @@
           <tr>
             <th scope="row"><a href="#/katatoni-toksidrom">Katatoni &amp; Toksidrom</a></th>
             <td>BFCRS &ge; 2 bulguda vital, CK, demir, elektrolit ve nörolojik/ensefalit taraması yap.</td>
-            <td>Katatonide D2 blokajı (antipsikotik) malign katatoni/NMS tetikler; Lorazepam 1–2 mg testi yap.</td>
+            <td>Katatonide D2 blokajı (antipsikotik) malign katatoni/NMS tetikler; yaşa ve ağırlığa göre lorazepam testi yap.</td>
           </tr>
           <tr>
             <th scope="row"><a href="#/yeme-refeeding">Yeme &amp; Refeeding</a></th>
@@ -423,6 +423,7 @@
     <summary>Akademik Kanıt Özeti &amp; Kritik İlaç Etkileşimleri (Gerson 2019, Chun 2016, Richmond 2012)</summary>
     <div class="cekmece-icerik">
       <p><strong>Neden Çocuk (6–11 yaş) ve Ergen (12–18 yaş) Tek Doz Tavanları Ayrıdır?</strong> Vücut ağırlığı 50 kg üzerinde olan 9–10 yaşındaki bir çocukta salt mg/kg çarpımı erişkin tavan dozlarına ulaşarak akut distoni, aşırı sedasyon ve solunum depresyonu riskini artırır. Bu nedenle motor, 6–11 yaş grubunda çocuk tek doz tavanlarını aşmaz.</p>
+      <p><strong>Kaynakta Basım Hatası (Haloperidol):</strong> Gerson 2019 Tablo 2’nin ilk baskısında haloperidol dozu 0,55 mg/kg yazar. Dergi Temmuz 2019’da bu dozu 0,05–0,1 mg/kg olarak düzeltti; tabloda İM dozun ağızdan dozun yarısı olması istenir. İlk baskının hatalı sayısını kullanmayın. Düzeltme: <a href="https://doi.org/10.5811/westjem.2019.4.44160" target="_blank" rel="noopener noreferrer">https://doi.org/10.5811/westjem.2019.4.44160</a></p>
       <p><strong>Kırmızı Kontraendikasyonlar:</strong> (1) Parenteral olanzapin ile parenteral benzodiazepin 1–2 saat içinde kombine edilmez (ağır kardiyorespiratuvar depresyon). (2) Pediatrik deliryumda ve OSB'de rutin benzodiazepinler ve antikolinerjikler (difenhidramin, hidroksizin) tabloyu paradoksal olarak ağırlaştırır.</p>
     </div>
   </details>
@@ -443,6 +444,17 @@
     </div>
     <p class="kucuk">En az 2 maddenin varlığı (&ge; 2/14) katatoni taramasını pozitif yapar ve antipsikotik kaçınma + Lorazepam yanıt testi protokolünü etkinleştirir:</p>
     <div id="kt-bfcrs-grid" class="bfcrs-izgara"></div>
+    <div class="form-izgara ust-bosluk">
+      <div class="alan-grup">
+        <label for="kt-yas"><strong>Yaş (yıl, 4–18)</strong></label>
+        <input type="text" id="kt-yas" inputmode="decimal" autocomplete="off" aria-describedby="kt-doz-ipucu">
+      </div>
+      <div class="alan-grup">
+        <label for="kt-kilo"><strong>Ağırlık (kg, 10–120)</strong></label>
+        <input type="text" id="kt-kilo" inputmode="decimal" autocomplete="off" aria-describedby="kt-doz-ipucu">
+      </div>
+    </div>
+    <p id="kt-doz-ipucu" class="kucuk ust-bosluk">Yaş ve ağırlık yalnızca lorazepam yanıt testinin dozunu hesaplamak için kullanılır; kaydedilmez.</p>
     <div id="kt-lorazepam-kutu" class="sonuc-kutu ust-bosluk" aria-live="polite"></div>
   </div>
 
@@ -539,7 +551,7 @@
             <td>Subakut (günler–haftalar)</td>
             <td>Mutizm, postür alma, balmumu, negativizm &plusmn; orofasiyal diskinezi/nöbet</td>
             <td>Otonomik fırtına, ateş, labil KB</td>
-            <td>Antipsikotikten kaçın, Lorazepam 1–2 mg testi, Çocuk Nörolojisi (EEG/MRG/BOS) + EKT</td>
+            <td>Antipsikotikten kaçın, yaşa ve ağırlığa göre lorazepam testi, Çocuk Nörolojisi (EEG/MRG/BOS) + EKT</td>
           </tr>
         </tbody>
       </table>
@@ -547,9 +559,10 @@
   </section>
 
   <details class="kanit-cekmecesi ust-bosluk">
-    <summary>Akademik Kanıt Özeti (Bush 1996, Rogers BAP 2023, Dunkley 2003, Graus 2016)</summary>
+    <summary>Akademik Kanıt Özeti (Bush 1996, Rogers BAP 2023, Luccarelli 2024, Dunkley 2003, Graus 2016)</summary>
     <div class="cekmece-icerik">
       <p><strong>Pediatrik Katatonide Organik ve Otoimmün Zemin:</strong> Çocuk ve ergen katatonilerinde erişkinlere kıyasla organik, genetik/nörogelişimsel ve otoimmün (özellikle <strong>Anti-NMDAR ensefaliti</strong>) etiyoloji oranı çok daha yüksektir (Sorg ve ark., 2018; Rogers ve ark., 2023). Subakut psikiyatrik başlangıca eşlik eden nöbet, diskinezi, konuşma yıkımı veya otonomik dalgalanmada BOS anti-GluN1 antikorları gecikmeden çalışılmalıdır.</p>
+      <p><strong>Lorazepam Yanıt Testinin Dozu:</strong> Çocuk ve ergende en uygun test dozu henüz belirlenmemiştir. 18 yaş ve altındaki 54 hastalık çok merkezli seride verilen doz 0,5–2 mg, ortancası 0,029 mg/kg idi; dozla yanıt arasında ilişki bulunmadı (Luccarelli ve ark., 2024). APA kaynak belgesi (2025) erişkine 2 mg, çocuğa 1 mg İV verir. BAP 2023, İV/İM 1–2 mg ya da ağızdan 2 mg verir ve çocuk için ayrı doz belirtmez (Rogers ve ark., 2023). Vanderbilt Çocuk Hastanesi protokolü (2025) daha yüksektir: İV 0,05, İM veya ağızdan 0,1 mg/kg, en çok 2 mg. Atlas 0,025–0,05 mg/kg aralığını ve ajitasyon modülündeki yaş tavanlarını kullanır (6–11 yaş 1 mg, 12–18 yaş 2 mg); bunlar atlasın ihtiyati gösterim sınırıdır.</p>
     </div>
   </details>
 </section>
@@ -755,17 +768,17 @@
   <div id="test-liste" class="vaka-listesi"></div>
 </section>
 
-<!-- GÖRÜNÜM 7: 25 HAKEMLİ KAYNAKÇA -->
-<section class="view" id="v-kaynakca" data-view="kaynakca" data-baslik="25 Hakemli Kaynakça" aria-label="25 Hakemli Kaynakça">
+<!-- GÖRÜNÜM 7: 26 HAKEMLİ KAYNAKÇA -->
+<section class="view" id="v-kaynakca" data-view="kaynakca" data-baslik="26 Hakemli Kaynakça" aria-label="26 Hakemli Kaynakça">
   <header class="modul-baslik">
     <p class="ust-baslik">Tamamı Crossref &amp; doi.org Doğrulanmış Birincil Literatür</p>
-    <h2>25 Hakemli Kılavuz ve Klinik Araştırma Kaynakçası</h2>
-    <p class="modul-aciklama">Atlastaki tüm eşik değerler, yaş tavanları ve ayırıcı tanı kuralları aşağıdaki 25 hakemli kılavuz ve klinik araştırmaya dayanır.</p>
+    <h2>26 Hakemli Kılavuz ve Klinik Araştırma Kaynakçası</h2>
+    <p class="modul-aciklama">Atlastaki tüm eşik değerler, yaş tavanları ve ayırıcı tanı kuralları aşağıdaki 26 hakemli kılavuz ve klinik araştırmaya dayanır.</p>
     <div class="cip-grup ust-bosluk" role="group" aria-label="Kaynakça modül filtresi">
-      <button type="button" class="cip aktif" data-kaynak-filtre="tumu">Tümü (25)</button>
+      <button type="button" class="cip aktif" data-kaynak-filtre="tumu">Tümü (26)</button>
       <button type="button" class="cip" data-kaynak-filtre="intihar-guvenlik">01 · Öz Kıyım &amp; SPI (6)</button>
       <button type="button" class="cip" data-kaynak-filtre="akut-ajitasyon">02 · Akut Ajitasyon (5)</button>
-      <button type="button" class="cip" data-kaynak-filtre="katatoni-toksidrom">03 · Katatoni &amp; Toksidrom (9)</button>
+      <button type="button" class="cip" data-kaynak-filtre="katatoni-toksidrom">03 · Katatoni &amp; Toksidrom (10)</button>
       <button type="button" class="cip" data-kaynak-filtre="yeme-refeeding">04 · Yeme &amp; Refeeding (5)</button>
     </div>
   </header>
@@ -777,7 +790,7 @@
     <li id="k-horowitz2012" data-kaynak-modul="intihar-guvenlik">Horowitz LM, Bridge JA, Teach SJ, et al. (2012). Ask Suicide-Screening Questions (ASQ): A Brief Instrument for the Pediatric Emergency Department. <em>Arch Pediatr Adolesc Med</em>, 166(12), 1170–1176. <a href="https://doi.org/10.1001/archpediatrics.2012.1276" target="_blank" rel="noopener noreferrer">https://doi.org/10.1001/archpediatrics.2012.1276</a></li>
     <li id="k-nuij2021" data-kaynak-modul="intihar-guvenlik">Nuij C, van Ballegooijen W, De Beurs D, et al. (2021). Safety planning-type interventions for suicide prevention: meta-analysis. <em>Br J Psychiatry</em>, 219(2), 419–426. <a href="https://doi.org/10.1192/bjp.2021.50" target="_blank" rel="noopener noreferrer">https://doi.org/10.1192/bjp.2021.50</a></li>
     <li id="k-barber2014" data-kaynak-modul="intihar-guvenlik">Barber CW, Miller MJ (2014). Reducing a Suicidal Person’s Access to Lethal Means of Suicide: A Research Agenda. <em>Am J Prev Med</em>, 47(3 Suppl 2), S264–S272. <a href="https://doi.org/10.1016/j.amepre.2014.05.028" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.amepre.2014.05.028</a></li>
-    <li id="k-gerson2019" data-kaynak-modul="akut-ajitasyon">Gerson R, Malas N, Feuer V, Silver GH, Prasad R, Mroczkowski MM (2019). Best Practices for Evaluation and Treatment of Agitated Children and Adolescents (BETA). <em>West J Emerg Med</em>, 20(2), 409–418. <a href="https://doi.org/10.5811/westjem.2019.1.41344" target="_blank" rel="noopener noreferrer">https://doi.org/10.5811/westjem.2019.1.41344</a></li>
+    <li id="k-gerson2019" data-kaynak-modul="akut-ajitasyon">Gerson R, Malas N, Feuer V, Silver GH, Prasad R, Mroczkowski MM (2019). Best Practices for Evaluation and Treatment of Agitated Children and Adolescents (BETA). <em>West J Emerg Med</em>, 20(2), 409–418. <a href="https://doi.org/10.5811/westjem.2019.1.41344" target="_blank" rel="noopener noreferrer">https://doi.org/10.5811/westjem.2019.1.41344</a> Haloperidol dozu düzeltmesi: <em>West J Emerg Med</em>, 20(4), 688–689. <a href="https://doi.org/10.5811/westjem.2019.4.44160" data-duzeltme="k-gerson2019" target="_blank" rel="noopener noreferrer">https://doi.org/10.5811/westjem.2019.4.44160</a></li>
     <li id="k-chun2016a" data-kaynak-modul="akut-ajitasyon">Chun TH, Mace SE, Katz ER; AAP Committee on Pediatric Emergency Medicine (2016). Evaluation and Management of Children and Adolescents With Acute Mental Health or Behavioral Problems: Part I. <em>Pediatrics</em>, 138(3), e20161570. <a href="https://doi.org/10.1542/peds.2016-1570" target="_blank" rel="noopener noreferrer">https://doi.org/10.1542/peds.2016-1570</a></li>
     <li id="k-chun2016b" data-kaynak-modul="akut-ajitasyon">Chun TH, Mace SE, Katz ER; AAP Committee on Pediatric Emergency Medicine (2016). Evaluation and Management of Children With Acute Mental Health or Behavioral Problems: Part II. <em>Pediatrics</em>, 138(3), e20161573. <a href="https://doi.org/10.1542/peds.2016-1573" target="_blank" rel="noopener noreferrer">https://doi.org/10.1542/peds.2016-1573</a></li>
     <li id="k-richmond2012" data-kaynak-modul="akut-ajitasyon">Richmond JS, Berlin JS, Fishkind AB, et al. (2012). Verbal De-escalation of the Agitated Patient: Consensus Statement of Project BETA. <em>West J Emerg Med</em>, 13(1), 17–25. <a href="https://doi.org/10.5811/westjem.2011.9.6864" target="_blank" rel="noopener noreferrer">https://doi.org/10.5811/westjem.2011.9.6864</a></li>
@@ -785,6 +798,7 @@
     <li id="k-bush1996" data-kaynak-modul="katatoni-toksidrom">Bush G, Fink M, Petrides G, Dowling F, Francis A (1996). Catatonia. I. Rating scale and standardized examination (BFCRS). <em>Acta Psychiatr Scand</em>, 93(2), 129–136. <a href="https://doi.org/10.1111/j.1600-0447.1996.tb09814.x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/j.1600-0447.1996.tb09814.x</a></li>
     <li id="k-sorg2018" data-kaynak-modul="katatoni-toksidrom">Sorg EM, Chaney-Catchpole M, Hazen EP (2018). Pediatric Catatonia: A Case Series-Based Review of Presentation, Evaluation, and Management. <em>Psychosomatics</em>, 59(6), 531–538. <a href="https://doi.org/10.1016/j.psym.2018.05.012" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.psym.2018.05.012</a></li>
     <li id="k-rogers2023" data-kaynak-modul="katatoni-toksidrom">Rogers JP, Oldham MA, Fricchione G, et al. (2023). Evidence-based consensus guidelines for the management of catatonia: British Association for Psychopharmacology recommendations. <em>J Psychopharmacol</em>, 37(4), 327–369. <a href="https://doi.org/10.1177/02698811231158232" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/02698811231158232</a></li>
+    <li id="k-luccarelli2024" data-kaynak-modul="katatoni-toksidrom">Luccarelli J, McCoy TH Jr, York T, et al. (2024). The effectiveness of the lorazepam challenge test in pediatric catatonia: A multisite retrospective cohort study. <em>Schizophr Res</em>, 270, 410–415. <a href="https://doi.org/10.1016/j.schres.2024.07.004" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.schres.2024.07.004</a></li>
     <li id="k-dunkley2003" data-kaynak-modul="katatoni-toksidrom">Dunkley EJC, Isbister GK, Sibbritt D, Dawson AH, Whyte IM (2003). The Hunter Serotonin Toxicity Criteria: simple and accurate diagnostic decision rules for serotonin toxicity. <em>QJM</em>, 96(9), 635–642. <a href="https://doi.org/10.1093/qjmed/hcg109" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/qjmed/hcg109</a></li>
     <li id="k-boyer2005" data-kaynak-modul="katatoni-toksidrom">Boyer EW, Shannon M (2005). The Serotonin Syndrome. <em>N Engl J Med</em>, 352(11), 1112–1120. <a href="https://doi.org/10.1056/NEJMra041867" target="_blank" rel="noopener noreferrer">https://doi.org/10.1056/NEJMra041867</a></li>
     <li id="k-strawn2007" data-kaynak-modul="katatoni-toksidrom">Strawn JR, Keck PE Jr, Caroff SN (2007). Neuroleptic Malignant Syndrome. <em>Am J Psychiatry</em>, 164(6), 870–876. <a href="https://doi.org/10.1176/ajp.2007.164.6.870" target="_blank" rel="noopener noreferrer">https://doi.org/10.1176/ajp.2007.164.6.870</a></li>

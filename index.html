@@ -186,31 +186,37 @@
 
   <div class="iki-sutun">
     <div class="panel">
-      <h3>1. ASQ / C-SSRS Kırmızı Bayrak &amp; Bağlam Taraması</h3>
+      <h3>1. Öz kıyım riski ve klinik bağlam</h3>
+      <p class="kucuk">Bu liste ASQ veya C-SSRS uygulamasının yerini tutmaz. Her alanı ayrı değerlendirin. Pozitif taramada kısa güvenlik değerlendirmesi (BSSA) gerekir.</p>
+      <h3>Kırmızı bayraklar</h3>
       <p class="kucuk">Yüksek risk kırmızı bayrakları (herhangi biri pozitifse 1:1 güvenli gözlem ve ÇRS yataklı değerlendirmesi önceliklidir):</p>
       <div class="onay-listesi">
+        <label class="onay-satir kirmizi-satir" for="ig-simdi">
+          <select id="ig-simdi" data-intihar-bayrak="guncelDusunce" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
+          <span><strong>Şu anda kendini öldürme düşüncesi</strong> (plan veya niyet olmasa bile)</span>
+        </label>
         <label class="onay-satir kirmizi-satir" for="ig-aktif-plan">
-          <input type="checkbox" id="ig-aktif-plan" data-intihar-bayrak="aktifPlanNiyet">
+          <select id="ig-aktif-plan" data-intihar-bayrak="aktifPlanNiyet" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span><strong>Aktif öz kıyım niyeti veya özgül plan/hazırlık</strong> (yöntem, yer, zaman belirleme, veda notu, ilaç biriktirme)</span>
         </label>
         <label class="onay-satir kirmizi-satir" for="ig-son3ay">
-          <input type="checkbox" id="ig-son3ay" data-intihar-bayrak="son3AyGirisim">
+          <select id="ig-son3ay" data-intihar-bayrak="son3AyGirisim" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span><strong>Son 3 ayda öz kıyım girişimi</strong> (durdurulan <em>interrupted</em> veya kendiliğinden vazgeçilen <em>aborted</em> girişimler dahil)</span>
         </label>
         <label class="onay-satir kirmizi-satir" for="ig-psikoz">
-          <input type="checkbox" id="ig-psikoz" data-intihar-bayrak="psikozKomutVarsanisi">
+          <select id="ig-psikoz" data-intihar-bayrak="psikozKomutVarsanisi" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span><strong>Akut psikoz, komut varsanısı</strong> veya ağır gerçeği değerlendirme bozukluğu</span>
         </label>
         <label class="onay-satir kirmizi-satir" for="ig-ajitasyon-madde">
-          <input type="checkbox" id="ig-ajitasyon-madde" data-intihar-bayrak="agirAjitasyonMadde">
+          <select id="ig-ajitasyon-madde" data-intihar-bayrak="agirAjitasyonMadde" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span><strong>Kontrolsüz ağır ajitasyon / dürtüsellik</strong> veya akut alkol-madde intoksikasyonu</span>
         </label>
         <label class="onay-satir kirmizi-satir" for="ig-bakimveren-yok">
-          <input type="checkbox" id="ig-bakimveren-yok" data-intihar-bayrak="guvenilirBakimverenYok">
+          <select id="ig-bakimveren-yok" data-intihar-bayrak="guvenilirBakimverenYok" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span><strong>Güvenilir erişkin gözetimi yok</strong> (bakımveren işbirliği kurulamıyor, ev içi aktif istismar/şiddet riski var)</span>
         </label>
         <label class="onay-satir kirmizi-satir" for="ig-arac-kisitlanamiyor">
-          <input type="checkbox" id="ig-arac-kisitlanamiyor" data-intihar-bayrak="aracKisitlanamiyor">
+          <select id="ig-arac-kisitlanamiyor" data-intihar-bayrak="aracKisitlanamiyor" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span><strong>Ev içi ölümcül araçlar kısıtlanamıyor</strong> (ateşli silah, tarım ilacı veya yüksek letaliteli ilaçlara serbest erişim sürüyor)</span>
         </label>
       </div>
@@ -218,15 +224,15 @@
       <p class="kucuk ust-bosluk">Klinik bağlam ve öz kıyım niyetsiz kendine zarar verme (NSSI) ayrımı:</p>
       <div class="onay-listesi">
         <label class="onay-satir" for="ig-pasif-olum">
-          <input type="checkbox" id="ig-pasif-olum" data-intihar-bayrak="pasifOlumDusuncesi">
+          <select id="ig-pasif-olum" data-intihar-bayrak="pasifOlumDusuncesi" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span>Pasif ölüm isteği ("keşke uyusam ve uyanmasam") — aktif plan ve niyet yok</span>
         </label>
         <label class="onay-satir" for="ig-niyetsiz-dusunce">
-          <input type="checkbox" id="ig-niyetsiz-dusunce" data-intihar-bayrak="niyetsizGeciciDusunce">
+          <select id="ig-niyetsiz-dusunce" data-intihar-bayrak="niyetsizGeciciDusunce" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span>Özgül yöntem ve uygulama niyeti olmayan geçici öz kıyım düşüncesi</span>
         </label>
         <label class="onay-satir" for="ig-nssi">
-          <input type="checkbox" id="ig-nssi" data-intihar-bayrak="nssiOykusu">
+          <select id="ig-nssi" data-intihar-bayrak="nssiOykusu" autocomplete="off"><option value="">Değerlendirilmedi</option><option value="evet">Evet</option><option value="hayir">Hayır</option></select>
           <span><strong>Öz kıyım niyetsiz kendine zarar verme (NSSI)</strong> (ölüm amacı olmaksızın gerginlik/duygu regülasyonu için yüzeysel kesi vb.)</span>
         </label>
       </div>
@@ -362,21 +368,31 @@
       <div class="form-izgara">
         <div class="alan-grup">
           <label for="aj-yas"><strong>Yaş (yıl, 4–18)</strong></label>
-          <input type="text" id="aj-yas" value="13" inputmode="numeric" autocomplete="off">
+          <input type="text" id="aj-yas" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
           <label for="aj-kilo"><strong>Vücut Ağırlığı (kg, 10–120)</strong></label>
-          <input type="text" id="aj-kilo" value="48" inputmode="decimal" autocomplete="off">
+          <input type="text" id="aj-kilo" inputmode="decimal" autocomplete="off">
         </div>
       </div>
       <div class="alan-grup ust-bosluk">
         <label for="aj-etiyoloji"><strong>Baskın Klinik Etiyoloji Kümesi (Project BETA)</strong></label>
-        <select id="aj-etiyoloji">
-          <option value="osb" selected>OSB / Zihinsel Yetersizlik Eşlikli Ajitasyon (Ağrı dışlandıktan sonra)</option>
+        <select id="aj-etiyoloji" autocomplete="off">
+          <option value="">Etiyoloji seçin</option>
+          <option value="osb">OSB / Zihinsel Yetersizlik Eşlikli Ajitasyon (Ağrı dışlandıktan sonra)</option>
           <option value="psikoz">Akut Psikoz / Manik Ajitasyon</option>
           <option value="deliryum">Pediatrik Deliryum / Organik Etiyoloji Şüphesi</option>
           <option value="anksiyete">Akut Şiddetli Anksiyete / Travmatik Kriz / Sempatomimetik Ajitasyon</option>
         </select>
+        <label for="aj-gecmis"><strong>Son 2 saatte parenteral uygulama (İM/İV, 120. dakika dahil)</strong></label>
+        <select id="aj-gecmis" autocomplete="off">
+          <option value="">Bilinmiyor / doğrulanmadı</option>
+          <option value="yok">İkisi de uygulanmadı</option>
+          <option value="bzd">Benzodiazepin</option>
+          <option value="ola">Olanzapin</option>
+          <option value="ikisi">Her ikisi</option>
+        </select>
+        <p class="kucuk">İlaç, yol ve saati kayıttan kontrol edin. Geçmiş belirsizse veya bu ilaçlardan biri uygulandıysa atlas her ikisinin parenteral seçeneklerini gizler. İki saat, atlasın ihtiyati gösterim sınırıdır. Sürenin dolması güvenlik onayı vermez.</p>
       </div>
       <div class="cip-grup ust-bosluk" aria-label="Örnek yaş-kilo senaryoları">
         <button type="button" class="cip" data-aj-ornek="5,19,osb">Örnek: 5 yaş · 19 kg · OSB</button>
@@ -393,6 +409,7 @@
     <div id="aj-doz-sonuc" class="sonuc-kutu" aria-live="polite"></div>
 
     <div class="eylem-satir ust-bosluk">
+      <button type="button" id="aj-temizle" class="dugme">Formu Sıfırla</button>
       <button type="button" id="aj-not-kopyala" class="dugme dugme-vurgu">Ajitasyon Konsültasyon Notunu Kopyala</button>
       <span id="aj-kopya-durum" class="kucuk" aria-live="polite"></span>
     </div>

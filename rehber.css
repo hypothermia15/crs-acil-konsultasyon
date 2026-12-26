@@ -499,7 +499,15 @@ main#icerik {
   flex-shrink: 0;
   accent-color: var(--vurgu);
 }
-.kirmizi-satir:has(input:checked) {
+.onay-satir:has([data-intihar-bayrak]) { flex-direction: column-reverse; }
+[data-intihar-bayrak] {
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  width: 100%;
+}
+.kirmizi-satir:has(option[value="evet"]:checked) {
   border-color: var(--kirmizi);
   background: var(--kirmizi-z);
 }

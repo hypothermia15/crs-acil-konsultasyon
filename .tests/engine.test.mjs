@@ -30,7 +30,7 @@ test('Modul 1 (Intihar Triyaj): NSSI ile intihar girisimini ve kisitlanabilir ar
     guvenilirBakimverenYok: false,
     aracKisitlanamiyor: false,
   });
-  assert.equal(yalnizNssi.duzey, 'yakin-ayaktan-guvenlik-plani');
+  assert.equal(yalnizNssi.duzey, 'veri-bekleniyor');
   assert.equal(yalnizNssi.tetiklenenKirmiziBayraklar.length, 0);
 
   for (const bayrak of ['aktifPlanNiyet', 'son3AyGirisim', 'psikozKomutVarsanisi', 'agirAjitasyonMadde', 'guvenilirBakimverenYok', 'aracKisitlanamiyor']) {
@@ -40,7 +40,7 @@ test('Modul 1 (Intihar Triyaj): NSSI ile intihar girisimini ve kisitlanabilir ar
   }
 
   const not = E.uretGuvenlikPlaniNotu({
-    duzey: 'yakin-ayaktan-guvenlik-plani',
+    duzey: 'veri-bekleniyor',
     uyariIsaretleri: 'Yalniz kalma, uykusuzluk',
     icselBasEtme: 'Nefes egzersizi, muzik dinleme',
     sosyalDestek: 'Abla ile salonda oturma',
@@ -292,4 +292,44 @@ test('Modul 4: ortostatik diyastolik dusus, esik ve eksik olcumler', () => {
   assert.match(normal.konsultasyonNotu, /kararı verilemez/i);
   const nabiz = E.hesaplaYemeTriyaj({ yas: '15', ortostatikNabiz: '28' });
   assert.match(nabiz.kirmiziBayraklar[0], /AAP 2021/);
+});
+
+test('Eksik tarama izlem önermez, güncel düşünce diğer yanıtlardan bağımsız acildir', () => {
+  for (const girdi of [{ niyetsizGeciciDusunce: true }, { nssiOykusu: true }, { pasifOlumDusuncesi: true }]) {
+    const sonuc = E.degerlendirIntiharTriyaj(girdi);
+    assert.equal(sonuc.duzey, 'veri-bekleniyor');
+    assert.doesNotMatch(E.uretGuvenlikPlaniNotu(sonuc), /planlandı|ele alındı|24–72/);
+  }
+  assert.equal(E.degerlendirIntiharTriyaj({ guncelDusunce: true }).duzey, 'acil-yatakli-gozlem');
+});
+
+test('Etiyoloji zorunlu ve çelişen risperidon sınırlarında doz üretilmez', () => {
+  const hasta = { yas: 6, kilo: 10 };
+  assert.equal(E.hesaplaAjitasyonDoz(hasta).oneriler.length, 0);
+  for (const kilo of [10, 12.5, 24.99, 25, 32, 50.5, 120]) {
+    const r = E.hesaplaAjitasyonDoz({ ...hasta, kilo, etiyoloji: 'osb' });
+    assert.equal(r.oneriler.some(o => o.ajan === 'Risperidon'), kilo >= 25);
+    if (kilo === 32) assert.match(r.oneriler[0].dozMetni, /^0,25–0,32 mg/);
+    if (kilo === 50.5) assert.match(r.oneriler[0].dozMetni, /^0,26–0,5 mg/);
+    if (kilo < 25) assert.match(r.konsultasyonNotu, /Otomatik doz gösterilmedi/);
+  }
+});
+
+test('Parenteral kilit çift yönlü, yalnızca açık negatif öyküde serbest', () => {
+  for (const [etiyoloji, ajan] of [['psikoz', 'Olanzapin'], ['anksiyete', 'Lorazepam']]) {
+    for (const parenteralGecmis of [undefined, '', 'bzd', 'ola', 'ikisi', 'hata', 'yok']) {
+      const r = E.hesaplaAjitasyonDoz({ yas: 16, kilo: 55, etiyoloji, parenteralGecmis });
+      const o = r.oneriler.find(x => x.ajan === ajan);
+      assert.equal(/İM|İV/.test(o.yol + o.dozMetni), parenteralGecmis === 'yok');
+      assert.equal(r.konsultasyonNotu.includes('GÜVENLİK KİLİDİ'), parenteralGecmis !== 'yok');
+    }
+  }
+});
+
+test('Geçersiz antropometri geçerli acil bulguları silmez', () => {
+  const r = E.hesaplaYemeTriyaj({ kalpHizi: 38, boyCm: '1,6', senkopAritmi: true });
+  assert.equal(r.gecerli, false);
+  assert.equal(r.yatisGerekli, true);
+  assert.equal(r.kirmiziBayraklar.length, 2);
+  assert.match(r.konsultasyonNotu, /Boy .*bradikardi .*38.*Senkop/s);
 });

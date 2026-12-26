@@ -573,51 +573,90 @@
         (belirtiler.has('tremor') && belirtiler.has('hiperrefleksi')) ||
         (belirtiler.has('hipertoni') && belirtiler.has('ates-38') && (belirtiler.has('okuler-klonus') || belirtiler.has('induklenebilir-klonus'))));
 
+    // Bir tablo ancak kendine özgü en az bir klinik bulgu işaretliyse puan alır. İlaç maruziyeti, başlangıç hızı,
+    // terleme ve ajitasyon tek başına sıralama ya da tedavi önerisi üretmez; yalnızca özgül bulguya puan ekler.
+    const topla = (kalemler) => kalemler.reduce((toplam, [isaretli, puan]) => toplam + (isaretli ? puan : 0), 0);
+    const puanla = (ozgul, destekleyici) => (topla(ozgul) > 0 ? topla(ozgul) + topla(destekleyici) : 0);
+
     const skorlar = [
       {
         tablo: 'Serotonin Sendromu (Hunter Ölçütleri)',
-        eslesen:
-          (serotonerjikAjan ? 2 : 0) +
-          (belirtiler.has('spontan-klonus') ? 3 : 0) +
-          (belirtiler.has('induklenebilir-klonus') ? 2 : 0) +
-          (belirtiler.has('okuler-klonus') ? 2 : 0) +
-          (belirtiler.has('hiperrefleksi') ? 2 : 0) +
-          (belirtiler.has('tremor') ? 1 : 0) +
-          (belirtiler.has('hizli-baslangic') ? 1 : 0) +
-          (belirtiler.has('diyaforez') ? 1 : 0),
-        kritikNot: 'Serotonerjik ajanları derhal kesin, destekleyici soğutma/hidrasyon ve benzodiazepin uygulayın; ağır olguda siproheptadin / yoğun bakım değerlendirin.',
+        eslesen: puanla(
+          [
+            [belirtiler.has('spontan-klonus'), 3],
+            [belirtiler.has('induklenebilir-klonus'), 2],
+            [belirtiler.has('okuler-klonus'), 2],
+            [belirtiler.has('hiperrefleksi'), 2],
+            [belirtiler.has('tremor'), 1],
+          ],
+          [
+            [serotonerjikAjan, 2],
+            [belirtiler.has('hizli-baslangic'), 1],
+            [belirtiler.has('diyaforez'), 1],
+          ]
+        ),
+        maruziyetNotu: serotonerjikAjan
+          ? 'Serotonerjik ilaç maruziyeti var; serotonin sendromuna özgü bulgu işaretlenmedi. Klonus, hiperrefleksi, tremor, kas tonusu ve ateşi muayene ederek izleyin.'
+          : '',
+        kritikNot: hunterOlasi
+          ? 'Serotonerjik ajanları derhal kesin, destekleyici soğutma/hidrasyon ve benzodiazepin uygulayın; ağır olguda siproheptadin / yoğun bakım değerlendirin.'
+          : 'Hunter kuralı karşılanmadı; bu sonuç tabloyu tek başına dışlamaz. Serotonerjik ilaç öyküsünü ve doz artışını netleştirin; klonus (spontan, indüklenebilir, oküler), hiperrefleksi, tremor ve kas tonusunu yeniden muayene edin.',
       },
       {
         tablo: 'Nöroleptik Malign Sendrom (Gurrera Konsensüs)',
-        eslesen:
-          (dopaminAntagonisti ? 2 : 0) +
-          (belirtiler.has('kursun-boru-rijidite') ? 3 : 0) +
-          (belirtiler.has('ates-38') ? 2 : 0) +
-          (belirtiler.has('yuksek-ck') ? 2 : 0) +
-          (belirtiler.has('otonomik-instabilite') ? 2 : 0) +
-          (belirtiler.has('yavas-baslangic') ? 1 : 0),
-        kritikNot: 'Antipsikotiği derhal kesin, agresif İV hidrasyon, CK/böbrek fonksiyonu/miyoglobinüri takibi, benzodiazepin ve yoğun bakım (bromokriptin/dantrolen/EKT) planlayın.',
+        eslesen: puanla(
+          [
+            [belirtiler.has('kursun-boru-rijidite'), 3],
+            [belirtiler.has('ates-38'), 2],
+            [belirtiler.has('yuksek-ck'), 2],
+            [belirtiler.has('otonomik-instabilite'), 2],
+          ],
+          [
+            [dopaminAntagonisti, 2],
+            [belirtiler.has('yavas-baslangic'), 1],
+          ]
+        ),
+        maruziyetNotu: dopaminAntagonisti
+          ? 'Dopamin antagonisti maruziyeti (veya dopaminerjik ilacın kesilmesi) var; NMS’ye özgü bulgu işaretlenmedi. Rijidite, ateş, otonomik bulgular ve CK’yi izleyin.'
+          : '',
+        kritikNot: dopaminAntagonisti
+          ? 'Antipsikotiği derhal kesin, agresif İV hidrasyon, CK/böbrek fonksiyonu/miyoglobinüri takibi, benzodiazepin ve yoğun bakım (bromokriptin/dantrolen/EKT) planlayın.'
+          : 'Dopamin antagonisti maruziyeti (veya dopaminerjik ilacın kesilmesi) işaretlenmedi; NMS bu öykü olmadan desteklenmez. İlaç öyküsünü netleştirin; malign katatoni, serotonin sendromu, enfeksiyon/ensefalit ve metabolik nedenleri değerlendirin, vital bulguları ve CK’yi izleyin.',
       },
       {
         tablo: 'Antikolinerjik Toksidrom',
-        eslesen:
-          (belirtiler.has('kuru-sicak-deri') ? 3 : 0) +
-          (belirtiler.has('midriyazis') ? 2 : 0) +
-          (belirtiler.has('uriner-retansiyon') ? 2 : 0) +
-          (belirtiler.has('ajitasyon') ? 1 : 0) +
-          (belirtiler.has('hizli-baslangic') ? 1 : 0),
+        eslesen: puanla(
+          [
+            [belirtiler.has('kuru-sicak-deri'), 3],
+            [belirtiler.has('midriyazis'), 2],
+            [belirtiler.has('uriner-retansiyon'), 2],
+          ],
+          [
+            [belirtiler.has('ajitasyon'), 1],
+            [belirtiler.has('hizli-baslangic'), 1],
+          ]
+        ),
         kritikNot: 'Antikolinerjik yükü kesin, EKG (QRS/QTc) ve mesane globunu kontrol edin; antipsikotik eklemeyin.',
       },
       {
         tablo: 'Pediatrik Deliryum (CAPD) / Anti-NMDAR Ensefaliti Şüphesi',
-        eslesen:
-          (belirtiler.has('dalgali-bilinc') ? 2 : 0) +
-          (belirtiler.has('orofasiyal-diskinezi-nobet') ? 3 : 0) +
-          (belirtiler.has('otonomik-instabilite') ? 1 : 0) +
-          (katatoniSuphesi && belirtiler.has('orofasiyal-diskinezi-nobet') ? 2 : 0),
+        eslesen: puanla(
+          [
+            [belirtiler.has('dalgali-bilinc'), 2],
+            [belirtiler.has('orofasiyal-diskinezi-nobet'), 3],
+          ],
+          [
+            [belirtiler.has('otonomik-instabilite'), 1],
+            [katatoniSuphesi && belirtiler.has('orofasiyal-diskinezi-nobet'), 2],
+          ]
+        ),
         kritikNot: 'Subakut davranış/katatoni + nöbet, orofasiyal diskinezi veya otonomik bulguda (Graus 2016) acil çocuk nörolojisi konsültasyonu (EEG, MRG, BOS otoantikor) isteyin.',
       },
-    ].sort((a, b) => b.eslesen - a.eslesen);
+    ]
+      .map((s) =>
+        s.eslesen > 0 ? s : { ...s, kritikNot: s.maruziyetNotu || 'Bu tabloya özgü klinik bulgu işaretlenmedi.' }
+      )
+      .sort((a, b) => b.eslesen - a.eslesen);
 
     const enYuksekPuan = skorlar[0].eslesen;
     const eslesenUstTablolar = enYuksekPuan > 0 ? skorlar.filter((s) => s.eslesen === enYuksekPuan) : [];
@@ -632,11 +671,14 @@
       });
     } else {
       notSatirlari.push('- Toksidrom / Otonomik Ayırıcı Bulgular: Özgül toksidrom belirtisi işaretlenmedi.');
-      if (katatoniSuphesi) {
-        notSatirlari.push(
-          '- Birincil Katatoni Yaklaşımı: Tüm D2 antagonistlerinden (antipsikotiklerden) kaçının; CK, demir, elektrolit ve organik/anti-NMDAR taraması ile Lorazepam 1–2 mg yanıt testi planlayın.'
-        );
-      }
+    }
+    skorlar
+      .filter((s) => s.eslesen === 0 && s.maruziyetNotu)
+      .forEach((s) => notSatirlari.push(`- İlaç Maruziyeti: ${s.maruziyetNotu}`));
+    if (eslesenUstTablolar.length === 0 && katatoniSuphesi) {
+      notSatirlari.push(
+        '- Birincil Katatoni Yaklaşımı: Tüm D2 antagonistlerinden (antipsikotiklerden) kaçının; CK, demir, elektrolit ve organik/anti-NMDAR taraması ile Lorazepam 1–2 mg yanıt testi planlayın.'
+      );
     }
     const not = notSatirlari.join('\n');
 

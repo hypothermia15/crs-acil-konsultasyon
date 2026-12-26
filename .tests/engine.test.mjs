@@ -333,3 +333,67 @@ test('Geçersiz antropometri geçerli acil bulguları silmez', () => {
   assert.equal(r.kirmiziBayraklar.length, 2);
   assert.match(r.konsultasyonNotu, /Boy .*bradikardi .*38.*Senkop/s);
 });
+
+test('Toksidrom: ilac maruziyeti ve ozgul olmayan bulgular tek basina tablo ya da tedavi onermez', () => {
+  const kat = ['mutizm', 'stupor', 'postur-alma'];
+  const tedavi = /Öncelikli Ayırıcı|derhal kesin|siproheptadin|bromokriptin|dantrolen/i;
+  const girdiler = [
+    { serotonerjikAjan: true },
+    { dopaminAntagonisti: true },
+    { serotonerjikAjan: true, dopaminAntagonisti: true },
+    { serotonerjikAjan: true, belirtiler: ['hizli-baslangic', 'diyaforez', 'ajitasyon'] },
+    { dopaminAntagonisti: true, belirtiler: ['yavas-baslangic', 'ajitasyon'] },
+    { belirtiler: ['ajitasyon', 'hizli-baslangic'] },
+  ];
+  for (const girdi of girdiler) {
+    for (const bfcrsSecili of [[], kat]) {
+      const r = E.degerlendirKatatoniVeToksidrom({ ...girdi, bfcrsSecili });
+      const ad = JSON.stringify({ ...girdi, bfcrs: bfcrsSecili.length });
+      assert.ok(r.ayiriciSirali.every((s) => s.eslesen === 0), `${ad} puan uretmemeli`);
+      assert.doesNotMatch(r.konsultasyonNotu, tedavi, ad);
+      assert.ok(r.ayiriciSirali.every((s) => !tedavi.test(s.kritikNot)), `${ad} ekranda tedavi onermemeli`);
+      assert.match(r.konsultasyonNotu, /Özgül toksidrom belirtisi işaretlenmedi/);
+      assert.equal(/Serotonerjik ilaç maruziyeti var/.test(r.konsultasyonNotu), Boolean(girdi.serotonerjikAjan), ad);
+      assert.equal(/Dopamin antagonisti maruziyeti/.test(r.konsultasyonNotu), Boolean(girdi.dopaminAntagonisti), ad);
+      assert.equal(/Birincil Katatoni Yaklaşımı/.test(r.konsultasyonNotu), bfcrsSecili.length >= 2, ad);
+    }
+  }
+});
+
+test('Toksidrom: ozgul bulgu varken siralama ve tedavi cumlesi korunur, tedavi cumlesi Hunter kuralina ve antipsikotik oykusune baglidir', () => {
+  const ust = (girdi) => E.degerlendirKatatoniVeToksidrom({ bfcrsSecili: [], belirtiler: [], ...girdi });
+
+  const hunterPozitif = ust({ serotonerjikAjan: true, belirtiler: ['tremor', 'hiperrefleksi'] });
+  assert.equal(hunterPozitif.hunterOlasi, true);
+  assert.equal(hunterPozitif.ayiriciSirali[0].eslesen, 5);
+  assert.match(hunterPozitif.konsultasyonNotu, /Öncelikli Ayırıcı Sıralama: Serotonin Sendromu.*derhal kesin.*siproheptadin/);
+
+  for (const girdi of [
+    { serotonerjikAjan: true, belirtiler: ['tremor'] },
+    { serotonerjikAjan: false, belirtiler: ['spontan-klonus'] },
+  ]) {
+    const r = ust(girdi);
+    assert.equal(r.hunterOlasi, false);
+    assert.match(r.konsultasyonNotu, /Öncelikli Ayırıcı Sıralama: Serotonin Sendromu.*Hunter kuralı karşılanmadı.*dışlamaz/);
+    assert.doesNotMatch(r.konsultasyonNotu, /derhal kesin|siproheptadin/);
+  }
+
+  const nms = ust({ dopaminAntagonisti: true, belirtiler: ['kursun-boru-rijidite', 'ates-38', 'yavas-baslangic'] });
+  assert.equal(nms.ayiriciSirali[0].eslesen, 8);
+  assert.match(nms.konsultasyonNotu, /Öncelikli Ayırıcı Sıralama: Nöroleptik Malign Sendrom.*derhal kesin.*dantrolen/);
+
+  // Dopamin antagonisti maruziyeti isaretlenmemisse "antipsikotigi kesin" yazilmamali
+  for (const girdi of [
+    { belirtiler: ['kursun-boru-rijidite', 'ates-38'] },
+    { serotonerjikAjan: true, belirtiler: ['ates-38'] },
+  ]) {
+    const r = ust(girdi);
+    assert.match(r.konsultasyonNotu, /Nöroleptik Malign Sendrom.*bu öykü olmadan desteklenmez.*malign katatoni/);
+    assert.doesNotMatch(r.konsultasyonNotu, /derhal kesin|dantrolen/);
+  }
+
+  const antikolinerjik = ust({ serotonerjikAjan: true, belirtiler: ['kuru-sicak-deri', 'ajitasyon'] });
+  assert.equal(antikolinerjik.ayiriciSirali[0].eslesen, 4);
+  assert.match(antikolinerjik.konsultasyonNotu, /Öncelikli Ayırıcı Sıralama: Antikolinerjik Toksidrom/);
+  assert.match(antikolinerjik.konsultasyonNotu, /İlaç Maruziyeti: Serotonerjik ilaç maruziyeti var/);
+});

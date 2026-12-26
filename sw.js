@@ -1,6 +1,6 @@
 /* ÇRS Acil & Pediatri Konsültasyon Cep Atlası — Çevrimdışı PWA Service Worker
    Yalnızca kendi statik varlıklarını önbelleğe alır; hiçbir hasta/form verisi tutmaz. */
-const CACHE_NAME = 'crs-acil-konsultasyon-v2026-12';
+const CACHE_NAME = 'crs-acil-konsultasyon-v2026-12-ortostatik-2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

@@ -610,12 +610,17 @@
           <input type="text" id="yb-qtc" placeholder="Eşik &gt; 450" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
-          <label for="yb-ort-nabiz"><strong>Ortostatik &Delta;KH (+/dk)</strong></label>
+          <label for="yb-ort-nabiz"><strong>Ortostatik &Delta;KH (+/dk; AAP 2021)</strong></label>
           <input type="text" id="yb-ort-nabiz" placeholder="Eşik &gt; 20" inputmode="numeric" autocomplete="off">
         </div>
         <div class="alan-grup">
-          <label for="yb-ort-sistolik"><strong>Ortostatik &Delta;KB (mmHg düşüş)</strong></label>
+          <label for="yb-ort-sistolik"><strong>Ortostatik sistolik KB düşüşü (mmHg)</strong></label>
           <input type="text" id="yb-ort-sistolik" placeholder="Eşik &gt; 20" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-ort-diyastolik"><strong>Ortostatik diyastolik KB düşüşü (mmHg)</strong></label>
+          <input type="text" id="yb-ort-diyastolik" placeholder="Eşik &gt; 10" inputmode="decimal" autocomplete="off" aria-describedby="yb-ort-diyastolik-yardim">
+          <small id="yb-ort-diyastolik-yardim">Düşüşün pozitif büyüklüğünü girin (ör. 12); ölçülmediyse boş bırakın.</small>
         </div>
         <div class="alan-grup">
           <label for="yb-aclik-gun"><strong>Akut Açlık Süresi (gün)</strong></label>
@@ -667,6 +672,7 @@
     <summary>Akademik Kanıt Özeti (Neyzi 2015, AAP 2021, SAHM 2022, ASPEN 2020, StRONG RKÇ 2021)</summary>
     <div class="cekmece-icerik">
       <p><strong>Neyzi 2015 vs CDC 2000:</strong> Türk ergenlerinde medyan BKİ değerleri özellikle 14–18 yaş erkeklerde CDC 2000 eğrisinden yaklaşık 1,0–1,3 kg/m² farklılık gösterir (Neyzi ve ark., 2015; <a href="#/kaynakca">DOI: 10.4274/jcrpe.2183</a>). Her iki referans da tek tıkla karşılaştırılabilir.</p>
+      <p><strong>Ortostatik ölçümler:</strong> Diyastolik düşüş &gt;10 mmHg, <a href="https://doi.org/10.1542/peds.2020-040279" target="_blank" rel="noopener noreferrer">AAP 2021 Tablo 6</a> ve <a href="https://doi.org/10.1016/j.jadohealth.2022.08.006" target="_blank" rel="noopener noreferrer">SAHM 2022 Tablo 4</a>’te tıbbi yatışı destekleyen bulgulardandır. Bu form nabız için AAP 2021’in &gt;20/dk uyarısını kullanır; SAHM 2022, 19 yaş altı ergenlerde süregelen &gt;40/dk artışı listeler. Tarama sonucu tek başına yatış veya taburculuk kararı değildir.</p>
       <p><strong>StRONG RKÇ ve "Underfeeding" Tuzağı:</strong> Garber ve ark. (2021; <em>JAMA Pediatrics</em>), %mBMI &ge; %60 olan ve bazal elektrolitleri izlenen ergenlerde proaktif fosfor takibi eşliğinde daha yüksek kalorili yeniden beslemenin yatış süresini 4 gün kısalttığını ve elektrolit komplikasyonunu artırmadığını göstermiştir. Çok ağır malnütrisyonda (&lt;%70 %mBMI) veya bazal hipofosfatemide ise ASPEN (da Silva ve ark., 2020) tiamin ve sıkı elektrolit protokolü esastır.</p>
     </div>
   </details>

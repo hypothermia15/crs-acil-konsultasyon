@@ -193,10 +193,10 @@ test('Modul 4 (Yeme & Refeeding): bos vitallerde sahte bradikardi uretmez, Neyzi
   assert.match(agir.konsultasyonNotu, /tiamin/i);
 });
 
-test('Kaynakca (25 benzersiz DOI) ve 12 Nobet Vakasi sema butunlugu', () => {
-  assert.equal(E.KAYNAKCA_25.length, 25);
-  const dois = new Set(E.KAYNAKCA_25.map(k => k.doi));
-  assert.equal(dois.size, 25);
+test('Kaynakca (26 benzersiz DOI) ve 12 Nobet Vakasi sema butunlugu', () => {
+  assert.equal(E.KAYNAKCA.length, 26);
+  const dois = new Set(E.KAYNAKCA.map(k => k.doi));
+  assert.equal(dois.size, 26);
   for (const d of dois) {
     assert.match(d, /^10\.\d{4,9}\/\S+$/);
   }
@@ -421,5 +421,57 @@ test('Toksidrom: NMS tedavi cumlesi maruziyetle birlikte dort bulgudan en az iki
         }
       }
     }
+  }
+});
+
+test('Lorazepam yanit testi: ajitasyon moduluyle ayni aralik ve yas tavani; veri eksik, aralik disi ve 4-5 yasta sayi yok', () => {
+  const degerlendir = (yas, kilo, bfcrsSecili = ['mutizm', 'stupor']) =>
+    E.degerlendirKatatoniVeToksidrom({ bfcrsSecili, belirtiler: [], yas, kilo });
+  const metinler = (r) => [r.lorazepamProtokolu.join('\n'), r.konsultasyonNotu];
+
+  for (let yas = 6; yas <= 18; yas += 0.5) {
+    for (const kilo of [10, 12.5, 19.9, 20, 32, 39.9, 40, 41, 55, 79, 80, 81, 120]) {
+      const ad = `${yas} yas, ${kilo} kg`;
+      const tavan = yas < 12 ? 1 : 2;
+      const r = degerlendir(yas, kilo);
+      const ajitasyon = E.hesaplaAjitasyonDoz({ yas, kilo, etiyoloji: 'anksiyete', parenteralGecmis: 'yok' }).oneriler[0];
+      assert.equal(r.lorazepamTesti.durum, 'hesaplandi', ad);
+      assert.equal(r.lorazepamTesti.tavanMg, tavan, ad);
+      assert.equal(ajitasyon.tavanMg, tavan, ad);
+      assert.ok(ajitasyon.dozMetni.startsWith(`${r.lorazepamTesti.aralik} tek doz`), `${ad}: iki modul ayni dozu vermeli`);
+      const enYuksek = Math.max(...r.lorazepamTesti.aralik.match(/\d+(?:,\d+)?/g).map((s) => Number(s.replace(',', '.'))));
+      assert.ok(enYuksek <= Math.min(tavan, kilo * 0.05) + 0.005, `${ad}: ${r.lorazepamTesti.aralik}`);
+      for (const metin of metinler(r)) assert.ok(metin.includes(`${r.lorazepamTesti.aralik} tek doz`), ad);
+    }
+  }
+  assert.equal(degerlendir('9', '32').lorazepamTesti.aralik, '0,8–1 mg');
+  assert.equal(degerlendir('16', '64').lorazepamTesti.aralik, '1,6–2 mg');
+
+  for (const [durum, girdiler] of Object.entries({
+    eksik: [[undefined, undefined], ['', ''], ['9', ''], ['', '32'], ['abc', '32']],
+    'aralik-disi': [[3, 15], [19, 60], [9, 9], [9, 121], [0, 32]],
+    uzman: [[4, 16], [5, 20], ['5,9', '24']],
+  })) {
+    for (const [yas, kilo] of girdiler) {
+      const r = degerlendir(yas, kilo);
+      assert.equal(r.lorazepamTesti.durum, durum, `${yas} yas, ${kilo} kg`);
+      for (const metin of metinler(r)) assert.doesNotMatch(metin, /\d mg tek doz/, `${yas} yas, ${kilo} kg`);
+    }
+  }
+
+  const pozitif = degerlendir(9, 32);
+  for (const metin of metinler(pozitif)) assert.match(metin, /parenteral olanzapin/);
+  assert.match(pozitif.lorazepamProtokolu.join('\n'), /negatif test katatoniyi dışlamaz/);
+  assert.doesNotMatch(degerlendir(9, 32, ['mutizm']).konsultasyonNotu, /Lorazepam/i, 'Tarama esik altindaysa test dozu yazilmamali');
+});
+
+test('Haloperidol kartlari Gerson 2019 basim hatasini bildirir; hatali sayi kopyalanan nota gecmez', () => {
+  for (const [etiyoloji, yas, kilo] of [['psikoz', 9, 32], ['psikoz', 16, 64], ['deliryum', 11, 45], ['deliryum', 15, 70]]) {
+    const r = E.hesaplaAjitasyonDoz({ yas, kilo, etiyoloji, parenteralGecmis: 'yok' });
+    const [haloperidol, digerleri] = [true, false].map((h) => r.oneriler.filter((o) => /haloperidol/i.test(o.ajan) === h));
+    assert.equal(haloperidol.length, 1);
+    assert.match(haloperidol[0].kaynakNotu, /0,55 mg\/kg basım hatasıdır.*0,05–0,1 mg\/kg/);
+    assert.ok(digerleri.every((o) => !o.kaynakNotu));
+    assert.doesNotMatch(r.konsultasyonNotu, /0,55/);
   }
 });

@@ -1,0 +1,19 @@
+{
+  "name": "ÇRS Acil & Pediatri Konsültasyon Cep Atlası",
+  "short_name": "ÇRS Acil Atlas",
+  "description": "Çocuk Acil ve Pediatri nöbetlerinde 60 saniyelik ÇRS konsültasyon triyajı, A4 Stanley–Brown güvenlik planı, Project BETA ajitasyon güvenliği, katatoni/toksidrom ayırıcı tanısı ve Neyzi 2015 refeeding protokolü.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#273ba8",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

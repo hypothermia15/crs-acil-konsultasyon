@@ -764,8 +764,751 @@
     };
   }
 
+  function temizleEleman(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  function elOlustur(etiket, sinif, metin) {
+    const e = document.createElement(etiket);
+    if (sinif) e.className = sinif;
+    if (metin !== undefined) e.textContent = metin;
+    return e;
+  }
+
   function initDom() {
-    // Task 3 icinde tam DOM baglantisi tamamlanir.
+    const GECERLI_TEMALAR = ['light', 'sepia', 'dark'];
+    const YAZI_ADIMLARI = ['sm', 'md', 'lg', 'xl'];
+    const GECERLI_ROTALAR = [
+      'giris',
+      'intihar-guvenlik',
+      'akut-ajitasyon',
+      'katatoni-toksidrom',
+      'yeme-refeeding',
+      'pusula',
+      'test',
+      'kaynakca',
+    ];
+
+    const uiDurum = { tema: 'light', yaziBoyutu: 'md' };
+    try {
+      const ham = typeof localStorage !== 'undefined' ? localStorage.getItem('crs_acil_ui') : null;
+      if (ham) {
+        const cozulmus = JSON.parse(ham);
+        if (cozulmus && GECERLI_TEMALAR.includes(cozulmus.tema)) {
+          uiDurum.tema = cozulmus.tema;
+        }
+        if (cozulmus && YAZI_ADIMLARI.includes(cozulmus.yaziBoyutu)) {
+          uiDurum.yaziBoyutu = cozulmus.yaziBoyutu;
+        }
+      }
+    } catch (_) {
+      // localStorage erisimi engelliyse varsayilan bellekte devam et
+    }
+
+    function uiUygula(kaydet = false) {
+      document.documentElement.dataset.theme = uiDurum.tema;
+      document.documentElement.dataset.fontSize = uiDurum.yaziBoyutu;
+      document.querySelectorAll('[data-tema-sec]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-tema-sec') === uiDurum.tema));
+      });
+      if (kaydet && typeof localStorage !== 'undefined') {
+        try {
+          localStorage.setItem(
+            'crs_acil_ui',
+            JSON.stringify({ tema: uiDurum.tema, yaziBoyutu: uiDurum.yaziBoyutu })
+          );
+        } catch (_) {
+          // Gizli sekme kota hatasini yut
+        }
+      }
+    }
+    uiUygula(false);
+
+    document.querySelectorAll('[data-tema-sec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const secilen = btn.getAttribute('data-tema-sec');
+        if (GECERLI_TEMALAR.includes(secilen)) {
+          uiDurum.tema = secilen;
+          uiUygula(true);
+        }
+      });
+    });
+
+    const yaziBuyut = document.getElementById('yazi-buyut');
+    const yaziKucult = document.getElementById('yazi-kucult');
+    if (yaziBuyut) {
+      yaziBuyut.addEventListener('click', () => {
+        const idx = YAZI_ADIMLARI.indexOf(uiDurum.yaziBoyutu);
+        uiDurum.yaziBoyutu = YAZI_ADIMLARI[Math.min(YAZI_ADIMLARI.length - 1, idx + 1)];
+        uiUygula(true);
+      });
+    }
+    if (yaziKucult) {
+      yaziKucult.addEventListener('click', () => {
+        const idx = YAZI_ADIMLARI.indexOf(uiDurum.yaziBoyutu);
+        uiDurum.yaziBoyutu = YAZI_ADIMLARI[Math.max(0, idx - 1)];
+        uiUygula(true);
+      });
+    }
+
+    // Mobil menü
+    const menuDugme = document.getElementById('menu-dugme');
+    const yanMenu = document.getElementById('yan');
+    if (menuDugme && yanMenu) {
+      menuDugme.addEventListener('click', () => {
+        const acik = yanMenu.classList.toggle('acik');
+        menuDugme.setAttribute('aria-expanded', String(acik));
+      });
+    }
+
+    // Yönlendirme (8 görünüm)
+    function rotaCoz() {
+      const ham = (typeof location !== 'undefined' && location.hash) ? location.hash : '#/';
+      const parca = ham.replace(/^#\/?/, '').split('/')[0].trim();
+      return GECERLI_ROTALAR.includes(parca) ? parca : 'giris';
+    }
+
+    function rotaGuncelle() {
+      const aktifRota = rotaCoz();
+      document.querySelectorAll('.view').forEach((sec) => {
+        sec.classList.toggle('aktif', sec.id === 'v-' + aktifRota);
+      });
+      document.querySelectorAll('[data-nav]').forEach((a) => {
+        const eslesti = a.getAttribute('data-nav') === aktifRota;
+        a.classList.toggle('aktif', eslesti);
+        if (eslesti) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      if (yanMenu && menuDugme) {
+        yanMenu.classList.remove('acik');
+        menuDugme.setAttribute('aria-expanded', 'false');
+      }
+      if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function git(rota) {
+      const hedefHash = rota === 'giris' ? '#/' : '#/' + rota;
+      if (typeof location !== 'undefined') {
+        location.hash = hedefHash;
+      }
+      rotaGuncelle();
+    }
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('hashchange', rotaGuncelle);
+    }
+
+    // Hızlı Arama
+    const ARAMA_DIZINI = [
+      {
+        rota: 'intihar-guvenlik',
+        baslik: '01 · Öz Kıyım Triyajı & Stanley–Brown A4 Güvenlik Planı',
+        anahtar: 'intihar öz kıyım stanley brown spi asq c-ssrs nssi kesi güvenlik planı ölümcül araç kısıtlaması a4 baskı',
+      },
+      {
+        rota: 'akut-ajitasyon',
+        baslik: '02 · Pediatrik Akut Ajitasyon & Project BETA Doz Güvenliği',
+        anahtar: 'ajitasyon project beta gerson risperidon olanzapin haloperidol aripiprazol lorazepam osb otizm psikoz deliryum tavan doz',
+      },
+      {
+        rota: 'katatoni-toksidrom',
+        baslik: '03 · Bush–Francis Katatoni (BFCRS), NMS, Serotonin & Anti-NMDAR',
+        anahtar: 'katatoni bush francis bfcrs mutizm stupor lorazepam challenge hunter serotonin klonus gurrera nms antikolinerjik capd anti-nmdar ensefalit',
+      },
+      {
+        rota: 'yeme-refeeding',
+        baslik: '04 · Yeme Bozukluğu Tıbbi Yatış & Neyzi 2015 / Refeeding Triyajı',
+        anahtar: 'yeme bozukluğu anoreksiya arfid neyzi cdc mbmi bradikardi hipotermi ortostatik refeeding hipofosfatemi tiamin strong aspen sahm aap',
+      },
+      {
+        rota: 'pusula',
+        baslik: '30 Saniyelik Acil Triyaj Pusulası',
+        anahtar: 'pusula hızlı triyaj yönlendirme nöbet çağrısı',
+      },
+      {
+        rota: 'test',
+        baslik: '12 Nöbet Vakası Karar Simülasyonu',
+        anahtar: 'vaka soru test sınav asistan intörn simülasyon',
+      },
+      {
+        rota: 'kaynakca',
+        baslik: '25 Hakemli Kaynakça (DOI Doğrulanmış)',
+        anahtar: 'kaynakça doi literatür makale kılavuz crossref',
+      },
+    ];
+
+    const araInput = document.getElementById('ara');
+    const araSonuc = document.getElementById('ara-sonuc');
+    if (araInput && araSonuc) {
+      araInput.addEventListener('input', () => {
+        const sorgu = araInput.value.trim().toLocaleLowerCase('tr-TR');
+        temizleEleman(araSonuc);
+        if (!sorgu) {
+          araSonuc.hidden = true;
+          return;
+        }
+        const eslesenler = ARAMA_DIZINI.filter(
+          (m) =>
+            m.baslik.toLocaleLowerCase('tr-TR').includes(sorgu) ||
+            m.anahtar.toLocaleLowerCase('tr-TR').includes(sorgu)
+        );
+        if (eslesenler.length === 0) {
+          araSonuc.hidden = true;
+          return;
+        }
+        eslesenler.forEach((m) => {
+          const btn = elOlustur('button', '', m.baslik);
+          btn.type = 'button';
+          btn.addEventListener('click', () => {
+            araInput.value = '';
+            araSonuc.hidden = true;
+            git(m.rota);
+          });
+          araSonuc.appendChild(btn);
+        });
+        araSonuc.hidden = false;
+      });
+    }
+
+    // Panoya kopyalama yardımcısı
+    function panoyaKopyala(kaynakId, durumId) {
+      const pre = document.getElementById(kaynakId);
+      const durum = document.getElementById(durumId);
+      if (!pre) return;
+      const metin = pre.textContent || '';
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(metin).then(
+          () => {
+            if (durum) durum.textContent = 'Konsültasyon notu panoya kopyalandı.';
+          },
+          () => {
+            if (durum) durum.textContent = 'Metni seçerek kopyalayabilirsiniz.';
+          }
+        );
+      } else if (durum) {
+        durum.textContent = 'Metin kutusundan seçerek kopyalayabilirsiniz.';
+      }
+    }
+
+    // MODÜL 1: ÖZ KIYIM TRİYAJI & A4 GÜVENLİK PLANI
+    function guncelleIntiharModulu() {
+      const girdi = {};
+      document.querySelectorAll('[data-intihar-bayrak]').forEach((cb) => {
+        girdi[cb.getAttribute('data-intihar-bayrak')] = cb.checked;
+      });
+      const sonuc = degerlendirIntiharTriyaj(girdi);
+      const kutu = document.getElementById('ig-triyaj-sonuc');
+      if (kutu) {
+        temizleEleman(kutu);
+        kutu.className =
+          'sonuc-kutu ' +
+          (sonuc.duzey === 'acil-yatakli-gozlem'
+            ? 'seviye-kirmizi'
+            : sonuc.duzey === 'yakin-ayaktan-guvenlik-plani'
+              ? 'seviye-yesil'
+              : 'seviye-sari');
+
+        const baslikMetin =
+          sonuc.duzey === 'acil-yatakli-gozlem'
+            ? 'ACİL 1:1 GÜVENLİ GÖZLEM & YATAKLI ÇRS KORUMA DEĞERLENDİRMESİ'
+            : sonuc.duzey === 'yakin-ayaktan-guvenlik-plani'
+              ? 'YAKIN AYAKTAN İZLEM (24–72 SAAT) & STANLEY–BROWN GÜVENLİK PLANI ÇERÇEVESİ'
+              : 'TARAMA BEKLENİYOR — ASQ / C-SSRS Alanlarını İşaretleyin';
+
+        kutu.appendChild(elOlustur('h4', '', baslikMetin));
+
+        if (sonuc.tetiklenenKirmiziBayraklar.length > 0) {
+          const kbBaslik = elOlustur('p', 'ust-bosluk', 'Tetiklenen Kırmızı Bayraklar:');
+          kutu.appendChild(kbBaslik);
+          const ulKb = elOlustur('ul', 'madde-liste');
+          sonuc.tetiklenenKirmiziBayraklar.forEach((m) => ulKb.appendChild(elOlustur('li', '', m)));
+          kutu.appendChild(ulKb);
+        }
+
+        const ulAdim = elOlustur('ul', 'madde-liste ust-bosluk');
+        sonuc.onerilenAdimlar.forEach((a) => ulAdim.appendChild(elOlustur('li', '', a)));
+        kutu.appendChild(ulAdim);
+      }
+
+      const uyari = (document.getElementById('sp-uyari')?.value || '').trim();
+      const icsel = (document.getElementById('sp-icsel')?.value || '').trim();
+      const sosyal = (document.getElementById('sp-sosyal')?.value || '').trim();
+      const eriskin = (document.getElementById('sp-eriskin')?.value || '').trim();
+      const aracKisitlama = [...document.querySelectorAll('[data-arac-kisitlama]')]
+        .filter((c) => c.checked)
+        .map((c) => c.getAttribute('data-arac-kisitlama'));
+
+      const adim1El = document.getElementById('yazdir-adim-1');
+      const adim2El = document.getElementById('yazdir-adim-2');
+      const adim3El = document.getElementById('yazdir-adim-3');
+      const adim4El = document.getElementById('yazdir-adim-4');
+      const adim6El = document.getElementById('yazdir-adim-6');
+
+      if (adim1El) adim1El.textContent = uyari || '1) ____________________________  2) ____________________________';
+      if (adim2El) adim2El.textContent = icsel || '1) ____________________________  2) ____________________________';
+      if (adim3El) adim3El.textContent = sosyal || '1) ____________________________  2) ____________________________';
+      if (adim4El) adim4El.textContent = eriskin ? `Belirlenen erişkin rolleri: ${eriskin}` : 'Güvenilir aile üyesi / okul danışmanı:';
+      if (adim6El) {
+        adim6El.textContent = aracKisitlama.length
+          ? aracKisitlama.map((k) => '• ' + (ARAC_KISITLAMA_ETIKET[k] || k)).join('\n')
+          : '• Evdeki tüm ilaçlar kilit altına alındı.  • Kesici/toksik araçlar ve varsa ateşli silah uzaklaştırıldı.';
+      }
+
+      const notPre = document.getElementById('ig-konsultasyon-notu');
+      if (notPre) {
+        notPre.textContent = uretGuvenlikPlaniNotu({
+          duzey: sonuc.duzey,
+          tetiklenenKirmiziBayraklar: sonuc.tetiklenenKirmiziBayraklar,
+          uyariIsaretleri: uyari,
+          icselBasEtme: icsel,
+          sosyalDestek: sosyal,
+          guvenilirEriskinler: eriskin,
+          aracKisitlama,
+        });
+      }
+    }
+
+    document.querySelectorAll('[data-intihar-bayrak], [data-arac-kisitlama]').forEach((cb) => {
+      cb.addEventListener('change', guncelleIntiharModulu);
+    });
+    ['sp-uyari', 'sp-icsel', 'sp-sosyal', 'sp-eriskin'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', guncelleIntiharModulu);
+    });
+    document.querySelectorAll('[data-sp-ekle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const hedef = document.getElementById(btn.getAttribute('data-sp-ekle'));
+        const ek = (btn.getAttribute('data-metin') || '').trim();
+        if (hedef && ek) {
+          hedef.value = hedef.value.trim() ? `${hedef.value.trim()}; ${ek}` : ek;
+          guncelleIntiharModulu();
+        }
+      });
+    });
+    document.getElementById('sp-yazdir-btn')?.addEventListener('click', () => {
+      if (typeof window !== 'undefined' && typeof window.print === 'function') window.print();
+    });
+    document.getElementById('ig-not-kopyala')?.addEventListener('click', () =>
+      panoyaKopyala('ig-konsultasyon-notu', 'ig-kopya-durum')
+    );
+    document.getElementById('ig-temizle')?.addEventListener('click', () => {
+      document.querySelectorAll('[data-intihar-bayrak], [data-arac-kisitlama]').forEach((cb) => {
+        cb.checked = false;
+      });
+      ['sp-uyari', 'sp-icsel', 'sp-sosyal', 'sp-eriskin'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      guncelleIntiharModulu();
+    });
+
+    // MODÜL 2: PEDİATRİK AKUT AJİTASYON
+    function guncelleAjitasyonModulu() {
+      const yas = document.getElementById('aj-yas')?.value;
+      const kilo = document.getElementById('aj-kilo')?.value;
+      const etiyoloji = document.getElementById('aj-etiyoloji')?.value || 'osb';
+      const sonuc = hesaplaAjitasyonDoz({ yas, kilo, etiyoloji });
+
+      const kutu = document.getElementById('aj-doz-sonuc');
+      if (kutu) {
+        temizleEleman(kutu);
+        if (!sonuc.gecerli) {
+          kutu.className = 'sonuc-kutu seviye-sari';
+          kutu.appendChild(elOlustur('h4', '', 'Geçerli Pediatrik Aralık Girin'));
+          kutu.appendChild(elOlustur('p', '', sonuc.hata));
+        } else if (!sonuc.farmakoterapiUygun) {
+          kutu.className = 'sonuc-kutu seviye-kirmizi';
+          kutu.appendChild(elOlustur('h4', '', '4–5 Yaş Güvenlik Kilidi: Otomatik Farmakoterapi Hesaplanmaz'));
+          const ul = elOlustur('ul', 'madde-liste');
+          sonuc.genelUyarilar.forEach((u) => ul.appendChild(elOlustur('li', '', u)));
+          kutu.appendChild(ul);
+        } else {
+          kutu.className = 'sonuc-kutu seviye-yesil';
+          kutu.appendChild(
+            elOlustur(
+              'h4',
+              '',
+              `Yaş Kademesi: ${sonuc.yasGrubu === '6-11' ? '6–11 Yaş (Çocuk Tek Doz Tavanı Aktif)' : '12–18 Yaş (Ergen Tek Doz Tavanı Aktif)'}`
+            )
+          );
+          const ulUyari = elOlustur('ul', 'madde-liste');
+          sonuc.genelUyarilar.forEach((u) => ulUyari.appendChild(elOlustur('li', '', u)));
+          kutu.appendChild(ulUyari);
+
+          const liste = elOlustur('div', 'doz-kart-listesi');
+          sonuc.oneriler.forEach((o) => {
+            const kart = elOlustur('div', 'doz-kart');
+            const baslik = elOlustur('div', 'doz-kart-baslik');
+            baslik.appendChild(elOlustur('span', '', `${o.ajan} (${o.yol})`));
+            baslik.appendChild(
+              elOlustur('span', '', o.dozMetni + (o.tavanUygulandi ? ' · [Tavan Uygulandı]' : ''))
+            );
+            kart.appendChild(baslik);
+            kart.appendChild(elOlustur('p', 'kucuk ust-bosluk', o.uyari));
+            liste.appendChild(kart);
+          });
+          kutu.appendChild(liste);
+        }
+      }
+
+      const pre = document.getElementById('aj-konsultasyon-notu');
+      if (pre) pre.textContent = sonuc.konsultasyonNotu || sonuc.hata || '';
+    }
+
+    ['aj-yas', 'aj-kilo'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', guncelleAjitasyonModulu);
+    });
+    document.getElementById('aj-etiyoloji')?.addEventListener('change', guncelleAjitasyonModulu);
+    document.querySelectorAll('[data-aj-ornek]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [y, k, e] = (btn.getAttribute('data-aj-ornek') || '').split(',');
+        const yasEl = document.getElementById('aj-yas');
+        const kiloEl = document.getElementById('aj-kilo');
+        const etEl = document.getElementById('aj-etiyoloji');
+        if (yasEl) yasEl.value = y;
+        if (kiloEl) kiloEl.value = k;
+        if (etEl) etEl.value = e;
+        guncelleAjitasyonModulu();
+      });
+    });
+    document.getElementById('aj-not-kopyala')?.addEventListener('click', () =>
+      panoyaKopyala('aj-konsultasyon-notu', 'aj-kopya-durum')
+    );
+
+    // MODÜL 3: KATATONİ (BFCRS) & TOKSİDROM
+    const bfcrsGrid = document.getElementById('kt-bfcrs-grid');
+    if (bfcrsGrid) {
+      temizleEleman(bfcrsGrid);
+      BFCRS_TARAMA_14.forEach((m) => {
+        const cbId = 'bfcrs-' + m.id;
+        const lbl = elOlustur('label', 'onay-satir');
+        lbl.setAttribute('for', cbId);
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.id = cbId;
+        cb.setAttribute('data-bfcrs', m.id);
+        const sp = document.createElement('span');
+        const st = elOlustur('strong', '', m.ad + ': ');
+        sp.appendChild(st);
+        sp.appendChild(document.createTextNode(m.ipucu));
+        lbl.appendChild(cb);
+        lbl.appendChild(sp);
+        bfcrsGrid.appendChild(lbl);
+      });
+    }
+
+    function guncelleKatatoniModulu() {
+      const bfcrsSecili = [...document.querySelectorAll('[data-bfcrs]')]
+        .filter((c) => c.checked)
+        .map((c) => c.getAttribute('data-bfcrs'));
+      const belirtiler = [...document.querySelectorAll('[data-toksidrom-belirti]')]
+        .filter((c) => c.checked)
+        .map((c) => c.getAttribute('data-toksidrom-belirti'));
+      const serotonerjikAjan = Boolean(document.getElementById('kt-serotonerjik')?.checked);
+      const dopaminAntagonisti = Boolean(document.getElementById('kt-dopamin')?.checked);
+
+      const sonuc = degerlendirKatatoniVeToksidrom({
+        bfcrsSecili,
+        belirtiler,
+        serotonerjikAjan,
+        dopaminAntagonisti,
+      });
+
+      const skorRozet = document.getElementById('kt-bfcrs-skor');
+      if (skorRozet) {
+        skorRozet.textContent = `${sonuc.bfcrsSayisi} / 14 bulgu`;
+      }
+
+      const lorKutu = document.getElementById('kt-lorazepam-kutu');
+      if (lorKutu) {
+        temizleEleman(lorKutu);
+        lorKutu.className = 'sonuc-kutu ust-bosluk ' + (sonuc.katatoniSuphesi ? 'seviye-kirmizi' : 'seviye-sari');
+        lorKutu.appendChild(
+          elOlustur(
+            'h4',
+            '',
+            sonuc.katatoniSuphesi
+              ? `Katatoni Taraması POZİTİF (${sonuc.bfcrsSayisi}/14) — Antipsikotiklerden Kaçının & Lorazepam Testi Planlayın`
+              : `Katatoni Taraması Eşik Altı (${sonuc.bfcrsSayisi}/14 < 2 bulgu)`
+          )
+        );
+        const ul = elOlustur('ul', 'madde-liste');
+        sonuc.lorazepamProtokolu.forEach((p) => ul.appendChild(elOlustur('li', '', p)));
+        lorKutu.appendChild(ul);
+      }
+
+      const ayKutu = document.getElementById('kt-ayirici-sonuc');
+      if (ayKutu) {
+        temizleEleman(ayKutu);
+        ayKutu.className = 'sonuc-kutu ' + (sonuc.hunterOlasi ? 'seviye-kirmizi' : 'seviye-sari');
+        ayKutu.appendChild(
+          elOlustur(
+            'h4',
+            '',
+            sonuc.hunterOlasi
+              ? 'Hunter Serotonin Toksisitesi Karar Kuralı: POZİTİF'
+              : 'İşaretlenen Bulgulara Göre Ayırıcı Tanı Öncelik Sırası'
+          )
+        );
+        const liste = elOlustur('div', 'doz-kart-listesi');
+        sonuc.ayiriciSirali.forEach((s) => {
+          const kart = elOlustur('div', 'doz-kart');
+          const bas = elOlustur('div', 'doz-kart-baslik');
+          bas.appendChild(elOlustur('span', '', s.tablo));
+          bas.appendChild(elOlustur('span', '', `Uyum puanı: ${s.eslesen}`));
+          kart.appendChild(bas);
+          kart.appendChild(elOlustur('p', 'kucuk ust-bosluk', s.kritikNot));
+          liste.appendChild(kart);
+        });
+        ayKutu.appendChild(liste);
+      }
+
+      const pre = document.getElementById('kt-konsultasyon-notu');
+      if (pre) pre.textContent = sonuc.konsultasyonNotu;
+    }
+
+    document
+      .querySelectorAll('[data-bfcrs], [data-toksidrom-belirti], #kt-serotonerjik, #kt-dopamin')
+      .forEach((cb) => cb.addEventListener('change', guncelleKatatoniModulu));
+    document.getElementById('kt-not-kopyala')?.addEventListener('click', () =>
+      panoyaKopyala('kt-konsultasyon-notu', 'kt-kopya-durum')
+    );
+    document.getElementById('kt-temizle')?.addEventListener('click', () => {
+      document
+        .querySelectorAll('[data-bfcrs], [data-toksidrom-belirti], #kt-serotonerjik, #kt-dopamin')
+        .forEach((cb) => {
+          cb.checked = false;
+        });
+      guncelleKatatoniModulu();
+    });
+
+    // MODÜL 4: YEME BOZUKLUĞU & REFEEDING
+    function guncelleYemeModulu() {
+      const sonuc = hesaplaYemeTriyaj({
+        referans: document.getElementById('yb-referans')?.value || 'neyzi2015',
+        cinsiyet: document.getElementById('yb-cinsiyet')?.value || 'kiz',
+        yas: document.getElementById('yb-yas')?.value,
+        boyCm: document.getElementById('yb-boy')?.value,
+        kiloKg: document.getElementById('yb-kilo')?.value,
+        dogrudanMBmi: document.getElementById('yb-dogrudan-mbmi')?.value,
+        kalpHizi: document.getElementById('yb-kh')?.value,
+        geceNabiz: document.getElementById('yb-gece-nabiz')?.value,
+        sistolikKb: document.getElementById('yb-sistolik')?.value,
+        diyastolikKb: document.getElementById('yb-diyastolik')?.value,
+        ortostatikNabiz: document.getElementById('yb-ort-nabiz')?.value,
+        ortostatikSistolik: document.getElementById('yb-ort-sistolik')?.value,
+        sicaklik: document.getElementById('yb-sicaklik')?.value,
+        qtc: document.getElementById('yb-qtc')?.value,
+        akutAclikGun: document.getElementById('yb-aclik-gun')?.value,
+        hizliKayipYuzde: document.getElementById('yb-kayip-yuzde')?.value,
+        hipofosfatemi: document.getElementById('yb-hipofosfatemi')?.checked,
+        elektrolitBozuklugu: document.getElementById('yb-elektrolit')?.checked,
+        senkopAritmi: document.getElementById('yb-senkop')?.checked,
+        akutBeslenmeReddi: document.getElementById('yb-beslenme-reddi')?.checked,
+      });
+
+      const kutu = document.getElementById('yb-triyaj-sonuc');
+      if (kutu) {
+        temizleEleman(kutu);
+        kutu.className =
+          'sonuc-kutu ' +
+          (sonuc.yatisGerekli || sonuc.refeedingRiski === 'yuksek' ? 'seviye-kirmizi' : 'seviye-yesil');
+
+        const baslik = sonuc.yatisGerekli
+          ? 'PEDİATRİ SERVİSİ TIBBİ STABİLİZASYON YATIŞI ÖNERİLİR (AAP 2021 / SAHM 2022)'
+          : 'Akut Tıbbi Yatış Kırmızı Bayrağı Saptanmadı — Yakın Ortak Ayaktan İzlem';
+        kutu.appendChild(elOlustur('h4', '', baslik));
+
+        const metrikSatir = [
+          sonuc.bki !== null ? `Hesaplanan BKİ: ${bicimMg(sonuc.bki)} kg/m²` : null,
+          sonuc.medyanBki !== null ? `50p Medyan BKİ: ${bicimMg(sonuc.medyanBki)} kg/m²` : null,
+          sonuc.mBmiYuzde !== null ? `%mBMI: %${bicimMg(sonuc.mBmiYuzde)}` : '%mBMI hesaplamak için boy/ağırlık veya doğrudan %mBMI girin',
+          `Refeeding Riski: ${
+            sonuc.refeedingRiski === 'yuksek'
+              ? 'YÜKSEK RİSK'
+              : sonuc.refeedingRiski === 'orta-standart'
+                ? 'ORTA / STANDART YATIŞ RİSKİ'
+                : 'DÜŞÜK / BELİRSİZ'
+          }`,
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        kutu.appendChild(elOlustur('p', 'ust-bosluk', metrikSatir));
+
+        if (sonuc.kirmiziBayraklar.length > 0) {
+          const ulKb = elOlustur('ul', 'madde-liste ust-bosluk');
+          sonuc.kirmiziBayraklar.forEach((b) => ulKb.appendChild(elOlustur('li', '', b)));
+          kutu.appendChild(ulKb);
+        }
+
+        const ulProt = elOlustur('ul', 'madde-liste ust-bosluk');
+        sonuc.izlemProtokolu.forEach((p) => ulProt.appendChild(elOlustur('li', '', p)));
+        kutu.appendChild(ulProt);
+      }
+
+      const pre = document.getElementById('yb-konsultasyon-notu');
+      if (pre) pre.textContent = sonuc.konsultasyonNotu;
+    }
+
+    ['yb-referans', 'yb-cinsiyet'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('change', guncelleYemeModulu);
+    });
+    [
+      'yb-yas',
+      'yb-boy',
+      'yb-kilo',
+      'yb-dogrudan-mbmi',
+      'yb-kh',
+      'yb-gece-nabiz',
+      'yb-sistolik',
+      'yb-diyastolik',
+      'yb-ort-nabiz',
+      'yb-ort-sistolik',
+      'yb-sicaklik',
+      'yb-qtc',
+      'yb-aclik-gun',
+      'yb-kayip-yuzde',
+    ].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', guncelleYemeModulu);
+    });
+    ['yb-hipofosfatemi', 'yb-elektrolit', 'yb-senkop', 'yb-beslenme-reddi'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('change', guncelleYemeModulu);
+    });
+    document.getElementById('yb-not-kopyala')?.addEventListener('click', () =>
+      panoyaKopyala('yb-konsultasyon-notu', 'yb-kopya-durum')
+    );
+    document.getElementById('yb-temizle')?.addEventListener('click', () => {
+      [
+        'yb-dogrudan-mbmi',
+        'yb-kh',
+        'yb-gece-nabiz',
+        'yb-sistolik',
+        'yb-diyastolik',
+        'yb-ort-nabiz',
+        'yb-ort-sistolik',
+        'yb-sicaklik',
+        'yb-qtc',
+        'yb-aclik-gun',
+        'yb-kayip-yuzde',
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      ['yb-hipofosfatemi', 'yb-elektrolit', 'yb-senkop', 'yb-beslenme-reddi'].forEach((id) => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = false;
+      });
+      guncelleYemeModulu();
+    });
+
+    // TRİYAJ PUSULASI
+    document.querySelectorAll('[data-pusula-hedef]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const hedef = btn.getAttribute('data-pusula-hedef');
+        if (hedef) git(hedef);
+      });
+    });
+
+    // 12 NÖBET VAKASI SİMÜLASYONU (Sıfır localStorage kalıcılığı)
+    const vakaYanitlari = new Map();
+    const testListe = document.getElementById('test-liste');
+    const testSkor = document.getElementById('test-skor');
+
+    function skorGuncelle() {
+      let dogruSayisi = 0;
+      VAKA_SORULARI_12.forEach((v) => {
+        if (vakaYanitlari.get(v.id) === v.dogru) dogruSayisi += 1;
+      });
+      if (testSkor) testSkor.textContent = `${dogruSayisi} / ${VAKA_SORULARI_12.length} doğru`;
+    }
+
+    function vakalariOlustur() {
+      if (!testListe) return;
+      temizleEleman(testListe);
+      VAKA_SORULARI_12.forEach((v, idx) => {
+        const kart = elOlustur('article', 'vaka-kart');
+        kart.setAttribute('data-vaka-id', v.id);
+        kart.appendChild(elOlustur('p', 'ust-baslik', `Nöbet Vakası ${String(idx + 1).padStart(2, '0')} · ${v.modul}`));
+        kart.appendChild(elOlustur('h3', '', v.soru));
+
+        const secDiv = elOlustur('div', 'vaka-secenekler');
+        const aciklamaDiv = elOlustur('div', 'vaka-aciklama');
+        aciklamaDiv.hidden = true;
+
+        v.secenekler.forEach((secMetin, sIdx) => {
+          const btn = elOlustur('button', 'vaka-secenek', secMetin);
+          btn.type = 'button';
+          if (sIdx === v.dogru) btn.setAttribute('data-dogru', '1');
+          btn.addEventListener('click', () => {
+            vakaYanitlari.set(v.id, sIdx);
+            [...secDiv.children].forEach((cBtn, cIdx) => {
+              cBtn.classList.remove('dogru-secim', 'yanlis-secim');
+              if (cIdx === v.dogru) cBtn.classList.add('dogru-secim');
+              else if (cIdx === sIdx) cBtn.classList.add('yanlis-secim');
+            });
+            temizleEleman(aciklamaDiv);
+            aciklamaDiv.appendChild(
+              elOlustur(
+                'strong',
+                '',
+                sIdx === v.dogru ? 'Doğru Klinik Yaklaşım: ' : 'Klinik Gerekçe: '
+              )
+            );
+            aciklamaDiv.appendChild(document.createTextNode(v.aciklama + ' '));
+            const doiA = elOlustur('a', '', `DOI: ${v.doi}`);
+            doiA.href = `https://doi.org/${v.doi}`;
+            doiA.target = '_blank';
+            doiA.rel = 'noopener noreferrer';
+            aciklamaDiv.appendChild(doiA);
+            aciklamaDiv.hidden = false;
+            skorGuncelle();
+          });
+          secDiv.appendChild(btn);
+        });
+
+        kart.appendChild(secDiv);
+        kart.appendChild(aciklamaDiv);
+        testListe.appendChild(kart);
+      });
+      skorGuncelle();
+    }
+
+    document.getElementById('test-sifirla')?.addEventListener('click', () => {
+      vakaYanitlari.clear();
+      vakalariOlustur();
+    });
+
+    // KAYNAKÇA MODÜL FİLTRESİ
+    document.querySelectorAll('[data-kaynak-filtre]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filtre = btn.getAttribute('data-kaynak-filtre') || 'tumu';
+        document.querySelectorAll('[data-kaynak-filtre]').forEach((b) =>
+          b.classList.toggle('aktif', b === btn)
+        );
+        document.querySelectorAll('#kaynakca-liste li[data-kaynak-modul]').forEach((li) => {
+          li.hidden = filtre !== 'tumu' && li.getAttribute('data-kaynak-modul') !== filtre;
+        });
+      });
+    });
+
+    // İlk yükleme hesaplamaları
+    guncelleIntiharModulu();
+    guncelleAjitasyonModulu();
+    guncelleKatatoniModulu();
+    guncelleYemeModulu();
+    vakalariOlustur();
+    rotaGuncelle();
+
+    // Çevrimdışı PWA Service Worker kaydı
+    if (
+      typeof navigator !== 'undefined' &&
+      'serviceWorker' in navigator &&
+      typeof location !== 'undefined' &&
+      /^https?:$/i.test(location.protocol || '')
+    ) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
   }
 
   globalThis.CRSAcil = {

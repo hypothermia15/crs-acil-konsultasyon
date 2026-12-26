@@ -1,0 +1,293 @@
+// ÇRS Acil & Pediatri Konsültasyon Cep Atlası — Çevrimdışı DOM, KVKK, CSP, Erişilebilirlik ve @media print Regresyon Testi
+import { parseHTML } from 'linkedom/worker';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import assert from 'node:assert/strict';
+
+const read = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+
+const htmlText = read('index.html');
+const cssText = read('rehber.css');
+const jsText = read('rehber.js');
+
+const { window, document } = parseHTML(htmlText);
+const $ = (s) => document.querySelector(s);
+const all = (s) => [...document.querySelectorAll(s)];
+const text = (s) => $(s).textContent.trim();
+
+// 1. Dil, CSP, sıfır harici betik/stil, sıfır satır içi betik/olay, benzersiz id, geçerli label[for] ve KVKK PII yasağı
+assert.equal(document.documentElement.getAttribute('lang'), 'tr');
+
+const cspMeta = $('meta[http-equiv="Content-Security-Policy"]');
+assert.ok(cspMeta, 'CSP meta etiketi bulunmalı');
+const csp = cspMeta.getAttribute('content') || '';
+assert.match(csp, /default-src 'self'/);
+assert.match(csp, /script-src 'self'/);
+assert.match(csp, /style-src 'self'/);
+assert.match(csp, /connect-src 'none'/);
+assert.match(csp, /form-action 'none'/);
+
+for (const sc of all('script')) {
+  const src = sc.getAttribute('src');
+  assert.ok(src, 'Satır içi <script> etiketi olmamalı');
+  assert.ok(!/^https?:\/\//i.test(src), `Harici script yasak: ${src}`);
+}
+for (const lnk of all('link[rel="stylesheet"]')) {
+  const href = lnk.getAttribute('href') || '';
+  assert.ok(!/^https?:\/\//i.test(href), `Harici stil dosyası yasak: ${href}`);
+}
+for (const el of all('*')) {
+  for (const attr of el.getAttributeNames()) {
+    assert.ok(!attr.toLowerCase().startsWith('on'), `Satır içi olay dinleyicisi yasak: ${attr}`);
+    assert.notEqual(attr.toLowerCase(), 'style', `CSP style-src 'self' için satır içi style yasak: ${el.tagName}`);
+  }
+}
+
+const ids = all('[id]').map((x) => x.id);
+assert.equal(ids.length, new Set(ids).size, 'Tüm [id] öznitelikleri benzersiz olmalı');
+
+for (const label of all('label[for]')) {
+  const targetId = label.getAttribute('for');
+  assert.ok(document.getElementById(targetId), `label[for="${targetId}"] hedefi eksik`);
+}
+
+// Sıfır hasta kimlik (ad/soyad/TC/doğum tarihi/telefon) giriş alanı kontrolü
+const yasakKimlikKalibi = /(tc[_-]?kimlik|hasta[_-]?ad|soyad|dogum[_-]?tarih|telefon|eposta)/i;
+for (const alan of all('input, textarea, select')) {
+  const birlesik = [
+    alan.id,
+    alan.getAttribute('name') || '',
+    alan.getAttribute('placeholder') || '',
+  ].join(' ');
+  assert.ok(!yasakKimlikKalibi.test(birlesik), `KVKK ihlali olabilecek alan: ${birlesik}`);
+}
+
+// LinkeDOM select ve yardımcıları
+for (const el of all('select')) {
+  Object.defineProperties(el, {
+    selectedIndex: {
+      get() {
+        return Math.max(0, [...this.options].findIndex((x) => x.selected));
+      },
+    },
+    value: {
+      get() {
+        return this.options[this.selectedIndex]?.value || '';
+      },
+      set(v) {
+        for (const o of this.options) o.toggleAttribute('selected', o.value === v);
+      },
+    },
+  });
+}
+window.scrollTo = window.HTMLElement.prototype.scrollIntoView = () => {};
+let yazdirCagrildi = 0;
+window.print = () => {
+  yazdirCagrildi += 1;
+};
+
+const storageKayitlari = [];
+const storageDepo = new Map([['crs_acil_ui', JSON.stringify({ tema: 'sepia', yaziBoyutu: 'normal' })]]);
+const localStorage = {
+  getItem(k) {
+    return storageDepo.has(k) ? storageDepo.get(k) : null;
+  },
+  setItem(k, v) {
+    storageKayitlari.push({ k, v: String(v) });
+    storageDepo.set(k, String(v));
+  },
+  removeItem(k) {
+    storageDepo.delete(k);
+  },
+};
+
+const location = { hash: '#/' };
+const history = {
+  pushState(_, __, hash) {
+    location.hash = hash;
+  },
+};
+const navigator = {
+  clipboard: {
+    sonKopyalanan: '',
+    async writeText(metin) {
+      this.sonKopyalanan = metin;
+    },
+  },
+};
+
+runInNewContext(jsText, { document, window, location, history, localStorage, navigator, console });
+
+function input(sel, val, ev = 'input') {
+  const el = typeof sel === 'string' ? $(sel) : sel;
+  assert.ok(el, `Alan bulunamadı: ${sel}`);
+  el.value = String(val);
+  el.dispatchEvent(new window.Event(ev, { bubbles: true }));
+}
+
+function check(sel, checked = true) {
+  const el = typeof sel === 'string' ? $(sel) : sel;
+  assert.ok(el, `Onay kutusu bulunamadı: ${sel}`);
+  el.checked = checked;
+  el.dispatchEvent(new window.Event('change', { bubbles: true }));
+}
+
+function go(hash) {
+  location.hash = hash;
+  window.dispatchEvent(new window.Event('hashchange'));
+}
+
+// 2. 8 görünüm yönlendirmesi, arama, 3 tema ve yazı boyutu kontrolü
+assert.equal(document.documentElement.dataset.theme, 'sepia');
+
+const rotalar = [
+  ['#/', 'v-giris'],
+  ['#/intihar-guvenlik', 'v-intihar-guvenlik'],
+  ['#/akut-ajitasyon', 'v-akut-ajitasyon'],
+  ['#/katatoni-toksidrom', 'v-katatoni-toksidrom'],
+  ['#/yeme-refeeding', 'v-yeme-refeeding'],
+  ['#/pusula', 'v-pusula'],
+  ['#/test', 'v-test'],
+  ['#/kaynakca', 'v-kaynakca'],
+];
+for (const [hash, viewId] of rotalar) {
+  go(hash);
+  assert.equal($('.view.aktif')?.id, viewId, `Rota başarısız: ${hash}`);
+}
+
+// Arama kontrolü
+for (const [sorgu, beklenenView] of [
+  ['Stanley', 'v-intihar-guvenlik'],
+  ['BETA', 'v-akut-ajitasyon'],
+  ['Bush', 'v-katatoni-toksidrom'],
+  ['Neyzi', 'v-yeme-refeeding'],
+]) {
+  input('#ara', sorgu);
+  const ilkSonuc = $('#ara-sonuc button');
+  assert.ok(ilkSonuc, `Arama sonucu bulunamadı: ${sorgu}`);
+  ilkSonuc.click();
+  assert.equal($('.view.aktif')?.id, beklenenView, `Arama yönlendirmesi hatalı: ${sorgu}`);
+  assert.equal($('#ara-sonuc').hidden, true);
+}
+
+// Tema ve yazı boyutu yalnızca crs_acil_ui anahtarına yazmalı
+$('[data-tema-sec="dark"]').click();
+assert.equal(document.documentElement.dataset.theme, 'dark');
+$('[data-tema-sec="light"]').click();
+assert.equal(document.documentElement.dataset.theme, 'light');
+$('#yazi-buyut').click();
+assert.equal(document.documentElement.dataset.fontSize, 'lg');
+$('#yazi-kucult').click();
+assert.equal(document.documentElement.dataset.fontSize, 'md');
+
+// 3. KVKK sıfır kalıcılık testi + 4 modül etkileşim ve konsültasyon notları
+const uiKayitSayisiOnce = storageKayitlari.length;
+
+// Modül 1: İntihar & Stanley-Brown Güvenlik Planı
+go('#/intihar-guvenlik');
+check('#ig-nssi', true);
+assert.match(text('#ig-triyaj-sonuc'), /Yakın Ayaktan|Güvenlik Planı/i);
+check('#ig-aktif-plan', true);
+assert.match(text('#ig-triyaj-sonuc'), /1:1|Yataklı/i);
+
+input('#sp-uyari', 'Odaya kapanma ve uyku bozukluğu');
+input('#sp-icsel', '10 dakika tempolu yürüyüş ve nefes egzersizi');
+input('#sp-sosyal', 'Salonda aileyle oturma');
+input('#sp-eriskin', 'Anne / Baba ve Okul Psikolojik Danışmanı');
+check('#ak-ilac', true);
+check('#ak-kesici', true);
+
+assert.match(text('#yazdir-guvenlik-plani'), /Odaya kapanma ve uyku bozukluğu/);
+assert.match(text('#yazdir-guvenlik-plani'), /kilitli dolaba/);
+assert.match(text('#ig-konsultasyon-notu'), /Stanley–Brown 6 Adımlı Güvenlik Planı/);
+
+$('#sp-yazdir-btn').click();
+assert.equal(yazdirCagrildi, 1, 'Yazdır düğmesi window.print() çağırmalı');
+
+// Modül 2: Akut Ajitasyon (10 yaş, 55 kg -> çocuk tavanı; 4 yaş -> ilaçsız kilit)
+go('#/akut-ajitasyon');
+input('#aj-yas', '10');
+input('#aj-kilo', '55');
+input('#aj-etiyoloji', 'psikoz', 'change');
+assert.match(text('#aj-doz-sonuc'), /2,5 mg/);
+assert.match(text('#aj-doz-sonuc'), /KESİNLİKLE/i);
+assert.match(text('#aj-konsultasyon-notu'), /6-11/);
+
+input('#aj-yas', '4');
+assert.match(text('#aj-doz-sonuc'), /4–5 yaş grubunda otomatik akut farmakoterapi dozu hesaplanmaz/);
+
+// Modül 3: Katatoni & Toksidrom
+go('#/katatoni-toksidrom');
+check('[data-bfcrs="mutizm"]', true);
+check('[data-bfcrs="stupor"]', true);
+check('[data-bfcrs="postur-alma"]', true);
+assert.match(text('#kt-lorazepam-kutu'), /antipsikotikleri/i);
+check('#kt-serotonerjik', true);
+check('[data-toksidrom-belirti="induklenebilir-klonus"]', true);
+check('[data-toksidrom-belirti="diyaforez"]', true);
+assert.match(text('#kt-ayirici-sonuc'), /Serotonin Sendromu/);
+assert.match(text('#kt-konsultasyon-notu'), /3\/14/);
+
+// Modül 4: Yeme Bozukluğu & Refeeding
+go('#/yeme-refeeding');
+input('#yb-yas', '15');
+input('#yb-boy', '160');
+input('#yb-kilo', '36');
+input('#yb-kh', '44');
+input('#yb-sicaklik', '35,2');
+assert.match(text('#yb-triyaj-sonuc'), /YATIŞ|YÜKSEK/i);
+assert.match(text('#yb-konsultasyon-notu'), /Neyzi ve ark\. 2015/);
+assert.match(text('#yb-konsultasyon-notu'), /tiamin/i);
+
+// Hiçbir klinik etkileşim localStorage.setItem tetiklememiş olmalı!
+assert.equal(
+  storageKayitlari.length,
+  uiKayitSayisiOnce,
+  'Klinik form alanları localStorage.setItem çağrısı yapmamalı'
+);
+for (const kayit of storageKayitlari) {
+  assert.equal(kayit.k, 'crs_acil_ui', 'Yalnızca crs_acil_ui anahtarına izin verilir');
+  const parsed = JSON.parse(kayit.v);
+  assert.deepEqual(Object.keys(parsed).sort(), ['tema', 'yaziBoyutu']);
+  assert.ok(!/Odaya kapanma|55|35,2|mutizm/i.test(kayit.v));
+}
+
+// 4. @media print A4 Güvenlik Planı baskı kuralları ve el yazısı imza satırları
+assert.match(cssText, /@media\s+print/);
+assert.match(cssText, /\.ust[\s\S]*display:\s*none\s*!important/);
+assert.match(cssText, /#ffffff/i);
+assert.match(cssText, /#000000/i);
+const yazdirMetin = text('#yazdir-guvenlik-plani');
+for (const zorunluImza of ['Tarih', 'Genç', 'Bakımveren', 'Hekim']) {
+  assert.ok(yazdirMetin.includes(zorunluImza), `Baskı sayfasında el yazısı satırı eksik: ${zorunluImza}`);
+}
+
+// 5. Triyaj Pusulası (6 senaryo), 12 Nöbet Vakası (12/12, sıfır localStorage) ve 25 DOI Kaynakça
+go('#/pusula');
+const pusulaDugmeleri = all('[data-pusula-hedef]');
+assert.equal(pusulaDugmeleri.length, 6, 'Triyaj pusulasında 6 acil başvuru senaryosu olmalı');
+for (const btn of pusulaDugmeleri) {
+  const hedef = btn.getAttribute('data-pusula-hedef');
+  go('#/pusula');
+  btn.click();
+  assert.equal($('.view.aktif')?.id, 'v-' + hedef);
+}
+
+go('#/test');
+const soruKartlari = all('[data-vaka-id]');
+assert.equal(soruKartlari.length, 12, '12 nöbet vakası render edilmeli');
+globalThis.CRSAcil?.VAKA_SORULARI_12 || [];
+soruKartlari.forEach((kart) => {
+  const dogruBtn = kart.querySelector('[data-dogru="1"]');
+  assert.ok(dogruBtn, `Vaka için doğru seçenek bulunamadı: ${kart.dataset.vakaId}`);
+  dogruBtn.click();
+});
+assert.match(text('#test-skor'), /12\s*\/\s*12/);
+assert.equal(storageKayitlari.length, uiKayitSayisiOnce, 'Vaka yanıtları localStorage içine yazılmamalı');
+
+go('#/kaynakca');
+const doiLinkleri = all('#v-kaynakca a[href^="https://doi.org/10."]');
+const benzersizDoiler = new Set(doiLinkleri.map((a) => a.getAttribute('href')));
+assert.equal(benzersizDoiler.size, 25, 'Kaynakça görünümünde 25 benzersiz https://doi.org/10... bağlantısı olmalı');
+
+console.log('REGRESSION_OK: 8 rota, KVKK sifir-kalicilik, @media print A4, 6 pusula, 12/12 vaka, 25/25 DOI');

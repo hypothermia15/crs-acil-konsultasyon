@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="tr" data-theme="light" data-font-size="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>ÇRS Acil &amp; Pediatri Konsültasyon Cep Atlası · Doç. Dr. Miraç Barış Usta</title>
+<meta name="description" content="Çocuk Acil ve Pediatri servislerinde nöbetçi hekimler için 60 saniyelik ÇRS konsültasyon triyajı, A4 Stanley–Brown güvenlik planı, yaş/kilo kademeli ajitasyon güvenliği, Bush–Francis katatoni/toksidrom ayırıcı tanısı ve Neyzi 2015 / CDC 2000 %mBMI refeeding protokolü.">
+<meta name="author" content="Doç. Dr. Miraç Barış Usta">
+<meta name="theme-color" content="#f6f5f2">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta property="og:title" content="ÇRS Acil &amp; Pediatri Konsültasyon Cep Atlası">
+<meta property="og:description" content="Sıfır hasta verisi kaydeden (KVKK uyumlu), çevrimdışı çalışan yatak başı çocuk ve ergen psikiyatrisi acil konsültasyon ve eğitim atlası.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hypothermia15.github.io/crs-acil-konsultasyon/">
+<meta property="og:image" content="https://hypothermia15.github.io/crs-acil-konsultasyon/kapak.jpg">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://hypothermia15.github.io/crs-acil-konsultasyon/">
+<link rel="stylesheet" href="rehber.css">
+<script src="rehber.js" defer></script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<header class="ust">
+  <a class="geri" href="https://miracbarisusta.com/rehberler/"><span aria-hidden="true">←</span> Rehberler</a>
+  <a class="marka" href="#/">ÇRS Acil Konsültasyon Atlası</a>
+  <div class="ara" role="search">
+    <label class="gizli" for="ara">Atlasta protokol veya bulgu ara</label>
+    <input id="ara" type="search" placeholder="Protokol, ölçek veya ilaç ara (Stanley, BETA, Bush, Neyzi…)" autocomplete="off" aria-controls="ara-sonuc">
+    <div class="ara-sonuc" id="ara-sonuc" hidden></div>
+  </div>
+  <div class="yazi-kontrol" role="group" aria-label="Yazı boyutu">
+    <button type="button" id="yazi-kucult" aria-label="Yazıyı küçült" title="Yazıyı küçült">A−</button>
+    <button type="button" id="yazi-buyut" aria-label="Yazıyı büyüt" title="Yazıyı büyüt">A+</button>
+  </div>
+  <div class="tema-grup" role="group" aria-label="Okuma teması">
+    <button type="button" data-tema-sec="light" aria-pressed="true">Açık</button>
+    <button type="button" data-tema-sec="sepia" aria-pressed="false">Sepya</button>
+    <button type="button" data-tema-sec="dark" aria-pressed="false">Koyu</button>
+  </div>
+  <button type="button" class="menu-dugme" id="menu-dugme" aria-controls="yan" aria-expanded="false">Modüller</button>
+</header>
+
+<div class="duzen">
+<nav class="yan" id="yan" aria-label="Konsültasyon modülleri">
+  <ol class="nav-liste">
+    <li><a href="#/" data-nav="giris"><span class="nav-no" aria-hidden="true">⌂</span><span>Genel Bakış &amp; Kırmızı Bayraklar</span></a></li>
+  </ol>
+  <p class="nav-baslik">4 Yatak Başı Protokolü</p>
+  <ol class="nav-liste">
+    <li><a href="#/intihar-guvenlik" data-nav="intihar-guvenlik"><span class="nav-no">01</span><span>Öz Kıyım Triyajı &amp; A4 Güvenlik Planı</span></a></li>
+    <li><a href="#/akut-ajitasyon" data-nav="akut-ajitasyon"><span class="nav-no">02</span><span>Pediatrik Akut Ajitasyon &amp; BETA</span></a></li>
+    <li><a href="#/katatoni-toksidrom" data-nav="katatoni-toksidrom"><span class="nav-no">03</span><span>Katatoni (BFCRS) &amp; Toksidrom Ayırıcı</span></a></li>
+    <li><a href="#/yeme-refeeding" data-nav="yeme-refeeding"><span class="nav-no">04</span><span>Yeme Bozukluğu &amp; Refeeding Triyajı</span></a></li>
+  </ol>
+  <p class="nav-baslik">Nöbet &amp; Eğitim Araçları</p>
+  <ol class="nav-liste">
+    <li><a href="#/pusula" data-nav="pusula"><span class="nav-no" aria-hidden="true">◎</span><span>30 Saniyelik Triyaj Pusulası</span></a></li>
+    <li><a href="#/test" data-nav="test"><span class="nav-no" aria-hidden="true">✓</span><span>12 Nöbet Vakası Simülasyonu</span></a></li>
+    <li><a href="#/kaynakca" data-nav="kaynakca"><span class="nav-no" aria-hidden="true">§</span><span>25 Hakemli Kaynakça (DOI)</span></a></li>
+  </ol>
+  <div class="yan-kvkk" role="note">
+    <strong>KVKK &amp; Mahremiyet Güvencesi:</strong> Bu atlas %100 tarayıcı belleğinde çalışır; hasta kimlik alanı içermez, hiçbir klinik veriyi kaydetmez ve dış ağa iletmez.
+  </div>
+</nav>
+
+<main id="icerik" tabindex="-1">
+
+<!-- GÖRÜNÜM 0: GENEL BAKIŞ -->
+<section class="view aktif" id="v-giris" data-view="giris" data-baslik="Genel Bakış" aria-label="Genel Bakış">
+  <div class="kahraman">
+    <div class="kahraman-grid">
+      <div>
+        <p class="ust-baslik">Çocuk Acil &amp; Pediatri Nöbet Rehberi · Doç. Dr. Miraç Barış Usta (OMÜ Tıp ÇRS)</p>
+        <h1 tabindex="-1">ÇRS Acil &amp; Pediatri Konsültasyon Cep Atlası</h1>
+        <p class="kahraman-metin">Gece nöbetinde çocuk acil ve pediatri servisi konsültasyonlarında kritik karar noktalarını 60 saniyede yapılandırın; tek tıkla <strong>A4 Stanley–Brown Kişisel Güvenlik Planı</strong> yazdırın, yaş/kilo tavanlı ilaç güvenlik uyarılarını kontrol edin ve kopyalanabilir <strong>konsültasyon epikriz taslağı</strong> üretin.</p>
+        <nav class="dizin-link" aria-label="Hızlı başlangıç">
+          <a href="#/pusula" class="dugme dugme-vurgu">30 sn Triyaj Pusulası <span aria-hidden="true">→</span></a>
+          <a href="#/intihar-guvenlik" class="dugme">A4 Güvenlik Planı</a>
+          <a href="#/test" class="dugme">12 Nöbet Vakası</a>
+        </nav>
+      </div>
+      <figure class="kahraman-levha">
+        <img src="kapak.jpg" width="640" height="360" fetchpriority="high" decoding="async" alt="ÇRS Acil ve Pediatri Konsültasyon Cep Atlası editoryal kapak levhası: 4 akut triyaj modülü ve sıfır veri kaydı">
+        <figcaption class="levha-altyazi">Stanley–Brown SPI · Project BETA · Bush–Francis &amp; Hunter · Neyzi 2015 / ASPEN</figcaption>
+      </figure>
+    </div>
+    <div class="kahraman-kpi" aria-label="Atlas özeti">
+      <div class="kpi"><span class="kpi-deger">4 protokol</span><span class="kpi-alt">Öz kıyım · Ajitasyon · Katatoni/Toksidrom · Yeme/Refeeding</span></div>
+      <div class="kpi"><span class="kpi-deger">A4 baskı</span><span class="kpi-alt">El yazısı imzalı Stanley–Brown kişisel güvenlik planı</span></div>
+      <div class="kpi"><span class="kpi-deger">%0 kayıt</span><span class="kpi-alt">Sıfır hasta verisi saklama, sıfır çerez, çevrimdışı PWA</span></div>
+      <div class="kpi"><span class="kpi-deger">25 DOI</span><span class="kpi-alt">Tamamı Crossref doğrulanmış birincil kılavuz ve RKÇ</span></div>
+    </div>
+  </div>
+
+  <div class="uyari-bant uyari-sari" role="note">
+    <strong>Hekim Karar Destek Beyanı:</strong> Bu araç yalnızca tıp hekimleri, uzmanlık öğrencileri ve tıp fakültesi öğrencileri için kanıta dayalı eğitim ve karar destek amaçlıdır; hastaya özgü klinik muayenenin, güncel Kısa Ürün Bilgisi (KÜB) kontrollerinin ve kıdemli/icapçı uzman konsültasyonunun yerini almaz.
+  </div>
+
+  <section aria-labelledby="dizin-baslik">
+    <h2 id="dizin-baslik" class="bolum-baslik">Dört Akut Konsültasyon Modülü</h2>
+    <ol class="kartlar">
+      <li><a class="kart" href="#/intihar-guvenlik" data-kart="intihar-guvenlik">
+        <span class="kart-no">01</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Öz Kıyım Riski Triyajı &amp; A4 Kişisel Güvenlik Planı</span>
+          <span class="kart-slogan">ASQ / C-SSRS kırmızı bayraklarını NSSI tablosundan ayırın; 6 adımlı Stanley–Brown güvenlik planını A4 olarak yazdırın.</span>
+          <span class="kart-alt"><span class="kart-etiket">ASQ · C-SSRS · Stanley–Brown SPI · A4 Baskı</span></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/akut-ajitasyon" data-kart="akut-ajitasyon">
+        <span class="kart-no">02</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Pediatrik Akut Ajitasyon &amp; Project BETA Protokolü</span>
+          <span class="kart-slogan">Önce 60 saniyede organik/ağrı taraması ve sözel yatıştırma; ardından 4–5, 6–11 ve 12–18 yaş tavanlı doz güvenliği.</span>
+          <span class="kart-alt"><span class="kart-etiket">Project BETA · AAP · OSB / Psikoz / Deliryum</span></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/katatoni-toksidrom" data-kart="katatoni-toksidrom">
+        <span class="kart-no">03</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Pediatrik Katatoni (BFCRS), NMS, Serotonin &amp; Ensefalit</span>
+          <span class="kart-slogan">14 maddelik Bush–Francis taraması, antipsikotik kaçınma kuralı, Lorazepam testi ve Hunter/Gurrera/Anti-NMDAR karşılaştırması.</span>
+          <span class="kart-alt"><span class="kart-etiket">BFCRS · BAP 2023 · Hunter · Gurrera · CAPD</span></span>
+        </span>
+      </a></li>
+      <li><a class="kart" href="#/yeme-refeeding" data-kart="yeme-refeeding">
+        <span class="kart-no">04</span>
+        <span class="kart-govde">
+          <span class="kart-baslik">Yeme Bozukluğu Tıbbi Yatış &amp; Refeeding Sendromu Triyajı</span>
+          <span class="kart-slogan">Neyzi 2015 (Türk çocukları) ve CDC 2000 %mBMI hesaplayıcısı, AAP/SAHM yatış eşikleri ve ASPEN/StRONG ilk 72 saat protokolü.</span>
+          <span class="kart-alt"><span class="kart-etiket">Neyzi 2015 · AAP 2021 · SAHM 2022 · StRONG RKÇ</span></span>
+        </span>
+      </a></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="ozet-tablo-baslik">
+    <h2 id="ozet-tablo-baslik" class="bolum-baslik">Nöbette 60 Saniyelik Kritik Güvenlik Özeti</h2>
+    <div class="tablo-sarici" role="region" tabindex="0" aria-labelledby="ozet-tablo-baslik">
+      <table class="karsilastirma-tablo tablo-ozet">
+        <thead>
+          <tr>
+            <th scope="col">Klinik Senaryo</th>
+            <th scope="col">İlk 60 Saniye Kuralı</th>
+            <th scope="col">En Kritik İlaç / Yönetim Uyarısı</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="#/intihar-guvenlik">Öz Kıyım &amp; NSSI</a></th>
+            <td>Aktif plan/niyet, son 3 ay girişim, psikoz ve bakımveren güvenliğini sorgula.</td>
+            <td>"İntihar etmeme sözleşmesi" kanıtsızdır; Stanley–Brown SPI + ölümcül araç kısıtlaması uygula.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#/akut-ajitasyon">Akut Ajitasyon</a></th>
+            <td>Hipoksi, hipoglisemi, gizli ağrı (otit, diş, konstipasyon, glob) ve deliryumu dışla.</td>
+            <td>Parenteral olanzapin + parenteral benzodiazepin 1–2 saat içinde kesinlikle kombine edilmez.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#/katatoni-toksidrom">Katatoni &amp; Toksidrom</a></th>
+            <td>BFCRS &ge; 2 bulguda vital, CK, demir, elektrolit ve nörolojik/ensefalit taraması yap.</td>
+            <td>Katatonide D2 blokajı (antipsikotik) malign katatoni/NMS tetikler; Lorazepam 1–2 mg testi yap.</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#/yeme-refeeding">Yeme &amp; Refeeding</a></th>
+            <td>KH &lt; 50/dk, KB &lt; 90/45, ateş &lt; 35,6 °C, ortostatik &Delta;KH &gt; 20/dk, %mBMI &le; %75 bak.</td>
+            <td>Yüksek refeeding riskinde (&lt;%70 %mBMI) ilk beslenmeden önce tiamin ve P/K/Mg izlemi zorunludur.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>
+
+<!-- GÖRÜNÜM 1: ÖZ KIYIM RİSKİ & GÜVENLİK PLANI -->
+<section class="view" id="v-intihar-guvenlik" data-view="intihar-guvenlik" data-baslik="Öz Kıyım Triyajı ve Güvenlik Planı" aria-label="Öz Kıyım Triyajı ve Güvenlik Planı">
+  <header class="modul-baslik">
+    <p class="ust-baslik">Modül 01 · ASQ · C-SSRS · Stanley–Brown Güvenlik Planı Müdahalesi (SPI)</p>
+    <h2>Öz Kıyım Riski Triyajı &amp; A4 Kişisel Güvenlik Planı</h2>
+    <p class="modul-aciklama">Sayısal risk puanları tek başına taburculuk kararı verdirmez. Aşağıdaki kırmızı bayraklarla <strong>1:1 güvenli gözlem / yataklı koruma</strong> gereksinimini değerlendirin; taburculuğa uygun olgularda genç ve bakımverenle birlikte <strong>6 adımlı Stanley–Brown Güvenlik Planını</strong> doldurup A4 olarak yazdırın.</p>
+  </header>
+
+  <div class="iki-sutun">
+    <div class="panel">
+      <h3>1. ASQ / C-SSRS Kırmızı Bayrak &amp; Bağlam Taraması</h3>
+      <p class="kucuk">Yüksek risk kırmızı bayrakları (herhangi biri pozitifse 1:1 güvenli gözlem ve ÇRS yataklı değerlendirmesi önceliklidir):</p>
+      <div class="onay-listesi">
+        <label class="onay-satir kirmizi-satir" for="ig-aktif-plan">
+          <input type="checkbox" id="ig-aktif-plan" data-intihar-bayrak="aktifPlanNiyet">
+          <span><strong>Aktif öz kıyım niyeti veya özgül plan/hazırlık</strong> (yöntem, yer, zaman belirleme, veda notu, ilaç biriktirme)</span>
+        </label>
+        <label class="onay-satir kirmizi-satir" for="ig-son3ay">
+          <input type="checkbox" id="ig-son3ay" data-intihar-bayrak="son3AyGirisim">
+          <span><strong>Son 3 ayda öz kıyım girişimi</strong> (durdurulan <em>interrupted</em> veya kendiliğinden vazgeçilen <em>aborted</em> girişimler dahil)</span>
+        </label>
+        <label class="onay-satir kirmizi-satir" for="ig-psikoz">
+          <input type="checkbox" id="ig-psikoz" data-intihar-bayrak="psikozKomutVarsanisi">
+          <span><strong>Akut psikoz, komut varsanısı</strong> veya ağır gerçeği değerlendirme bozukluğu</span>
+        </label>
+        <label class="onay-satir kirmizi-satir" for="ig-ajitasyon-madde">
+          <input type="checkbox" id="ig-ajitasyon-madde" data-intihar-bayrak="agirAjitasyonMadde">
+          <span><strong>Kontrolsüz ağır ajitasyon / dürtüsellik</strong> veya akut alkol-madde intoksikasyonu</span>
+        </label>
+        <label class="onay-satir kirmizi-satir" for="ig-bakimveren-yok">
+          <input type="checkbox" id="ig-bakimveren-yok" data-intihar-bayrak="guvenilirBakimverenYok">
+          <span><strong>Güvenilir erişkin gözetimi yok</strong> (bakımveren işbirliği kurulamıyor, ev içi aktif istismar/şiddet riski var)</span>
+        </label>
+        <label class="onay-satir kirmizi-satir" for="ig-arac-kisitlanamiyor">
+          <input type="checkbox" id="ig-arac-kisitlanamiyor" data-intihar-bayrak="aracKisitlanamiyor">
+          <span><strong>Ev içi ölümcül araçlar kısıtlanamıyor</strong> (ateşli silah, tarım ilacı veya yüksek letaliteli ilaçlara serbest erişim sürüyor)</span>
+        </label>
+      </div>
+
+      <p class="kucuk ust-bosluk">Klinik bağlam ve öz kıyım niyetsiz kendine zarar verme (NSSI) ayrımı:</p>
+      <div class="onay-listesi">
+        <label class="onay-satir" for="ig-pasif-olum">
+          <input type="checkbox" id="ig-pasif-olum" data-intihar-bayrak="pasifOlumDusuncesi">
+          <span>Pasif ölüm isteği ("keşke uyusam ve uyanmasam") — aktif plan ve niyet yok</span>
+        </label>
+        <label class="onay-satir" for="ig-niyetsiz-dusunce">
+          <input type="checkbox" id="ig-niyetsiz-dusunce" data-intihar-bayrak="niyetsizGeciciDusunce">
+          <span>Özgül yöntem ve uygulama niyeti olmayan geçici öz kıyım düşüncesi</span>
+        </label>
+        <label class="onay-satir" for="ig-nssi">
+          <input type="checkbox" id="ig-nssi" data-intihar-bayrak="nssiOykusu">
+          <span><strong>Öz kıyım niyetsiz kendine zarar verme (NSSI)</strong> (ölüm amacı olmaksızın gerginlik/duygu regülasyonu için yüzeysel kesi vb.)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>2. Klinik Triyaj Karar Çerçevesi</h3>
+      <div id="ig-triyaj-sonuc" class="sonuc-kutu" aria-live="polite"></div>
+
+      <div class="uyari-bant uyari-mavi ust-bosluk" role="note">
+        <strong>KVKK Uyarısı:</strong> Aşağıdaki güvenlik planı alanlarına <strong>hasta adı, T.C. kimlik numarası, doğum tarihi veya kişisel numara yazmayın</strong>. Yalnızca baş etme adımlarını ve erişkin rollerini ("Anne", "Okul Rehber Öğretmeni") girin; isim ve imzalar A4 çıktı alındıktan sonra kağıt üzerinde el yazısıyla tamamlanır.
+      </div>
+    </div>
+  </div>
+
+  <div class="panel ust-bosluk">
+    <h3>3. Stanley–Brown 6 Adımlı Kişisel Güvenlik Planı Oluşturucu (A4 Baskıya Hazır)</h3>
+    <div class="iki-sutun">
+      <div class="alan-grup">
+        <label for="sp-uyari"><strong>Adım 1 — Uyarı İşaretlerim</strong> (Krizin yaklaştığını gösteren düşünce, duygu, beden sinyali veya durumlar)</label>
+        <textarea id="sp-uyari" rows="3" placeholder="Örn. Odaya kapanma, yoğun değersizlik düşüncesi, gece uyuyamama, tartışma sonrası sıkışma hissi"></textarea>
+        <div class="cip-grup" aria-label="Adım 1 hızlı öneriler">
+          <button type="button" class="cip" data-sp-ekle="sp-uyari" data-metin="Odaya kapanıp iletişimi kesme">+ Odaya kapanma</button>
+          <button type="button" class="cip" data-sp-ekle="sp-uyari" data-metin="Gece uykusuzluk ve yoğun bunaltı artışı">+ Uykusuzluk/bunaltı</button>
+          <button type="button" class="cip" data-sp-ekle="sp-uyari" data-metin="Kendime yük olduğum düşüncesinin hızlanması">+ Yük olma düşüncesi</button>
+        </div>
+      </div>
+
+      <div class="alan-grup">
+        <label for="sp-icsel"><strong>Adım 2 — İçsel Baş Etme Stratejilerim</strong> (Başkasına ulaşmadan önce tek başıma yapabileceğim güvenli adımlar)</label>
+        <textarea id="sp-icsel" rows="3" placeholder="Örn. 4-7-8 yavaş nefes egzersizi, yüzümü soğuk suyla yıkama, 15 dakika yürüyüş veya müzik listesi"></textarea>
+        <div class="cip-grup" aria-label="Adım 2 hızlı öneriler">
+          <button type="button" class="cip" data-sp-ekle="sp-icsel" data-metin="Soğuk suyla yüz yıkama ve 5 dakika yavaş diyafram nefesi">+ Soğuk su &amp; nefes</button>
+          <button type="button" class="cip" data-sp-ekle="sp-icsel" data-metin="Yalnız odadan çıkıp aydınlık ortak alana geçme">+ Ortak alana geçme</button>
+          <button type="button" class="cip" data-sp-ekle="sp-icsel" data-metin=" Sakinleştirici müzik dinleme veya kısa yürüyüş">+ Müzik / yürüyüş</button>
+        </div>
+      </div>
+
+      <div class="alan-grup">
+        <label for="sp-sosyal"><strong>Adım 3 — Dikkat Dağıtan Güvenli Sosyal Ortamlar</strong> (Krizden uzaklaştıran güvenli mekan ve sosyal temaslar)</label>
+        <textarea id="sp-sosyal" rows="3" placeholder="Örn. Salonda aileyle oturmak, evcil hayvanla ilgilenmek, gündüz kütüphane veya spor alanı"></textarea>
+        <div class="cip-grup" aria-label="Adım 3 hızlı öneriler">
+          <button type="button" class="cip" data-sp-ekle="sp-sosyal" data-metin="Salonda aile üyelerinin yanında bulunma">+ Aile yanında kalma</button>
+          <button type="button" class="cip" data-sp-ekle="sp-sosyal" data-metin="Güvenli açık havada kısa yürüyüşe çıkma">+ Açık hava yürüyüşü</button>
+        </div>
+      </div>
+
+      <div class="alan-grup">
+        <label for="sp-eriskin"><strong>Adım 4 — Yardım İsteyebileceğim Güvenilir Erişkin Rolleri</strong> (Yalnızca rol yazın; iletişim bilgisini kağıda el yazısıyla ekleyin)</label>
+        <textarea id="sp-eriskin" rows="3" placeholder="Örn. Anne, Baba, Abla/Ağabey, Okul Psikolojik Danışmanı (yalnızca rol yazın)"></textarea>
+        <div class="cip-grup" aria-label="Adım 4 hızlı öneriler">
+          <button type="button" class="cip" data-sp-ekle="sp-eriskin" data-metin="Anne / Baba (birincil bakımveren)">+ Anne / Baba</button>
+          <button type="button" class="cip" data-sp-ekle="sp-eriskin" data-metin="Okul Psikolojik Danışmanı / Rehber Öğretmen">+ Okul PDR</button>
+          <button type="button" class="cip" data-sp-ekle="sp-eriskin" data-metin="Güvenilir yakın akraba (Teyze / Amca / Abla)">+ Yakın akraba</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="iki-sutun ust-bosluk">
+      <div>
+        <h4>Adım 5 — Profesyonel ve Acil Başvuru Hatları (Sabit)</h4>
+        <ul class="madde-liste">
+          <li><strong>112 Acil Çağrı Merkezi</strong> (7/24 acil tıbbi ve psikiyatrik yardım)</li>
+          <li><strong>En Yakın Çocuk Acil / Psikiyatri Acil Servisi</strong> (kriz sürüyorsa beklemeden başvuru)</li>
+          <li><strong>Takip Eden ÇRS Polikliniği</strong> (24–72 saat içinde erken kontrol randevusu — kağıt üzerinde tarih/saat el yazısıyla not edilir)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Adım 6 — Ev İçi Ölümcül Araç Kısıtlaması Teyidi (Bakımverenle)</h4>
+        <div class="onay-listesi">
+          <label class="onay-satir" for="ak-ilac">
+            <input type="checkbox" id="ak-ilac" data-arac-kisitlama="ilac-kilitli">
+            <span>Reçeteli ve reçetesiz tüm ilaçlar (parasetamol, NSAİİ, psikotroplar) kilit altına alındı</span>
+          </label>
+          <label class="onay-satir" for="ak-kesici">
+            <input type="checkbox" id="ak-kesici" data-arac-kisitlama="kesici-kaldirildi">
+            <span>Kesici-delici aletler, jilet, ip/kablo ve temizlik/tarım kimyasalları uzaklaştırıldı</span>
+          </label>
+          <label class="onay-satir" for="ak-silah">
+            <input type="checkbox" id="ak-silah" data-arac-kisitlama="silah-cikarildi">
+            <span>Evde ateşli silah varsa ev dışına çıkarıldı veya mühimmattan ayrı kilitli kasaya alındı</span>
+          </label>
+          <label class="onay-satir" for="ak-pencere">
+            <input type="checkbox" id="ak-pencere" data-arac-kisitlama="pencere-balkon">
+            <span>Yüksek kat pencere/balkon güvenliği ve odada kapı kilitlememe kuralı konuşuldu</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="eylem-satir ust-bosluk">
+      <button type="button" id="sp-yazdir-btn" class="dugme dugme-vurgu">A4 Kişisel Güvenlik Planını Yazdır / PDF Kaydet</button>
+      <button type="button" id="ig-not-kopyala" class="dugme">Acil Konsültasyon Notunu Kopyala</button>
+      <button type="button" id="ig-temizle" class="dugme">Formu Sıfırla</button>
+      <span id="ig-kopya-durum" class="kucuk" aria-live="polite"></span>
+    </div>
+
+    <div class="not-kapsayici ust-bosluk">
+      <h4 id="ig-not-baslik">Kopyalanabilir Acil Konsültasyon &amp; Güvenlik Planı Özeti (PII İçermez)</h4>
+      <pre id="ig-konsultasyon-notu" class="epikriz-kutu" tabindex="0" aria-labelledby="ig-not-baslik"></pre>
+    </div>
+  </div>
+
+  <details class="kanit-cekmecesi ust-bosluk">
+    <summary>Akademik Kanıt Özeti &amp; Asistan Eğitim Notları (Stanley–Brown SPI, ASQ, C-SSRS)</summary>
+    <div class="cekmece-icerik">
+      <p><strong>Neden "İntihar Etmeme Sözleşmesi" Değil, Stanley–Brown Güvenlik Planı?</strong> İmzalı "kendime zarar vermeyeceğim sözleşmesi"nin koruyucu etkinliğine dair kanıt yoktur ve sahte güven hissi yaratır. Buna karşılık acil serviste yapılandırılmış 6 adımlı Güvenlik Planı Müdahalesi (SPI) ve erken izlem teması, <em>JAMA Psychiatry</em> çalışmasında (Stanley ve ark., 2018; <a href="#/kaynakca">DOI: 10.1001/jamapsychiatry.2018.1776</a>) intihar davranışını yaklaşık yarıya indirmiş ve ayaktan tedaviye katılımı iki kattan fazla artırmıştır.</p>
+      <p><strong>Ölümcül Araç Kısıtlaması (Lethal Means Counseling):</strong> Gençlerde öz kıyım krizlerinin önemli bölümü dürtüsel olarak dakikalar-saatler içinde zirve yapar (Barber &amp; Miller, 2014). Evdeki parasetamol/psikotrop stoklarının ve kesici/ateşli araçların fiziksel erişimden kaldırılması en yüksek kanıt düzeyli çevresel koruyucu müdahaledir.</p>
+    </div>
+  </details>
+</section>
+
+<!-- GÖRÜNÜM 2: AKUT AJİTASYON & PROJECT BETA -->
+<section class="view" id="v-akut-ajitasyon" data-view="akut-ajitasyon" data-baslik="Pediatrik Akut Ajitasyon ve BETA" aria-label="Pediatrik Akut Ajitasyon ve BETA">
+  <header class="modul-baslik">
+    <p class="ust-baslik">Modül 02 · Project BETA (Gerson 2019) · AAP Pediatrik Acil Konsensüsü</p>
+    <h2>Pediatrik Akut Ajitasyon &amp; Yaş/Kilo Tavanlı Güvenlik Protokolü</h2>
+    <p class="modul-aciklama">Pediatrik akut ajitasyonda ilaç hiçbir zaman ilk adım değildir. Önce 60 saniyede <strong>yaşamı tehdit eden organik nedenleri ve ifade edilemeyen ağrıyı</strong> dışlayın, duyusal yükü azaltın; farmakoterapi zorunluysa etiyolojiye ve yaş grubuna (<strong>4–5 yaş ilaçsız kilit</strong>, <strong>6–11 yaş çocuk tavanı</strong>, <strong>12–18 yaş ergen tavanı</strong>) uygun güvenli sınırları izleyin.</p>
+  </header>
+
+  <div class="iki-sutun">
+    <div class="panel">
+      <h3>1. İlk 60 Saniye: Organik &amp; Gizli Ağrı Dışlama + Sözel Yatıştırma</h3>
+      <ul class="madde-liste">
+        <li><strong>Yaşamsal 6'lıyı Dışla:</strong> Hipoksi (SpO₂), hipoglisemi (parmak ucu şeker), kafa travması/nöbet-postiktal dönem, sepsis/ateş, antikolinerjik/sempatomimetik intoksikasyon ve deliryum.</li>
+        <li><strong>OSB / ZY Çocukta "Gizli Ağrı" Taraması:</strong> Sözel iletişimi sınırlı çocukta ani davranış patlamasının en sık nedeni diş apsesi, akut otit, ağır konstipasyon/fekal impaksiyon, üriner retansiyon (glob), kornea abrazyonu veya gizli kırıktır.</li>
+        <li><strong>Project BETA 10 İlke Özeti:</strong> Tek kişi sakin ve yavaş konuşsun; en az 2 kol boyu kişisel mesafe bırakın; kapıya erişimi kapatmayın; ışığı/kalabalığı azaltın; basit iki seçenek sunun ("su mu istersin, battaniye mi?"); güç savaşına girmeyin; oral yolu her zaman İM yola tercih edin.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>2. Yaş, Ağırlık ve Etiyolojiye Göre Doz &amp; Tavan Hesaplayıcı</h3>
+      <div class="form-izgara">
+        <div class="alan-grup">
+          <label for="aj-yas"><strong>Yaş (yıl, 4–18)</strong></label>
+          <input type="number" id="aj-yas" min="4" max="18" step="1" value="13" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="aj-kilo"><strong>Vücut Ağırlığı (kg, 10–120)</strong></label>
+          <input type="number" id="aj-kilo" min="10" max="120" step="0.5" value="48" inputmode="decimal">
+        </div>
+      </div>
+      <div class="alan-grup ust-bosluk">
+        <label for="aj-etiyoloji"><strong>Baskın Klinik Etiyoloji Kümesi (Project BETA)</strong></label>
+        <select id="aj-etiyoloji">
+          <option value="osb" selected>OSB / Zihinsel Yetersizlik Eşlikli Ajitasyon (Ağrı dışlandıktan sonra)</option>
+          <option value="psikoz">Akut Psikoz / Manik Ajitasyon</option>
+          <option value="deliryum">Pediatrik Deliryum / Organik Etiyoloji Şüphesi</option>
+          <option value="anksiyete">Akut Şiddetli Anksiyete / Travmatik Kriz / Sempatomimetik Ajitasyon</option>
+        </select>
+      </div>
+      <div class="cip-grup ust-bosluk" aria-label="Örnek yaş-kilo senaryoları">
+        <button type="button" class="cip" data-aj-ornek="5,19,osb">Örnek: 5 yaş · 19 kg · OSB</button>
+        <button type="button" class="cip" data-aj-ornek="9,32,osb">Örnek: 9 yaş · 32 kg · OSB</button>
+        <button type="button" class="cip" data-aj-ornek="10,55,psikoz">Örnek: 10 yaş · 55 kg · Psikoz (Çocuk tavanı)</button>
+        <button type="button" class="cip" data-aj-ornek="16,64,psikoz">Örnek: 16 yaş · 64 kg · Psikoz</button>
+        <button type="button" class="cip" data-aj-ornek="11,45,deliryum">Örnek: 11 yaş · 45 kg · Deliryum</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel ust-bosluk">
+    <h3>3. Yaş Kademeli Güvenlik Çıktısı &amp; Kopyalanabilir Konsültasyon Notu</h3>
+    <div id="aj-doz-sonuc" class="sonuc-kutu" aria-live="polite"></div>
+
+    <div class="eylem-satir ust-bosluk">
+      <button type="button" id="aj-not-kopyala" class="dugme dugme-vurgu">Ajitasyon Konsültasyon Notunu Kopyala</button>
+      <span id="aj-kopya-durum" class="kucuk" aria-live="polite"></span>
+    </div>
+    <div class="not-kapsayici ust-bosluk">
+      <h4 id="aj-not-baslik">Kopyalanabilir Pediatrik Akut Ajitasyon Konsültasyon Taslağı</h4>
+      <pre id="aj-konsultasyon-notu" class="epikriz-kutu" tabindex="0" aria-labelledby="aj-not-baslik"></pre>
+    </div>
+  </div>
+
+  <details class="kanit-cekmecesi ust-bosluk">
+    <summary>Akademik Kanıt Özeti &amp; Kritik İlaç Etkileşimleri (Gerson 2019, Chun 2016, Richmond 2012)</summary>
+    <div class="cekmece-icerik">
+      <p><strong>Neden Çocuk (6–11 yaş) ve Ergen (12–18 yaş) Tek Doz Tavanları Ayrıdır?</strong> Vücut ağırlığı 50 kg üzerinde olan 9–10 yaşındaki bir çocukta salt mg/kg çarpımı erişkin tavan dozlarına ulaşarak akut distoni, aşırı sedasyon ve solunum depresyonu riskini artırır. Bu nedenle motor, 6–11 yaş grubunda çocuk tek doz tavanlarını aşmaz.</p>
+      <p><strong>Kırmızı Kontraendikasyonlar:</strong> (1) Parenteral olanzapin ile parenteral benzodiazepin 1–2 saat içinde kombine edilmez (ağır kardiyorespiratuvar depresyon). (2) Pediatrik deliryumda ve OSB'de rutin benzodiazepinler ve antikolinerjikler (difenhidramin, hidroksizin) tabloyu paradoksal olarak ağırlaştırır.</p>
+    </div>
+  </details>
+</section>
+
+<!-- GÖRÜNÜM 3: KATATONİ & TOKSİDROM -->
+<section class="view" id="v-katatoni-toksidrom" data-view="katatoni-toksidrom" data-baslik="Katatoni ve Toksidrom Ayırıcı Tanısı" aria-label="Katatoni ve Toksidrom Ayırıcı Tanısı">
+  <header class="modul-baslik">
+    <p class="ust-baslik">Modül 03 · Bush–Francis (BFCRS) · BAP 2023 · Hunter · Gurrera · Graus 2016 Anti-NMDAR</p>
+    <h2>Pediatrik Katatoni, NMS, Serotonin Sendromu &amp; Otoimmün Ensefalit Ayırıcı Tanısı</h2>
+    <p class="modul-aciklama">Pediatrik katatonide en tehlikeli tuzak, tabloyu birincil psikoz sanıp yüksek potensli antipsikotik başlayarak <strong>malign katatoni / NMS</strong> tetiklemektir. Bush–Francis 14 tarama maddesini ve nöromüsküler/otonomik bulguları işaretleyerek yatak başı karar çerçevesini oluşturun.</p>
+  </header>
+
+  <div class="panel">
+    <div class="baslik-satir">
+      <h3>1. Bush–Francis Katatoni Tarama Ölçeği (İlk 14 Madde)</h3>
+      <span id="kt-bfcrs-skor" class="rozet rozet-vurgulu">0 / 14 bulgu</span>
+    </div>
+    <p class="kucuk">En az 2 maddenin varlığı (&ge; 2/14) katatoni taramasını pozitif yapar ve antipsikotik kaçınma + Lorazepam yanıt testi protokolünü etkinleştirir:</p>
+    <div id="kt-bfcrs-grid" class="bfcrs-izgara"></div>
+    <div id="kt-lorazepam-kutu" class="sonuc-kutu ust-bosluk" aria-live="polite"></div>
+  </div>
+
+  <div class="iki-sutun ust-bosluk">
+    <div class="panel">
+      <h3>2. İlaç Maruziyeti &amp; Ayırıcı Bulgu İşaretleyici</h3>
+      <div class="onay-listesi">
+        <label class="onay-satir" for="kt-serotonerjik">
+          <input type="checkbox" id="kt-serotonerjik">
+          <span><strong>Son 5 haftada serotonerjik ajan maruziyeti / doz artışı / etkileşimi</strong> (SSRİ, SNRİ, dekstrometorfan, tramadol, linezolid, MAOİ)</span>
+        </label>
+        <label class="onay-satir" for="kt-dopamin">
+          <input type="checkbox" id="kt-dopamin">
+          <span><strong>Son 72 saat–2 haftada dopamin D2 antagonisti maruziyeti</strong> (tipik/atipik antipsikotik, metoklopramid) veya dopaminerjik ilacın ani kesilmesi</span>
+        </label>
+      </div>
+      <p class="kucuk ust-bosluk">Muayene ve laboratuvar bulguları:</p>
+      <div class="onay-listesi iki-kolon-onay">
+        <label class="onay-satir" for="tb-spontan-klonus"><input type="checkbox" id="tb-spontan-klonus" data-toksidrom-belirti="spontan-klonus"><span>Spontan klonus</span></label>
+        <label class="onay-satir" for="tb-induk-klonus"><input type="checkbox" id="tb-induk-klonus" data-toksidrom-belirti="induklenebilir-klonus"><span>İndüklenebilir ayak bileği klonusu</span></label>
+        <label class="onay-satir" for="tb-okuler-klonus"><input type="checkbox" id="tb-okuler-klonus" data-toksidrom-belirti="okuler-klonus"><span>Oküler klonus (opsoklonus/yatay salınım)</span></label>
+        <label class="onay-satir" for="tb-hiperrefleksi"><input type="checkbox" id="tb-hiperrefleksi" data-toksidrom-belirti="hiperrefleksi"><span>Belirgin hiperrefleksi (alt &gt; üst)</span></label>
+        <label class="onay-satir" for="tb-tremor"><input type="checkbox" id="tb-tremor" data-toksidrom-belirti="tremor"><span>Tremor</span></label>
+        <label class="onay-satir" for="tb-hipertoni"><input type="checkbox" id="tb-hipertoni" data-toksidrom-belirti="hipertoni"><span>Artmış kas tonusu / hipertoni</span></label>
+        <label class="onay-satir" for="tb-rijidite"><input type="checkbox" id="tb-rijidite" data-toksidrom-belirti="kursun-boru-rijidite"><span>Kurşun boru (lead-pipe) rijidite + hiporefleksi</span></label>
+        <label class="onay-satir" for="tb-ates"><input type="checkbox" id="tb-ates" data-toksidrom-belirti="ates-38"><span>Hipertermi (&gt; 38,0 °C)</span></label>
+        <label class="onay-satir" for="tb-diyaforez"><input type="checkbox" id="tb-diyaforez" data-toksidrom-belirti="diyaforez"><span>Yoğun terleme (diyaforez)</span></label>
+        <label class="onay-satir" for="tb-ajitasyon"><input type="checkbox" id="tb-ajitasyon" data-toksidrom-belirti="ajitasyon"><span>Ajitasyon / huzursuzluk</span></label>
+        <label class="onay-satir" for="tb-ck"><input type="checkbox" id="tb-ck" data-toksidrom-belirti="yuksek-ck"><span>Belirgin CK yüksekliği (&gt; 4× ÜSN)</span></label>
+        <label class="onay-satir" for="tb-otonomik"><input type="checkbox" id="tb-otonomik" data-toksidrom-belirti="otonomik-instabilite"><span>Otonomik instabilite (labil KB, taşikardi)</span></label>
+        <label class="onay-satir" for="tb-hizli"><input type="checkbox" id="tb-hizli" data-toksidrom-belirti="hizli-baslangic"><span>Hızlı başlangıç (&lt; 24 saat)</span></label>
+        <label class="onay-satir" for="tb-yavas"><input type="checkbox" id="tb-yavas" data-toksidrom-belirti="yavas-baslangic"><span>Kademeli başlangıç (1–7 gün)</span></label>
+        <label class="onay-satir" for="tb-kuru"><input type="checkbox" id="tb-kuru" data-toksidrom-belirti="kuru-sicak-deri"><span>Kuru-sıcak-kırmızı cilt ve mukoza</span></label>
+        <label class="onay-satir" for="tb-midriyazis"><input type="checkbox" id="tb-midriyazis" data-toksidrom-belirti="midriyazis"><span>Midriyazis + azalmış bağırsak sesleri</span></label>
+        <label class="onay-satir" for="tb-glob"><input type="checkbox" id="tb-glob" data-toksidrom-belirti="uriner-retansiyon"><span>Üriner retansiyon (mesane globu)</span></label>
+        <label class="onay-satir" for="tb-dalgali"><input type="checkbox" id="tb-dalgali" data-toksidrom-belirti="dalgali-bilinc"><span>Saatler içinde dalgalanan dikkat ve bilinç (CAPD+)</span></label>
+        <label class="onay-satir" for="tb-nmdar"><input type="checkbox" id="tb-nmdar" data-toksidrom-belirti="orofasiyal-diskinezi-nobet"><span>Orofasiyal diskinezi, nöbet veya konuşma yıkımı (Anti-NMDAR bayrağı)</span></label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>3. Hunter Karar Kuralı &amp; Ayırıcı Sıralama</h3>
+      <div id="kt-ayirici-sonuc" class="sonuc-kutu" aria-live="polite"></div>
+
+      <div class="eylem-satir ust-bosluk">
+        <button type="button" id="kt-not-kopyala" class="dugme dugme-vurgu">Katatoni / Toksidrom Notunu Kopyala</button>
+        <button type="button" id="kt-temizle" class="dugme">Seçimleri Sıfırla</button>
+        <span id="kt-kopya-durum" class="kucuk" aria-live="polite"></span>
+      </div>
+      <div class="not-kapsayici ust-bosluk">
+        <h4 id="kt-not-baslik">Kopyalanabilir Katatoni &amp; Toksidrom Konsültasyon Taslağı</h4>
+        <pre id="kt-konsultasyon-notu" class="epikriz-kutu" tabindex="0" aria-labelledby="kt-not-baslik"></pre>
+      </div>
+    </div>
+  </div>
+
+  <section class="ust-bosluk" aria-labelledby="toksidrom-tablo-baslik">
+    <h3 id="toksidrom-tablo-baslik" class="bolum-baslik">Yatak Başı 4'lü Ayırıcı Tanı Karşılaştırma Tablosu</h3>
+    <div class="tablo-sarici" role="region" tabindex="0" aria-labelledby="toksidrom-tablo-baslik">
+      <table class="karsilastirma-tablo tablo-toksidrom">
+        <thead>
+          <tr>
+            <th scope="col">Sendrom</th>
+            <th scope="col">Başlangıç</th>
+            <th scope="col">Kas Tonusu &amp; Refleks</th>
+            <th scope="col">Pupil, Cilt &amp; Barsak</th>
+            <th scope="col">Birincil Acil Yaklaşım</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Serotonin Sendromu</th>
+            <td>Hızlı (&lt; 24 saat)</td>
+            <td>Hiperrefleksi, spontan/indüklenebilir klonus (alt &gt; üst)</td>
+            <td>Midriyazis, yoğun terleme, artmış barsak sesi</td>
+            <td>Serotonerjiği kes, soğutma/İV sıvı, benzodiazepin, ağırda siproheptadin</td>
+          </tr>
+          <tr>
+            <th scope="row">Nöroleptik Malign Sendrom</th>
+            <td>Yavaş (1–7 gün)</td>
+            <td>Kurşun boru (lead-pipe) rijidite, bradikinezi, hipo/normorefleksi</td>
+            <td>Normal pupil, soluk-terli cilt, yüksek CK (&gt;4×)</td>
+            <td>D2 antagonistini kes, agresif hidrasyon, benzodiazepin, bromokriptin/dantrolen/EKT</td>
+          </tr>
+          <tr>
+            <th scope="row">Antikolinerjik Toksidrom</th>
+            <td>Hızlı (&lt; 12–24 saat)</td>
+            <td>Normal kas tonusu, normal refleksler</td>
+            <td>Belirgin midriyazis, kuru-kırmızı-sıcak cilt, ileus ve üriner glob</td>
+            <td>Antikolinerjiği kes, EKG (QRS/QTc), mesane dekompresyonu, antipsikotikten kaçın</td>
+          </tr>
+          <tr>
+            <th scope="row">Malign Katatoni / Anti-NMDAR</th>
+            <td>Subakut (günler–haftalar)</td>
+            <td>Mutizm, postür alma, balmumu, negativizm &plusmn; orofasiyal diskinezi/nöbet</td>
+            <td>Otonomik fırtına, ateş, labil KB</td>
+            <td>Antipsikotikten kaçın, Lorazepam 1–2 mg testi, Çocuk Nörolojisi (EEG/MRG/BOS) + EKT</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="kanit-cekmecesi ust-bosluk">
+    <summary>Akademik Kanıt Özeti (Bush 1996, Rogers BAP 2023, Dunkley 2003, Graus 2016)</summary>
+    <div class="cekmece-icerik">
+      <p><strong>Pediatrik Katatonide Organik ve Otoimmün Zemin:</strong> Çocuk ve ergen katatonilerinde erişkinlere kıyasla organik, genetik/nörogelişimsel ve otoimmün (özellikle <strong>Anti-NMDAR ensefaliti</strong>) etiyoloji oranı çok daha yüksektir (Sorg ve ark., 2018; Rogers ve ark., 2023). Subakut psikiyatrik başlangıca eşlik eden nöbet, diskinezi, konuşma yıkımı veya otonomik dalgalanmada BOS anti-GluN1 antikorları gecikmeden çalışılmalıdır.</p>
+    </div>
+  </details>
+</section>
+
+<!-- GÖRÜNÜM 4: YEME BOZUKLUĞU & REFEEDING -->
+<section class="view" id="v-yeme-refeeding" data-view="yeme-refeeding" data-baslik="Yeme Bozukluğu Yatış ve Refeeding Triyajı" aria-label="Yeme Bozukluğu Yatış ve Refeeding Triyajı">
+  <header class="modul-baslik">
+    <p class="ust-baslik">Modül 04 · Neyzi 2015 · AAP 2021 · SAHM 2022 · ASPEN 2020 · StRONG RKÇ (Garber 2021)</p>
+    <h2>Yeme Bozukluğu Tıbbi Yatış &amp; Refeeding Sendromu Triyajı</h2>
+    <p class="modul-aciklama">Kısıtlayıcı yeme bozukluğu (Anoreksiya Nervoza / ARFID) konsültasyonlarında <strong>Neyzi 2015 Türk çocukları</strong> (varsayılan) veya <strong>CDC 2000</strong> 50. persentil medyan BKİ tablosuna göre <strong>%mBMI</strong> hesaplayın; fizyolojik yatış kırmızı bayraklarını ve ilk 72 saat yeniden beslenme protokolünü oluşturun.</p>
+  </header>
+
+  <div class="iki-sutun">
+    <div class="panel">
+      <h3>1. Antropometri &amp; %mBMI Hesaplayıcı (8–18 Yaş)</h3>
+      <div class="form-izgara">
+        <div class="alan-grup">
+          <label for="yb-referans"><strong>50. Persentil Referansı</strong></label>
+          <select id="yb-referans">
+            <option value="neyzi2015" selected>Neyzi ve ark. 2015 (Türk Çocukları — Varsayılan)</option>
+            <option value="cdc2000">CDC 2000 (Uluslararası Karşılaştırma)</option>
+          </select>
+        </div>
+        <div class="alan-grup">
+          <label for="yb-cinsiyet"><strong>Cinsiyet</strong></label>
+          <select id="yb-cinsiyet">
+            <option value="kiz" selected>Kız</option>
+            <option value="erkek">Erkek</option>
+          </select>
+        </div>
+        <div class="alan-grup">
+          <label for="yb-yas"><strong>Yaş (8–18 yıl)</strong></label>
+          <input type="number" id="yb-yas" min="8" max="18" step="0.5" value="15" inputmode="decimal">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-boy"><strong>Boy (cm, 100–210)</strong></label>
+          <input type="number" id="yb-boy" min="100" max="210" step="0.5" value="162" inputmode="decimal">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-kilo"><strong>Ağırlık (kg, 15–120)</strong></label>
+          <input type="number" id="yb-kilo" min="15" max="120" step="0.1" value="44" inputmode="decimal">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-dogrudan-mbmi"><strong>Doğrudan %mBMI (opsiyonel, 40–130)</strong></label>
+          <input type="number" id="yb-dogrudan-mbmi" min="40" max="130" step="0.5" placeholder="Boy/kilo yoksa girin" inputmode="decimal">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>2. Vital Bulgular, Ortostatik Yanıt &amp; Laboratuvar</h3>
+      <div class="form-izgara uc-kolon">
+        <div class="alan-grup">
+          <label for="yb-kh"><strong>Gündüz KH (/dk)</strong></label>
+          <input type="number" id="yb-kh" min="20" max="200" step="1" placeholder="Eşik &lt; 50" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-gece-nabiz"><strong>Gece KH (/dk)</strong></label>
+          <input type="number" id="yb-gece-nabiz" min="20" max="200" step="1" placeholder="Eşik &lt; 45" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-sicaklik"><strong>Sıcaklık (°C)</strong></label>
+          <input type="number" id="yb-sicaklik" min="30" max="42" step="0.1" placeholder="Eşik &lt; 35,6" inputmode="decimal">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-sistolik"><strong>Sistolik KB (mmHg)</strong></label>
+          <input type="number" id="yb-sistolik" min="50" max="180" step="1" placeholder="Eşik &lt; 90" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-diyastolik"><strong>Diyastolik KB (mmHg)</strong></label>
+          <input type="number" id="yb-diyastolik" min="25" max="120" step="1" placeholder="Eşik &lt; 45" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-qtc"><strong>EKG QTc (ms)</strong></label>
+          <input type="number" id="yb-qtc" min="300" max="700" step="1" placeholder="Eşik &gt; 450" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-ort-nabiz"><strong>Ortostatik &Delta;KH (+/dk)</strong></label>
+          <input type="number" id="yb-ort-nabiz" min="0" max="100" step="1" placeholder="Eşik &gt; 20" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-ort-sistolik"><strong>Ortostatik &Delta;KB (-mmHg)</strong></label>
+          <input type="number" id="yb-ort-sistolik" min="0" max="80" step="1" placeholder="Eşik &gt; 20" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-aclik-gun"><strong>Akut Açlık Süresi (gün)</strong></label>
+          <input type="number" id="yb-aclik-gun" min="0" max="60" step="1" placeholder="&ge; 5 yüksek risk" inputmode="numeric">
+        </div>
+        <div class="alan-grup">
+          <label for="yb-kayip-yuzde"><strong>Son 1–3 Ay Kilo Kaybı (%)</strong></label>
+          <input type="number" id="yb-kayip-yuzde" min="0" max="60" step="1" placeholder="&ge; %15 yüksek risk" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="onay-listesi ust-bosluk">
+        <label class="onay-satir kirmizi-satir" for="yb-hipofosfatemi">
+          <input type="checkbox" id="yb-hipofosfatemi">
+          <span><strong>Bazal hipofosfatemi</strong> (yaşa göre düşük serum fosfor düzeyi)</span>
+        </label>
+        <label class="onay-satir kirmizi-satir" for="yb-elektrolit">
+          <input type="checkbox" id="yb-elektrolit">
+          <span><strong>Hipokalemi, hipomagnezemi veya hipoglisemi</strong></span>
+        </label>
+        <label class="onay-satir kirmizi-satir" for="yb-senkop">
+          <input type="checkbox" id="yb-senkop">
+          <span><strong>Senkop, aritmi veya kontrolsüz kusma / laksatif-diüretik kötüye kullanımı</strong></span>
+        </label>
+        <label class="onay-satir kirmizi-satir" for="yb-beslenme-reddi">
+          <input type="checkbox" id="yb-beslenme-reddi">
+          <span><strong>Tam akut oral sıvı/besin reddi veya klinik dehidratasyon</strong></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel ust-bosluk">
+    <h3>3. Pediatrik Tıbbi Yatış &amp; İlk 72 Saat Refeeding Karar Çıktısı</h3>
+    <div id="yb-triyaj-sonuc" class="sonuc-kutu" aria-live="polite"></div>
+
+    <div class="eylem-satir ust-bosluk">
+      <button type="button" id="yb-not-kopyala" class="dugme dugme-vurgu">Pediatri Servisi Konsültasyon Notunu Kopyala</button>
+      <button type="button" id="yb-temizle" class="dugme">Formu Sıfırla</button>
+      <span id="yb-kopya-durum" class="kucuk" aria-live="polite"></span>
+    </div>
+    <div class="not-kapsayici ust-bosluk">
+      <h4 id="yb-not-baslik">Kopyalanabilir Pediatri Servisi Yeme Bozukluğu &amp; Refeeding Notu</h4>
+      <pre id="yb-konsultasyon-notu" class="epikriz-kutu" tabindex="0" aria-labelledby="yb-not-baslik"></pre>
+    </div>
+  </div>
+
+  <details class="kanit-cekmecesi ust-bosluk">
+    <summary>Akademik Kanıt Özeti (Neyzi 2015, AAP 2021, SAHM 2022, ASPEN 2020, StRONG RKÇ 2021)</summary>
+    <div class="cekmece-icerik">
+      <p><strong>Neyzi 2015 vs CDC 2000:</strong> Türk ergenlerinde medyan BKİ değerleri özellikle 14–18 yaş erkeklerde CDC 2000 eğrisinden yaklaşık 1,0–1,3 kg/m² farklılık gösterir (Neyzi ve ark., 2015; <a href="#/kaynakca">DOI: 10.4274/jcrpe.2183</a>). Her iki referans da tek tıkla karşılaştırılabilir.</p>
+      <p><strong>StRONG RKÇ ve "Underfeeding" Tuzağı:</strong> Garber ve ark. (2021; <em>JAMA Pediatrics</em>), %mBMI &ge; %60 olan ve bazal elektrolitleri izlenen ergenlerde proaktif fosfor takibi eşliğinde daha yüksek kalorili yeniden beslemenin yatış süresini 4 gün kısalttığını ve elektrolit komplikasyonunu artırmadığını göstermiştir. Çok ağır malnütrisyonda (&lt;%70 %mBMI) veya bazal hipofosfatemide ise ASPEN (da Silva ve ark., 2020) tiamin ve sıkı elektrolit protokolü esastır.</p>
+    </div>
+  </details>
+</section>
+
+<!-- GÖRÜNÜM 5: 30 SANİYELİK TRİYAJ PUSULASI -->
+<section class="view" id="v-pusula" data-view="pusula" data-baslik="30 Saniyelik Triyaj Pusulası" aria-label="30 Saniyelik Triyaj Pusulası">
+  <header class="modul-baslik">
+    <p class="ust-baslik">Nöbet Hızlı Yönlendirme · 6 Başvuru Kümesi</p>
+    <h2>30 Saniyelik Acil Konsültasyon Pusulası</h2>
+    <p class="modul-aciklama">Konsültasyon çağrısındaki baskın klinik tabloyu seçin; doğrudan ilgili kırmızı bayrak kontrol listesine ve konsültasyon notu üreticisine geçin.</p>
+  </header>
+
+  <div class="pusula-izgara">
+    <button type="button" class="pusula-kart" data-pusula-hedef="intihar-guvenlik">
+      <span class="pusula-etiket">Acil Servis · Başvuru 1</span>
+      <strong>Öz kıyım düşüncesi, ilaç içme / girişim öyküsü veya NSSI (kesi)</strong>
+      <span>ASQ / C-SSRS kırmızı bayrak ayrımı ve A4 Stanley–Brown güvenlik planı →</span>
+    </button>
+    <button type="button" class="pusula-kart" data-pusula-hedef="akut-ajitasyon">
+      <span class="pusula-etiket">Acil / Servis · Başvuru 2</span>
+      <strong>OSB veya Zihinsel Yetersizlik tanılı çocukta ani hırçınlık / kendine vurma</strong>
+      <span>Gizli somatik ağrı taraması, duyusal yatıştırma ve paradoksal ilaç uyarısı →</span>
+    </button>
+    <button type="button" class="pusula-kart" data-pusula-hedef="akut-ajitasyon">
+      <span class="pusula-etiket">Acil / Servis · Başvuru 3</span>
+      <strong>Akut psikotik / manik ajitasyon ve acil sedasyon güvenliği</strong>
+      <span>Project BETA basamakları, 6–11 vs 12–18 yaş tavanları ve olanzapin+BZD kilidi →</span>
+    </button>
+    <button type="button" class="pusula-kart" data-pusula-hedef="katatoni-toksidrom">
+      <span class="pusula-etiket">Acil / Nöroloji · Başvuru 4</span>
+      <strong>Konuşmama (mutizm), donakalma, postür koruma veya yemeyi reddetme</strong>
+      <span>Bush–Francis 14 madde taraması, antipsikotik kaçınma ve Lorazepam testi →</span>
+    </button>
+    <button type="button" class="pusula-kart" data-pusula-hedef="katatoni-toksidrom">
+      <span class="pusula-etiket">Yoğun Bakım / Servis · Başvuru 5</span>
+      <strong>Psikotrop ilaç sonrası ateş, rijidite, klonus, terleme veya bilinç dalgalanması</strong>
+      <span>Hunter Serotonin Sendromu, Gurrera NMS, Antikolinerjik ve CAPD / Anti-NMDAR ayrımı →</span>
+    </button>
+    <button type="button" class="pusula-kart" data-pusula-hedef="yeme-refeeding">
+      <span class="pusula-etiket">Pediatri Servisi · Başvuru 6</span>
+      <strong>Hızlı kilo kaybı, bradikardi (&lt;50/dk), hipotermi veya yeniden beslenme planı</strong>
+      <span>Neyzi 2015 / CDC 2000 %mBMI, AAP/SAHM yatış eşikleri ve ASPEN/StRONG protokolü →</span>
+    </button>
+  </div>
+</section>
+
+<!-- GÖRÜNÜM 6: 12 NÖBET VAKASI SİMÜLASYONU -->
+<section class="view" id="v-test" data-view="test" data-baslik="12 Nöbet Vakası Simülasyonu" aria-label="12 Nöbet Vakası Simülasyonu">
+  <header class="modul-baslik">
+    <div class="baslik-satir">
+      <div>
+        <p class="ust-baslik">Asistan &amp; İntörn Eğitimi · Sıfır Veri Kaydı</p>
+        <h2>12 Nöbet Vakası Karar Simülasyonu</h2>
+      </div>
+      <div class="skor-rozet-grup">
+        <span id="test-skor" class="rozet rozet-vurgulu" aria-live="polite">0 / 12 doğru</span>
+        <button type="button" id="test-sifirla" class="dugme">Vakaları Sıfırla</button>
+      </div>
+    </div>
+    <p class="modul-aciklama">Her modülden 3 gerçekçi gece nöbeti senaryosu. Yanıtlarınız yalnızca açık sekme belleğinde tutulur; hiçbir yere kaydedilmez.</p>
+  </header>
+  <div id="test-liste" class="vaka-listesi"></div>
+</section>
+
+<!-- GÖRÜNÜM 7: 25 HAKEMLİ KAYNAKÇA -->
+<section class="view" id="v-kaynakca" data-view="kaynakca" data-baslik="25 Hakemli Kaynakça" aria-label="25 Hakemli Kaynakça">
+  <header class="modul-baslik">
+    <p class="ust-baslik">Tamamı Crossref &amp; doi.org Doğrulanmış Birincil Literatür</p>
+    <h2>25 Hakemli Kılavuz ve Klinik Araştırma Kaynakçası</h2>
+    <p class="modul-aciklama">Atlastaki tüm eşik değerler, yaş tavanları ve ayırıcı tanı kuralları aşağıdaki 25 hakemli kılavuz ve klinik araştırmaya dayanır.</p>
+    <div class="cip-grup ust-bosluk" role="group" aria-label="Kaynakça modül filtresi">
+      <button type="button" class="cip aktif" data-kaynak-filtre="tumu">Tümü (25)</button>
+      <button type="button" class="cip" data-kaynak-filtre="intihar-guvenlik">01 · Öz Kıyım &amp; SPI (6)</button>
+      <button type="button" class="cip" data-kaynak-filtre="akut-ajitasyon">02 · Akut Ajitasyon (5)</button>
+      <button type="button" class="cip" data-kaynak-filtre="katatoni-toksidrom">03 · Katatoni &amp; Toksidrom (9)</button>
+      <button type="button" class="cip" data-kaynak-filtre="yeme-refeeding">04 · Yeme &amp; Refeeding (5)</button>
+    </div>
+  </header>
+
+  <ol class="kaynak-liste" id="kaynakca-liste">
+    <li id="k-stanley2012" data-kaynak-modul="intihar-guvenlik">Stanley B, Brown GK (2012). Safety Planning Intervention: A Brief Intervention to Mitigate Suicide Risk. <em>Cognitive and Behavioral Practice</em>, 19(2), 256–264. <a href="https://doi.org/10.1016/j.cbpra.2011.01.001" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.cbpra.2011.01.001</a></li>
+    <li id="k-posner2011" data-kaynak-modul="intihar-guvenlik">Posner K, Brown GK, Stanley B, et al. (2011). The Columbia–Suicide Severity Rating Scale (C-SSRS): Initial Validity and Internal Consistency Findings. <em>Am J Psychiatry</em>, 168(12), 1266–1277. <a href="https://doi.org/10.1176/appi.ajp.2011.10111704" target="_blank" rel="noopener noreferrer">https://doi.org/10.1176/appi.ajp.2011.10111704</a></li>
+    <li id="k-stanley2018" data-kaynak-modul="intihar-guvenlik">Stanley B, Brown GK, Brenner LA, et al. (2018). Comparison of the Safety Planning Intervention With Follow-up vs Usual Care of Suicidal Patients Treated in the Emergency Department. <em>JAMA Psychiatry</em>, 75(9), 894–900. <a href="https://doi.org/10.1001/jamapsychiatry.2018.1776" target="_blank" rel="noopener noreferrer">https://doi.org/10.1001/jamapsychiatry.2018.1776</a></li>
+    <li id="k-horowitz2012" data-kaynak-modul="intihar-guvenlik">Horowitz LM, Bridge JA, Teach SJ, et al. (2012). Ask Suicide-Screening Questions (ASQ): A Brief Instrument for the Pediatric Emergency Department. <em>Arch Pediatr Adolesc Med</em>, 166(12), 1170–1176. <a href="https://doi.org/10.1001/archpediatrics.2012.1276" target="_blank" rel="noopener noreferrer">https://doi.org/10.1001/archpediatrics.2012.1276</a></li>
+    <li id="k-nuij2021" data-kaynak-modul="intihar-guvenlik">Nuij C, van Ballegooijen W, De Beurs D, et al. (2021). Safety planning-type interventions for suicide prevention: meta-analysis. <em>Br J Psychiatry</em>, 219(2), 419–426. <a href="https://doi.org/10.1192/bjp.2021.50" target="_blank" rel="noopener noreferrer">https://doi.org/10.1192/bjp.2021.50</a></li>
+    <li id="k-barber2014" data-kaynak-modul="intihar-guvenlik">Barber CW, Miller MJ (2014). Reducing a Suicidal Person’s Access to Lethal Means of Suicide: A Research Agenda. <em>Am J Prev Med</em>, 47(3 Suppl 2), S264–S272. <a href="https://doi.org/10.1016/j.amepre.2014.05.028" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.amepre.2014.05.028</a></li>
+    <li id="k-gerson2019" data-kaynak-modul="akut-ajitasyon">Gerson R, Malas N, Feuer V, Silver GH, Prasad R, Mroczkowski MM (2019). Best Practices for Evaluation and Treatment of Agitated Children and Adolescents (BETA). <em>West J Emerg Med</em>, 20(2), 409–418. <a href="https://doi.org/10.5811/westjem.2019.1.41344" target="_blank" rel="noopener noreferrer">https://doi.org/10.5811/westjem.2019.1.41344</a></li>
+    <li id="k-chun2016a" data-kaynak-modul="akut-ajitasyon">Chun TH, Mace SE, Katz ER; AAP Committee on Pediatric Emergency Medicine (2016). Evaluation and Management of Children and Adolescents With Acute Mental Health or Behavioral Problems: Part I. <em>Pediatrics</em>, 138(3), e20161570. <a href="https://doi.org/10.1542/peds.2016-1570" target="_blank" rel="noopener noreferrer">https://doi.org/10.1542/peds.2016-1570</a></li>
+    <li id="k-chun2016b" data-kaynak-modul="akut-ajitasyon">Chun TH, Mace SE, Katz ER; AAP Committee on Pediatric Emergency Medicine (2016). Evaluation and Management of Children With Acute Mental Health or Behavioral Problems: Part II. <em>Pediatrics</em>, 138(3), e20161573. <a href="https://doi.org/10.1542/peds.2016-1573" target="_blank" rel="noopener noreferrer">https://doi.org/10.1542/peds.2016-1573</a></li>
+    <li id="k-richmond2012" data-kaynak-modul="akut-ajitasyon">Richmond JS, Berlin JS, Fishkind AB, et al. (2012). Verbal De-escalation of the Agitated Patient: Consensus Statement of Project BETA. <em>West J Emerg Med</em>, 13(1), 17–25. <a href="https://doi.org/10.5811/westjem.2011.9.6864" target="_blank" rel="noopener noreferrer">https://doi.org/10.5811/westjem.2011.9.6864</a></li>
+    <li id="k-mcguire2016" data-kaynak-modul="akut-ajitasyon">McGuire K, Fung LK, Hagopian L, et al. (2016). Irritability and Problem Behavior in Autism Spectrum Disorder: A Practice Pathway for Pediatric Primary Care. <em>Pediatrics</em>, 137(Suppl 2), S136–S148. <a href="https://doi.org/10.1542/peds.2015-2851L" target="_blank" rel="noopener noreferrer">https://doi.org/10.1542/peds.2015-2851L</a></li>
+    <li id="k-bush1996" data-kaynak-modul="katatoni-toksidrom">Bush G, Fink M, Petrides G, Dowling F, Francis A (1996). Catatonia. I. Rating scale and standardized examination (BFCRS). <em>Acta Psychiatr Scand</em>, 93(2), 129–136. <a href="https://doi.org/10.1111/j.1600-0447.1996.tb09814.x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/j.1600-0447.1996.tb09814.x</a></li>
+    <li id="k-sorg2018" data-kaynak-modul="katatoni-toksidrom">Sorg EM, Chaney-Catchpole M, Hazen EP (2018). Pediatric Catatonia: A Case Series-Based Review of Presentation, Evaluation, and Management. <em>Psychosomatics</em>, 59(6), 531–538. <a href="https://doi.org/10.1016/j.psym.2018.05.012" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.psym.2018.05.012</a></li>
+    <li id="k-rogers2023" data-kaynak-modul="katatoni-toksidrom">Rogers JP, Oldham MA, Fricchione G, et al. (2023). Evidence-based consensus guidelines for the management of catatonia: British Association for Psychopharmacology recommendations. <em>J Psychopharmacol</em>, 37(4), 327–369. <a href="https://doi.org/10.1177/02698811231158232" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/02698811231158232</a></li>
+    <li id="k-dunkley2003" data-kaynak-modul="katatoni-toksidrom">Dunkley EJC, Isbister GK, Sibbritt D, Dawson AH, Whyte IM (2003). The Hunter Serotonin Toxicity Criteria: simple and accurate diagnostic decision rules for serotonin toxicity. <em>QJM</em>, 96(9), 635–642. <a href="https://doi.org/10.1093/qjmed/hcg109" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/qjmed/hcg109</a></li>
+    <li id="k-boyer2005" data-kaynak-modul="katatoni-toksidrom">Boyer EW, Shannon M (2005). The Serotonin Syndrome. <em>N Engl J Med</em>, 352(11), 1112–1120. <a href="https://doi.org/10.1056/NEJMra041867" target="_blank" rel="noopener noreferrer">https://doi.org/10.1056/NEJMra041867</a></li>
+    <li id="k-strawn2007" data-kaynak-modul="katatoni-toksidrom">Strawn JR, Keck PE Jr, Caroff SN (2007). Neuroleptic Malignant Syndrome. <em>Am J Psychiatry</em>, 164(6), 870–876. <a href="https://doi.org/10.1176/ajp.2007.164.6.870" target="_blank" rel="noopener noreferrer">https://doi.org/10.1176/ajp.2007.164.6.870</a></li>
+    <li id="k-gurrera2011" data-kaynak-modul="katatoni-toksidrom">Gurrera RJ, Caroff SN, Cohen A, et al. (2011). An International Consensus Study of Neuroleptic Malignant Syndrome Diagnostic Criteria Using the Delphi Method. <em>J Clin Psychiatry</em>, 72(9), 1222–1228. <a href="https://doi.org/10.4088/JCP.10m06438" target="_blank" rel="noopener noreferrer">https://doi.org/10.4088/JCP.10m06438</a></li>
+    <li id="k-traube2014" data-kaynak-modul="katatoni-toksidrom">Traube C, Silver G, Kearney J, et al. (2014). Cornell Assessment of Pediatric Delirium: a valid, rapid, observational tool for screening delirium in the PICU. <em>Crit Care Med</em>, 42(3), 656–663. <a href="https://doi.org/10.1097/CCM.0b013e3182a66b76" target="_blank" rel="noopener noreferrer">https://doi.org/10.1097/CCM.0b013e3182a66b76</a></li>
+    <li id="k-graus2016" data-kaynak-modul="katatoni-toksidrom">Graus F, Titulaer MJ, Balu R, et al. (2016). A clinical approach to diagnosis of autoimmune encephalitis. <em>Lancet Neurol</em>, 15(4), 391–404. <a href="https://doi.org/10.1016/S1474-4422(15)00401-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S1474-4422(15)00401-9</a></li>
+    <li id="k-hornberger2021" data-kaynak-modul="yeme-refeeding">Hornberger LL, Lane MA; AAP Committee on Adolescence (2021). Identification and Management of Eating Disorders in Children and Adolescents. <em>Pediatrics</em>, 147(1), e2020040279. <a href="https://doi.org/10.1542/peds.2020-040279" target="_blank" rel="noopener noreferrer">https://doi.org/10.1542/peds.2020-040279</a></li>
+    <li id="k-sahm2022" data-kaynak-modul="yeme-refeeding">Society for Adolescent Health and Medicine (2022). Medical Management of Restrictive Eating Disorders in Adolescents and Young Adults. <em>J Adolesc Health</em>, 71(5), 648–654. <a href="https://doi.org/10.1016/j.jadohealth.2022.08.006" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jadohealth.2022.08.006</a></li>
+    <li id="k-garber2021" data-kaynak-modul="yeme-refeeding">Garber AK, Cheng J, Accurso EC, et al. (2021). Short-term Outcomes of the Study of Refeeding to Optimize Inpatient Gains (StRONG) for Patients With Anorexia Nervosa. <em>JAMA Pediatr</em>, 175(1), 19–27. <a href="https://doi.org/10.1001/jamapediatrics.2020.3359" target="_blank" rel="noopener noreferrer">https://doi.org/10.1001/jamapediatrics.2020.3359</a></li>
+    <li id="k-dasilva2020" data-kaynak-modul="yeme-refeeding">da Silva JSV, Seres DS, Sabino K, et al. (2020). ASPEN Consensus Recommendations for Refeeding Syndrome. <em>Nutr Clin Pract</em>, 35(2), 178–195. <a href="https://doi.org/10.1002/ncp.10474" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/ncp.10474</a></li>
+    <li id="k-neyzi2015" data-kaynak-modul="yeme-refeeding">Neyzi O, Bundak R, Gökçay G, et al. (2015). Reference Values for Weight, Height, Head Circumference, and Body Mass Index in Turkish Children. <em>J Clin Res Pediatr Endocrinol</em>, 7(4), 280–293. <a href="https://doi.org/10.4274/jcrpe.2183" target="_blank" rel="noopener noreferrer">https://doi.org/10.4274/jcrpe.2183</a></li>
+  </ol>
+</section>
+
+<footer class="alt-bilgi">
+  <p><strong>ÇRS Acil &amp; Pediatri Konsültasyon Cep Atlası</strong> · Hazırlayan: Doç. Dr. Miraç Barış Usta (Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları AD) · Açık Kaynak Lisansı: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.tr" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> · <a href="https://github.com/hypothermia15/crs-acil-konsultasyon" target="_blank" rel="noopener noreferrer">GitHub Deposu</a></p>
+</footer>
+
+</main>
+</div>
+
+<!-- SADECE @media print İÇİNDE GÖRÜNEN TEK SAYFA A4 STANLEY-BROWN GÜVENLİK PLANI -->
+<aside id="yazdir-guvenlik-plani" class="yazdir-sayfa" aria-label="Yazdırılabilir A4 Kişisel Güvenlik Planı">
+  <header class="yazdir-baslik">
+    <div>
+      <p class="yazdir-ust">ÇOCUK VE ERGEN RUH SAĞLIĞI VE HASTALIKLARI · KİŞİSEL GÜVENLİK PLANI (Stanley–Brown SPI)</p>
+      <h2>Kişisel Güvenlik ve Krizle Baş Etme Planım</h2>
+    </div>
+    <p class="yazdir-tarih">Tarih: ____ / ____ / 20____</p>
+  </header>
+
+  <p class="yazdir-aciklama">Bu plan zorlayıcı düşünce veya duygular yükseldiğinde adım adım başvurabileceğim güvenli yol haritasıdır. Kişisel kimlik ve iletişim numaraları yalnızca bu basılı kağıt üzerinde el yazısıyla tutulur.</p>
+
+  <div class="yazdir-adimlar">
+    <section class="yazdir-kutu">
+      <h3>1. Uyarı İşaretlerim (Krizin yaklaştığını nasıl anlarım?)</h3>
+      <p id="yazdir-adim-1" class="yazdir-icerik"></p>
+    </section>
+    <section class="yazdir-kutu">
+      <h3>2. İçsel Baş Etme Adımlarım (Tek başıma hemen uygulayabileceklerim)</h3>
+      <p id="yazdir-adim-2" class="yazdir-icerik"></p>
+    </section>
+    <section class="yazdir-kutu">
+      <h3>3. Dikkat Dağıtan Güvenli Sosyal Ortamlar ve Kişiler</h3>
+      <p id="yazdir-adim-3" class="yazdir-icerik"></p>
+    </section>
+    <section class="yazdir-kutu">
+      <h3>4. Yardım İsteyebileceğim Güvenilir Erişkinler (İsim / İletişim — El Yazısıyla)</h3>
+      <p id="yazdir-adim-4" class="yazdir-icerik"></p>
+      <p class="yazdir-cizgi">1) ______________________________ İletişim: ______________________   2) ______________________________ İletişim: ______________________</p>
+    </section>
+    <section class="yazdir-kutu">
+      <h3>5. Profesyonel ve 7/24 Acil Yardım Noktaları</h3>
+      <p class="yazdir-icerik"><strong>112 Acil Çağrı Merkezi (7/24)</strong> · En Yakın Çocuk Acil / Psikiyatri Acil Servisi · Kontrol ÇRS Polikliniği Randevusu: ____ / ____ / 20____ Saat: ____:____</p>
+    </section>
+    <section class="yazdir-kutu">
+      <h3>6. Ev Ortamını Güvenli Hale Getirme (Bakımveren Teyidi)</h3>
+      <p id="yazdir-adim-6" class="yazdir-icerik"></p>
+    </section>
+  </div>
+
+  <footer class="yazdir-imza-satiri">
+    <div>Genç (Ad ve İmza): __________________________</div>
+    <div>Bakımveren (Ad ve İmza): __________________________</div>
+    <div>Değerlendiren Hekim (Kaşe / İmza): __________________________</div>
+  </footer>
+</aside>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ÇRS Acil Konsültasyon Atlası">
+  <rect width="64" height="64" rx="14" fill="#273ba8"/>
+  <rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="#e8ecfc" stroke-width="1.5" opacity="0.45"/>
+  <path d="M28 17h8v11h11v8H36v11h-8V36H17v-8h11z" fill="#ffffff"/>
+  <circle cx="48" cy="16" r="4.5" fill="#f59187"/>
+</svg>

@@ -1,0 +1,50 @@
+# ÇRS Acil & Pediatri Konsültasyon Cep Atlası
+
+[![Canlı Rehber](https://img.shields.io/badge/Canl%C4%B1_Atlas-hypothermia15.github.io-273ba8?style=flat-square)](https://hypothermia15.github.io/crs-acil-konsultasyon/)
+[![Çevrimdışı PWA](https://img.shields.io/badge/%C3%87evrimd%C4%B1%C5%9F%C4%B1_Destek-PWA_Haz%C4%B1r-0f6b63?style=flat-square)](https://hypothermia15.github.io/crs-acil-konsultasyon/)
+[![KVKK](https://img.shields.io/badge/Hasta_Verisi_Kayd%C4%B1-%250_S%C4%B1f%C4%B1r_Kal%C4%B1c%C4%B1l%C4%B1k-1f6b3e?style=flat-square)](#kvkk-ve-veri-mahremiyeti)
+[![Lisans: CC BY-NC-SA 4.0](https://img.shields.io/badge/Lisans-CC_BY--NC--SA_4.0-7d5609?style=flat-square)](./LICENSE)
+
+**Hazırlayan:** Doç. Dr. Miraç Barış Usta — Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı ([ORCID: 0000-0002-1573-3165](https://orcid.org/0000-0002-1573-3165))
+
+![ÇRS Acil & Pediatri Konsültasyon Cep Atlası Kapak Levhası](./kapak.jpg)
+
+Çocuk Acil ve Pediatri servislerinde nöbetçi asistanlar, pediatri hekimleri, uzmanlar ve tıp fakültesi intörnleri için geliştirilmiş; **%100 tarayıcı içinde ve internetsiz (çevrimdışı PWA) çalışan**, **hiçbir hasta verisi kaydetmeyen** yatak başı konsültasyon karar destek ve eğitim atlası.
+
+> **Canlı Erişim:** [https://hypothermia15.github.io/crs-acil-konsultasyon/](https://hypothermia15.github.io/crs-acil-konsultasyon/)
+
+---
+
+## Klinik Modüller
+
+1. **Öz Kıyım Riski Triyajı & A4 Kişisel Güvenlik Planı (`#/intihar-guvenlik`)**
+   - ASQ ve C-SSRS ilkeleriyle **1:1 güvenli gözlem / yataklı ÇRS koruması** gerektiren kırmızı bayrakları öz kıyım niyetsiz kendine zarar verme (NSSI) tablosundan ayırır.
+   - **Stanley–Brown 6 Adımlı Kişisel Güvenlik Planı** oluşturucusu, tek tıkla **tek sayfa siyah-beyaz A4 hasta/aile teslim formu** (`@media print`) ve kopyalanabilir acil konsültasyon notu üretir.
+2. **Pediatrik Akut Ajitasyon & Project BETA Protokolü (`#/akut-ajitasyon`)**
+   - İlk 60 saniyede organik nedenler ve OSB/ZY çocukta ifade edilemeyen gizli ağrı taraması + Project BETA sözel/duyusal yatıştırma adımları.
+   - Yaş ve ağırlık kademeli güvenlik sınırları (**4–5 yaş ilaçsız güvenlik kilidi**, **6–11 yaş çocuk tek doz tavanları**, **12–18 yaş ergen tek doz tavanları**) ve parenteral olanzapin + parenteral benzodiazepin kontrendikasyon kilidi.
+3. **Pediatrik Katatoni (BFCRS), NMS, Serotonin Sendromu & Ensefalit (`#/katatoni-toksidrom`)**
+   - **Bush–Francis 14 maddelik tarama**, katatonide D2 antagonisti/antipsikotik kaçınma uyarısı ve `0–15–30–60. dk` **1–2 mg Lorazepam yanıt testi (challenge)** protokolü.
+   - **Hunter** Serotonin Toksisitesi ölçütleri, **Gurrera** NMS konsensüsü, Antikolinerjik toksidrom ve **CAPD / Graus 2016 Anti-NMDAR otoimmün ensefaliti** 4'lü ayırıcı tanı matrisi.
+4. **Yeme Bozukluğu Tıbbi Yatış & Refeeding Sendromu Triyajı (`#/yeme-refeeding`)**
+   - **Neyzi ve ark. 2015 (Türk çocukları 50. persentil — varsayılan)** ve **CDC 2000** medyan BKİ tablolarına göre `8–18 yaş` `%mBMI` hesaplayıcısı.
+   - **AAP 2021 / SAHM 2022** fizyolojik yatış eşikleri ile **ASPEN 2020 / StRONG RKÇ (Garber 2021)** ilk 72 saat tiamin ve elektrolit/fosfor izlem protokolü.
+5. **Eğitim & Doğrulama Araçları:** 30 Saniyelik Triyaj Pusulası (`#/pusula`), 12 Nöbet Vakası Simülasyonu (`#/test`) ve tamamı Crossref doğrulanmış **25 Hakemli Kaynakça** (`#/kaynakca`).
+
+---
+
+## KVKK ve Veri Mahremiyeti
+
+- Uygulamada **hasta adı, soyadı, T.C. kimlik numarası, doğum tarihi veya telefon numarası** isteyen hiçbir alan bulunmaz; basılı A4 güvenlik planındaki isim ve imzalar yalnızca kağıt çıktı alındıktan sonra el yazısıyla doldurulur.
+- `localStorage` yalnızca okuma teması (`light` / `sepia` / `dark`) ve yazı boyutu (`crs_acil_ui`) bilgisini tutar; klinik seçimler, ölçüm değerleri ve vaka yanıtları sekme kapandığında bellekten silinir.
+- Sıkı `Content-Security-Policy` (`connect-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'`) dış ağa veri çıkışını tarayıcı düzeyinde kapatır.
+
+---
+
+## Klinik Sorumluluk Sınırı
+
+Bu yazılım yalnızca tıp hekimleri ve tıp eğitimi alan sağlık profesyonelleri için kanıta dayalı eğitim ve karar destek aracı olarak hazırlanmıştır. Tanı, yatış, taburculuk ve ilaç/doz kararları hastayı muayene eden hekimin klinik değerlendirmesine, güncel Kısa Ürün Bilgisi (KÜB) kontrollerine ve kurum içi uzman konsültasyonuna dayanır.
+
+## Atıf ve Lisans
+
+Bu çalışma **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International ([CC BY-NC-SA 4.0](./LICENSE))** lisansı ile açık erişime sunulmuştur. Akademik atıf metaverisi için [`CITATION.cff`](./CITATION.cff) dosyasını kullanabilirsiniz.
